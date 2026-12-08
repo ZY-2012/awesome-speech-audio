@@ -1,4 +1,54 @@
-# 轻量与流式 ASR
+## 🎧 语音识别 Automatic Speech Recognition
+
+> 中文 CER、稳定 partial 延迟、final 延迟与实时率。
+
+[返回总览](../README.md) · [维护协议](../docs/maintenance.md) · [更新记录](../CHANGELOG.md)
+
+### 已适配区
+
+> 本轮先统一栏目结构，不在此阶段重新判定既有适配结论。第 4 轮将逐项对照 AXERA 官方 GitHub 与 Hugging Face 入口复核。
+
+| 模型/工程 | AXERA 状态 | 官方适配依据 |
+|---|---|---|
+| 第 4 轮统一核验并迁移 | — | — |
+
+### 待关注候选区
+
+> 第 2、3 轮依据 GitHub stars、近期提交与 Hugging Face 下载量/更新时间补录；未完成链接核验的条目统一标记为 ⚪。
+
+| 候选方向 | 关注重点 | 核实状态 |
+|---|---|---|
+| 待第 2 轮检索补录 | 参数规模、中文能力、流式能力、质量与速度 | ⚪ 待核实 |
+
+### 完整收录表
+
+| 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
+|---|---|---|---|---|---|---|---|---|
+| 第 2 轮起按来源核验后迁移既有条目 | — | — | — | — | — | — | — | ⚪ 待核实 |
+
+<details>
+<summary>选型建议（第 2–3 轮补充）</summary>
+
+- **中文轻量流式：** 待按端侧芯片、流式接口和中文实测结果筛选。
+- **通用离线：** 待按质量、参数量及推理资源筛选。
+- **研究对比：** 保留有论文、模型卡或可复现实验的代表性工程。
+
+</details>
+
+<details>
+<summary>补充说明：收录标准、数据口径与待补录项</summary>
+
+- 主表范围：2019 年至今；2019 年以前的经典工程单列为“经典参考”。
+- 数据只采用上游 README、模型卡、论文或官方部署记录；未披露的数据写“—”。
+- 适配状态以 AXERA 官方 GitHub / Hugging Face 可核实条目为准。
+- 本轮保留既有内容及锚点，下一轮再按统一表格迁移，避免丢失历史信息。
+
+</details>
+
+---
+
+<details>
+<summary>现有专栏内容（原文保留，下一轮统一迁移）</summary>
 
 [首页](../README.md)　/　语音识别　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
 
@@ -6,19 +56,19 @@
 
 > **本栏关注**　中文错字率、首个稳定文本、右视野与尾延迟。记录 chunk、右视野、历史缓存及尾静音，分别报首个 partial、稳定文本延迟、final 延迟。普通话报 CER、英语报 WER；保留数据集、标点/数字归一化规则。
 
-## 按推理模式选模型
+#### 按推理模式选模型
 
 流式以话音结束前可获得中间文本为准。各条目注明增量推理、滚动窗口或部署包提供的能力。双模式在两处列出，总数按条目去重。
 
-### 流式
+##### 流式
 
 [Qwen3-ASR-0.6B](#asr-07) · [Moonshine Streaming Tiny](#asr-11) · [Fun-ASR](#asr-09) · [SenseVoiceSmall](#asr-05) · [Paraformer-streaming](#asr-02) · [Zipformer / streaming transducer](#asr-01) · [Whisper.cpp](#asr-12) · [Sherpa-ONNX](#asr-14) · [Conv-Emformer Transducer](#asr-13) · [WeNet / U2](#asr-03)
 
-### 非流式
+##### 非流式
 
 [MOSS-Transcribe-Diarize](#asr-10) · [Qwen3-ASR-0.6B](#asr-07) · [Fun-ASR](#asr-09) · [FireRedASR AED-L](#asr-06) · [Moonshine](#asr-04) · [SenseVoiceSmall](#asr-05) · [Whisper.cpp](#asr-12) · [Sherpa-ONNX](#asr-14) · [Whisper](#asr-08) · [WeNet / U2](#asr-03)
 
-## 版本索引
+#### 版本索引
 
 14 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
 
@@ -39,9 +89,9 @@
 | [Whisper](#asr-08) | [2022-09-26](https://huggingface.co/openai/whisper-small) · HF 权重建仓 | [代码](https://github.com/openai/whisper) · [模型卡](https://huggingface.co/openai/whisper-small) | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Whisper) |
 | [WeNet / U2](#asr-03) | [2021](https://github.com/wenet-e2e/wenet) · WeNet 论文 | [代码](https://github.com/wenet-e2e/wenet) | ⚪ 待核实 |
 
-## 指标速览
+#### 指标速览
 
-### AX650N 识别速度
+##### AX650N 识别速度
 
 | 模型 | 实现或模式 | RTF ↓ | 适用条件 |
 |---|---|---:|---|
@@ -51,13 +101,13 @@
 
 RTF 衡量处理一秒输入所需的时间。首个稳定文本何时出现，还要看分块、右视野和端点策略。
 
-## 参数与评测
+#### 参数与评测
 
 HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
 
 <a id="asr-10"></a>
 
-### MOSS-Transcribe-Diarize
+##### MOSS-Transcribe-Diarize
 
 **推理模式**　非流式。整段录音输入，联合生成转写和说话人时间戳。 **AXERA**　整段录音（AX650）。
 
@@ -70,7 +120,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-07"></a>
 
-### Qwen3-ASR-0.6B
+##### Qwen3-ASR-0.6B
 
 **推理模式**　流式＋非流式。同一检查点提供离线转写和 vLLM 流式接口。 **AXERA**　该版本的板端模式待核实。
 
@@ -83,7 +133,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-11"></a>
 
-### Moonshine Streaming Tiny
+##### Moonshine Streaming Tiny
 
 **推理模式**　流式。流式检查点；中间结果依赖实时运行库，具体后端单列。 **AXERA**　待核实。
 
@@ -95,7 +145,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-09"></a>
 
-### Fun-ASR
+##### Fun-ASR
 
 **推理模式**　流式＋非流式。Nano-2512 有离线批处理和 vLLM 流式 SDK，示例 chunk 为 720 ms。 **AXERA**　该版本的板端模式待核实。
 
@@ -107,7 +157,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-06"></a>
 
-### FireRedASR AED-L
+##### FireRedASR AED-L
 
 **推理模式**　非流式。AED-L 批量识别完整音频。 **AXERA**　整句（AX650N）。
 
@@ -119,7 +169,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-04"></a>
 
-### Moonshine
+##### Moonshine
 
 **推理模式**　非流式。初代 Tiny 从完整输入特征生成转写。 **AXERA**　待核实。
 
@@ -131,7 +181,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-05"></a>
 
-### SenseVoiceSmall
+##### SenseVoiceSmall
 
 **推理模式**　整句（上游）／增量（AX 工程）。上游以整句或 VAD 分段识别；增量结果见 AX 部署包。 **AXERA**　部署包双模式；另一个 AX 代码仓仅整句。
 
@@ -142,7 +192,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-02"></a>
 
-### Paraformer-streaming
+##### Paraformer-streaming
 
 **推理模式**　流式。指定 streaming 检查点，按块传入音频并复用 cache。 **AXERA**　待核实。
 
@@ -153,7 +203,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-01"></a>
 
-### Zipformer / streaming transducer
+##### Zipformer / streaming transducer
 
 **推理模式**　流式。WenetSpeech 流式 transducer，编码器按块更新。 **AXERA**　流式（AX650N）。
 
@@ -164,7 +214,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="asr-12"></a>
 
-### Whisper.cpp
+##### Whisper.cpp
 
 **推理模式**　流式＋非流式。工程支持文件转写和麦克风周期性重算窗口；流式项为工程级滚动识别。 **AXERA**　待核实。
 
@@ -175,7 +225,7 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 
 <a id="asr-14"></a>
 
-### Sherpa-ONNX
+##### Sherpa-ONNX
 
 **推理模式**　流式＋非流式（框架级）。运行框架含 online/offline 两类模型，具体检查点分别选取。 **AXERA**　按模型与可执行程序核对。
 
@@ -186,7 +236,7 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 
 <a id="asr-13"></a>
 
-### Conv-Emformer Transducer
+##### Conv-Emformer Transducer
 
 **推理模式**　流式。中文 Conv-Emformer transducer 的流式配方。 **AXERA**　待核实。
 
@@ -197,7 +247,7 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 
 <a id="asr-08"></a>
 
-### Whisper
+##### Whisper
 
 **推理模式**　非流式。原版按音频窗口解码；长录音逐窗转写。 **AXERA**　整段文件示例。
 
@@ -210,7 +260,7 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 
 <a id="asr-03"></a>
 
-### WeNet / U2
+##### WeNet / U2
 
 **推理模式**　流式＋非流式。U2 共享编码器，可配置流式分块或整句上下文。 **AXERA**　待核实。
 
@@ -220,3 +270,6 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 - **来源**　[代码](https://github.com/wenet-e2e/wenet)
 
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
+
+
+</details>
