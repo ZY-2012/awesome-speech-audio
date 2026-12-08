@@ -10,26 +10,35 @@
 **文档入口：** [8 类模型专栏](#类别导航) · [维护协议](docs/maintenance.md) · [更新记录](CHANGELOG.md) · [适配候选队列](BACKLOG.md)
 
 ![Last updated](https://img.shields.io/badge/last--updated-2026--12--08-blue)
-![Entries](https://img.shields.io/badge/entries-145-informational)
+![Entries](https://img.shields.io/badge/entries-167-informational)
 ![Categories](https://img.shields.io/badge/categories-8-blueviolet)
 ![License](https://img.shields.io/badge/license-not%20specified-lightgrey)
 
-[TTS](topics/tts.md) · [ASR](topics/asr.md) · [语音助手](topics/assistant.md) · [降噪](topics/denoise.md) · [超分](topics/sr.md) · [VAD](topics/vad.md) · [声纹](topics/speaker.md) · [Qwen](topics/qwen.md) · [维护协议](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+- 🗣️ [语音合成](topics/tts.md)
+- 🎧 [语音识别](topics/asr.md)
+- 🤖 [语音对话助手](topics/assistant.md)
+- 🧹 [降噪与语音增强](topics/denoise.md)
+- 🔊 [音频超分](topics/sr.md)
+- 📊 [语音活动检测](topics/vad.md)
+- 🆔 [声纹与说话人标注](topics/speaker.md)
+- 🧠 [Qwen 语言主干](topics/qwen.md)
+
+[维护协议](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [适配队列](BACKLOG.md)
 
 ## 类别导航
 
-| 类别 | 收录数 | 🟢已适配 | ⚪待核实 | 本月新增 | 优先级 | 跳转 |
-|---|---:|---:|---:|---:|:---:|---|
-| 🗣️ [语音合成](topics/tts.md) | 35 | 13 | 21 | 7 | ★★★ | [查看](topics/tts.md) |
-| 🎧 [语音识别](topics/asr.md) | 22 | 7 | 14 | 8 | ★★★ | [查看](topics/asr.md) |
-| 🤖 [语音对话助手](topics/assistant.md) | 19 | 3 | 14 | 8 | ★★ | [查看](topics/assistant.md) |
-| 🧹 [降噪与语音增强](topics/denoise.md) | 15 | 4 | 11 | 8 | ★ | [查看](topics/denoise.md) |
-| 🔊 [音频超分](topics/sr.md) | 12 | 3 | 7 | 6 | ★ | [查看](topics/sr.md) |
-| 📊 [语音活动检测](topics/vad.md) | 11 | 3 | 8 | 6 | ★ | [查看](topics/vad.md) |
-| 🆔 [声纹与说话人标注](topics/speaker.md) | 14 | 3 | 9 | 8 | ★ | [查看](topics/speaker.md) |
-| 🧠 [Qwen 语言主干](topics/qwen.md) | 17 | 11 | 5 | 7 | ★ | [查看](topics/qwen.md) |
+| 类别 | 收录数 | 🟢已适配 | ⚪待核实 | 优先级 | 跳转 |
+|---|---:|---:|---:|:---:|---|
+| 🗣️ [语音合成](topics/tts.md) | 40 | 13 | 26 | ★★★ | [进入专栏](topics/tts.md) |
+| 🎧 [语音识别](topics/asr.md) | 28 | 7 | 20 | ★★★ | [进入专栏](topics/asr.md) |
+| 🤖 [语音对话助手](topics/assistant.md) | 23 | 3 | 17 | ★★ | [进入专栏](topics/assistant.md) |
+| 🧹 [降噪与语音增强](topics/denoise.md) | 18 | 4 | 14 | ★ | [进入专栏](topics/denoise.md) |
+| 🔊 [音频超分](topics/sr.md) | 13 | 3 | 8 | ★ | [进入专栏](topics/sr.md) |
+| 📊 [语音活动检测](topics/vad.md) | 11 | 3 | 8 | ★ | [进入专栏](topics/vad.md) |
+| 🆔 [声纹与说话人标注](topics/speaker.md) | 17 | 3 | 11 | ★ | [进入专栏](topics/speaker.md) |
+| 🧠 [Qwen 语言主干](topics/qwen.md) | 17 | 11 | 5 | ★ | [进入专栏](topics/qwen.md) |
 
-总计 **145** 条：🟢 47 · 🟡 5 · 🔵 4 · ⚪ 89。本月新增按第 2、3 轮合计，历史条目保留。
+总计 **167** 条：🟢 47 · 🟡 7 · 🔵 4 · ⚪ 109。经典参考及未核实的上游线索不计入主表。
 
 **状态图例：** 🟢 官方工程/包 · 🟡 同系列已有适配 · 🔵 社区适配 · ⚪ 待核实
 
@@ -71,12 +80,13 @@
 
 ## 更新记录
 
+- **2026-12-08 · 经典工程补录与导航统一**：新增 22 条（含 2 个同系列线索），共 167 条；[检索记录](docs/search-log-classic.md) · [人工核实](docs/manual-review-classic.md)。
+
 - **2026-12-08 · 第 3 轮**：8 类新增 18 条，共 145 条；新增官方包 3 条，待核实 15 条。[检索日志](docs/search-log-round3.md) · [人工核实](docs/manual-review-round3.md)
 
 - **2026-12-08 · 第 2 轮**：8 类各补 5 条，共 127 条；新增 4 个 AXERA 官方包、1 个同系列线索。 [检索日志](docs/search-log-round2.md) · [人工核实](docs/manual-review-round2.md)
 
 - **2026-12-08**：启动 README 与 8 个类别页的统一结构重构；保留原有条目与锚点。
 - **2026-12-08**：建立 8 类任务目录及端侧评测关注维度。
-- **2026-12-08**：整理 AXERA 官方、同系列、社区及待核实四级状态标记。
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。

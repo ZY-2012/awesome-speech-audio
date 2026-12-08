@@ -1,10 +1,10 @@
 <!-- FILE: topics/vad.md -->
-## 📊 语音活动检测 Voice Activity Detection
+## 语音活动检测 VAD
 
 > 误报率、漏检率、端点延迟与帧移。
 
 
-[返回 README](../README.md) · [上一类：音频超分](sr.md) · [下一类：声纹与说话人标注](speaker.md)
+[首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：音频超分](sr.md) · [下一类：声纹与说话人标注](speaker.md)
 
 ### 已适配区
 
@@ -147,3 +147,12 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 
 </details>
+
+### 经典参考及非神经基线
+
+| 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
+|---|---|---|---|
+| WebRTC VAD（Python 封装） | 2016 · 历史实现 | [代码与 README](https://github.com/wiseman/py-webrtcvad/blob/master/README.rst) | ⚪ 待核实 |
+| Energy VAD | — · 传统能量阈值基线；示例仓库已归档 | [代码](https://github.com/rhasspy/energy-vad) | ⚪ 待核实 |
+
+> WebRTC 支持 10/20/30 ms 帧及 8/16/32/48 kHz 输入；能量 VAD 无神经模型参数，适合作误触发和端点延迟基线。均不计主表。

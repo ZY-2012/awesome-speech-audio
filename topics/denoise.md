@@ -1,10 +1,10 @@
 <!-- FILE: topics/denoise.md -->
-## 🧹 降噪与语音增强 Speech Enhancement
+## 降噪与语音增强 Speech Enhancement
 
 > DNSMOS、PESQ、STOI 与算法延迟。
 
 
-[返回 README](../README.md) · [上一类：语音对话助手](assistant.md) · [下一类：音频超分](sr.md)
+[首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：语音对话助手](assistant.md) · [下一类：音频超分](sr.md)
 
 ### 已适配区
 
@@ -43,6 +43,9 @@
 | **Stream.FM**<br><sub>生成式流匹配流式恢复，含带宽扩展配置<br>来源：sp-uhh/streamfm</sub> | 2025-12 · 预印本；2026期刊 | [代码](https://github.com/sp-uhh/streamfm) | — | — | — | — | 语音 | ⚪ 待核实 |
 | **Real-time RE-USE**<br><sub>8–48k输入多退化增强；研究权重非商用<br>来源：altunenes/re-use-rs / nvidia/Real-time_RE-USE</sub> | 2026-04-14 · HF 建仓 | [代码](https://github.com/altunenes/re-use-rs) | [模型卡](https://huggingface.co/nvidia/Real-time_RE-USE) | HF张量13.48M | — | 社区Rust：Apple M3、16k，4–8层每20ms帧耗时8.4–14.7ms | 语言无关 | ⚪ 待核实 |
 | **SE-AGCNet**<br><sub>会议联合降噪与自动增益控制<br>来源：Jinming00/SE-AGCNet</sub> | 2026-06 · 预印本 | [代码](https://github.com/Jinming00/SE-AGCNet) | — | — | — | — | 语音 | ⚪ 待核实 |
+| [DCCRN](#denoise-classic-dccrn)<br><sub>复数时频增强；原作者样例与社区实现 · 来源：huyanxin/DeepComplexCRN</sub> | [2020-08](https://arxiv.org/abs/2008.00264) · 论文首发 | [代码](https://github.com/huyanxin/DeepComplexCRN) · [社区实现](https://github.com/wangtianrui/DCCRN) | — | — | 社区实现自报 synthetic test PESQ 均值 2.68（150 条） | — | 语音 | ⚪ 待核实 |
+| [Demucs / denoiser](#denoise-classic-denoiser)<br><sub>时域实时降噪，支持真流式评估 · 来源：facebookresearch/denoiser</sub> | [2020](https://github.com/facebookresearch/denoiser) · README 标注 Interspeech 2020 | [代码](https://github.com/facebookresearch/denoiser) | — | — | — | README：每额外增加 1 帧 lookahead 增加 16 ms | 语音 | ⚪ 待核实 |
+| [MossFormer2_SE_48K](#denoise-classic-mossformer2)<br><sub>48 kHz 全带宽语音增强权重 · 来源：modelscope/ClearerVoice-Studio / alibabasglab/MossFormer2_SE_48K</sub> | [2024-12](https://github.com/modelscope/ClearerVoice-Studio) · README 记录预训练模型公开（系列口径） | [代码](https://github.com/modelscope/ClearerVoice-Studio) | [模型卡](https://huggingface.co/alibabasglab/MossFormer2_SE_48K) | — | — | — | 语音 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 
@@ -89,6 +92,9 @@
 | [DeepFilterNet](#denoise-04) | [2021-10](https://arxiv.org/abs/2110.05588) · 论文公开 | [代码](https://github.com/Rikorose/DeepFilterNet) | ⚪ 待核实 |
 | [FullSubNet](#denoise-05) | [2020-10](https://arxiv.org/abs/2010.15508) · 论文公开 | [代码](https://github.com/Audio-WestlakeU/FullSubNet) | ⚪ 待核实 |
 | [DNS Challenge](#denoise-06) | [2020-01-14](https://github.com/microsoft/DNS-Challenge/commit/02f176a0d112ebe41257d3c9407ca7f324135705) · 工程提交 | [代码](https://github.com/microsoft/DNS-Challenge) | ⚪ 待核实 |
+| [DCCRN](#denoise-classic-dccrn) | [2020-08](https://arxiv.org/abs/2008.00264) · 论文首发 | [代码](https://github.com/huyanxin/DeepComplexCRN) | ⚪ 待核实 |
+| [Demucs / denoiser](#denoise-classic-denoiser) | [2020](https://github.com/facebookresearch/denoiser) · README 标注 Interspeech 2020 | [代码](https://github.com/facebookresearch/denoiser) | ⚪ 待核实 |
+| [MossFormer2_SE_48K](#denoise-classic-mossformer2) | [2024-12](https://github.com/modelscope/ClearerVoice-Studio) · README 记录预训练模型公开（系列口径） | [代码](https://github.com/modelscope/ClearerVoice-Studio) · [模型卡](https://huggingface.co/alibabasglab/MossFormer2_SE_48K) | ⚪ 待核实 |
 
 #### 指标速览
 
@@ -173,4 +179,45 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
 
 
+<a id="denoise-classic-dccrn"></a>
+
+##### DCCRN
+
+复数时频增强；原作者样例与社区实现。
+
+- **时间及依据**　[2020-08](https://arxiv.org/abs/2008.00264) · 论文首发。
+- **上游入口**　[代码](https://github.com/huyanxin/DeepComplexCRN) · [社区实现及其独立结果](https://github.com/wangtianrui/DCCRN)。
+- **参数与评测**　参数：—；质量：社区实现自报 synthetic test PESQ 均值 2.68（150 条）；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="denoise-classic-denoiser"></a>
+
+##### Demucs / denoiser
+
+时域实时降噪，支持真流式评估。
+
+- **时间及依据**　[2020](https://github.com/facebookresearch/denoiser) · README 标注 Interspeech 2020。
+- **上游入口**　[代码](https://github.com/facebookresearch/denoiser)。
+- **参数与评测**　参数：—；质量：—；速度：README：每额外增加 1 帧 lookahead 增加 16 ms。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="denoise-classic-mossformer2"></a>
+
+##### MossFormer2_SE_48K
+
+48 kHz 全带宽语音增强权重。
+
+- **时间及依据**　[2024-12](https://github.com/modelscope/ClearerVoice-Studio) · README 记录预训练模型公开（系列口径）。
+- **上游入口**　[代码](https://github.com/modelscope/ClearerVoice-Studio) · [模型卡](https://huggingface.co/alibabasglab/MossFormer2_SE_48K)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
 </details>
+
+### 经典参考
+
+| 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
+|---|---|---|---|
+| Conv-TasNet | [2018-09](https://arxiv.org/abs/1809.07454) · 首次预印本，2019 期刊版 | [代码](https://github.com/kaituoxu/Conv-TasNet) | ⚪ 待核实 |
+
+> 首次公开早于 2019，不计主表；主要任务是语音分离，不等同单通道降噪。

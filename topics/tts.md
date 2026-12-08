@@ -1,10 +1,10 @@
 <!-- FILE: topics/tts.md -->
-## 🗣️ 语音合成 Text-to-Speech
+## 语音合成 TTS
 
 > 首块可播放 PCM、中文可懂度、音色相似度与端到端 RTF。
 
 
-[返回 README](../README.md) · [上一类：Qwen 语言主干](qwen.md) · [下一类：语音识别](asr.md)
+[首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：Qwen 语言主干](qwen.md) · [下一类：语音识别](asr.md)
 
 ### 已适配区
 
@@ -25,7 +25,26 @@
 
 **新补录推理模式：** ZONOS3-Mini（因果波形输出；文本增量待核）、Irodori-TTS（流匹配，真流式待核）； 流式输出候选：ChatTTS（分块） · 非流式：OpenVoice V2、OmniVoice · GPT-SoVITS、IndexTTS-2 的真流式能力待测。
 
-历史流式/非流式双入口保留在原有资料折叠区，双模式不重复计数。
+双模式在正文标注，主表只计一次。
+
+### 按推理模式选模型
+
+流式以首块可播放 PCM 为准；文本能否逐步输入，见具体接口。分句合成列入非流式。双模式在两处列出，总数按条目去重。
+
+**流式**
+
+[CuteTTS-Lite](#tts-28) · [M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [CosyVoice 2](#tts-06)
+
+**非流式**
+
+[M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [Inflect-Micro-v2-zh](#tts-04) · [Hojo-TTS-Light](#tts-03) · [Supertonic 3](#tts-20) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [Chatterbox Turbo](#tts-21) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [KittenTTS Nano](#tts-18) · [ZipVoice](#tts-10) · [Spark-TTS](#tts-26) · [Kokoro](#tts-09) · [CosyVoice 2](#tts-06) · [F5-TTS](#tts-13) · [MeloTTS](#tts-11) · [VITS](#tts-14) · [FastSpeech 2](#tts-15)
+
+**声码器组件**
+
+[Vocos](#tts-12) · [Parallel WaveGAN（2019）](#tts-23) · [MelGAN（2019）](#tts-22)
+
+
+**经典补录：** XTTS-v2、Parler-TTS Mini（流式音频输出；文本增量待测）；StyleTTS2、OpenVoice V1、Matcha-TTS（离线基线）。
 
 ### 完整收录表
 
@@ -59,13 +78,18 @@
 | [FastSpeech 2](#tts-15)<br><sub>2020 模型；此处为社区 PyTorch 实现，非自回归。 · 来源：ming024/FastSpeech2</sub> | [2020-06-08](https://arxiv.org/abs/2006.04558) · 论文公开 | [代码](https://github.com/ming024/FastSpeech2) | — | — | 相对 FastSpeech 训练速度约 3×，用于估算训练成本 [论文](https://arxiv.org/abs/2006.04558)。 | — | — | ⚪ 待核实 |
 | [Parallel WaveGAN（2019）](#tts-23)<br><sub>并行神经声码器；对照实时吞吐及音质。 · 来源：kan-bayashi/ParallelWaveGAN</sub> | [2019-10-25](https://arxiv.org/abs/1910.11480) · 论文公开 | [代码](https://github.com/kan-bayashi/ParallelWaveGAN) | — | — | 1.44M；24 kHz 单 GPU 吞吐 28.68× 实时；与 Transformer TTS 组合的主观 MOS 4.16 [论文](https://arxiv.org/abs/1910.11480)。 | — | — | ⚪ 待核实 |
 | [MelGAN（2019）](#tts-22)<br><sub>GAN 声码器；历史低延迟基线。 · 来源：descriptinc/melgan-neurips</sub> | [2019-10](https://arxiv.org/abs/1910.06711) · 论文公开 | [代码](https://github.com/descriptinc/melgan-neurips) | — | — | — | — | — | ⚪ 待核实 |
-| **GPT-SoVITS**<br><sub>少样本音色克隆与合成 · 分块输出能力需区分输入流式<br>来源：bilibili/GPT-SoVITS / lj1995/GPT-SoVITS</sub> | 2024-01-16 · HF 建仓 | [代码](https://github.com/bilibili/GPT-SoVITS) | [模型卡](https://huggingface.co/lj1995/GPT-SoVITS) | — | — | v2 ProPlus RTF 0.014（RTX 4090，1400词）；非同初始版本 | 中/英等 | ⚪ 待核实 |
+| **GPT-SoVITS**<br><sub>少样本音色克隆与合成 · 分块输出能力需区分输入流式<br>来源：RVC-Boss/GPT-SoVITS / bilibili/GPT-SoVITS / lj1995/GPT-SoVITS</sub> | 2024-01-16 · HF 建仓 | [上游](https://github.com/RVC-Boss/GPT-SoVITS) · [原链接](https://github.com/bilibili/GPT-SoVITS) | [模型卡](https://huggingface.co/lj1995/GPT-SoVITS) | — | — | v2 ProPlus RTF 0.014（RTX 4090，1400词）；非同初始版本 | 中/英等 | ⚪ 待核实 |
 | **ChatTTS**<br><sub>面向对话的韵律合成 · 可分块；权重 CC BY-NC 4.0<br>来源：2noise/ChatTTS / 2Noise/ChatTTS</sub> | 2024-05-25 · HF 建仓 | [代码](https://github.com/2noise/ChatTTS) | [模型卡](https://huggingface.co/2Noise/ChatTTS) | — | — | README：RTX4090 RTF 约0.3 | 中/英 | ⚪ 待核实 |
 | **OpenVoice V2**<br><sub>跨语言音色克隆与风格控制 · 离线为基线<br>来源：myshell-ai/OpenVoice / myshell-ai/OpenVoiceV2</sub> | 2024-04 · 发布 | [代码](https://github.com/myshell-ai/OpenVoice) | [模型卡](https://huggingface.co/myshell-ai/OpenVoiceV2) | — | — | — | 中/英等 | ⚪ 待核实 |
 | **IndexTTS-2**<br><sub>情感及音长可控零样本 TTS · 流式待验证<br>来源：index-tts/index-tts / IndexTeam/IndexTTS-2</sub> | 2025-09-08 · 发布 | [代码](https://github.com/index-tts/index-tts) | [模型卡](https://huggingface.co/IndexTeam/IndexTTS-2) | — | — | — | 中/英 | ⚪ 待核实 |
 | **OmniVoice**<br><sub>多语种扩散式语音克隆 · 非流式为基线<br>来源：k2-fsa/OmniVoice / k2-fsa/OmniVoice</sub> | 2026-03-30 · HF 建仓 | [代码](https://github.com/k2-fsa/OmniVoice) | [模型卡](https://huggingface.co/k2-fsa/OmniVoice) | 612.6M（HF 张量） | — | 上游最低 RTF 0.025（非板端） | 多语种，含中文 | ⚪ 待核实 |
 | **ZONOS3-Mini**<br><sub>原生因果波形输出；MoE 轻量算力，非轻量权重<br>来源：Zyphra/ZONOS3-Mini / Zyphra/ZONOS3-Mini</sub> | 2026-11-09 · HF 建仓 | [代码](https://github.com/Zyphra/ZONOS3-Mini) | [模型卡](https://huggingface.co/Zyphra/ZONOS3-Mini) | 800M 主干总量 / 100M 激活；HF 张量 886M | — | H100 80GB、并发8：首音频中位80 ms | 中/英等43语 | ⚪ 待核实 |
 | **Irodori-TTS v5 Small**<br><sub>流匹配音色与风格控制，非中文研究对照<br>来源：Aratako/Irodori-TTS / Aratako/Irodori-TTS-v5-Small</sub> | 2026-12-07 · HF 建仓 | [代码](https://github.com/Aratako/Irodori-TTS) | [模型卡](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) | 约1.19B | — | — | 日语 | ⚪ 待核实 |
+| [StyleTTS2](#tts-classic-styletts2)<br><sub>风格扩散与对抗训练，离线音质对照 · 来源：yl4579/StyleTTS2</sub> | [2023-06](https://arxiv.org/abs/2306.07691) · 论文首发 | [代码](https://github.com/yl4579/StyleTTS2) | — | — | — | — | 英语 | ⚪ 待核实 |
+| [OpenVoice V1](#tts-classic-openvoice-v1)<br><sub>跨语种音色转换，区别于已收录 V2 · 来源：myshell-ai/OpenVoice</sub> | [2023-12](https://arxiv.org/abs/2312.01479) · 论文首发 | [代码](https://github.com/myshell-ai/OpenVoice) | — | — | — | — | 多语；中文基础音色按版本核实 | ⚪ 待核实 |
+| [XTTS-v2](#tts-classic-xtts-v2)<br><sub>多语零样本合成；支持流式音频输出 · 来源：coqui-ai/TTS / coqui/XTTS-v2</sub> | [2023-10-31](https://huggingface.co/coqui/XTTS-v2) · HF 建仓 | [代码](https://github.com/coqui-ai/TTS) | [模型卡](https://huggingface.co/coqui/XTTS-v2) | — | — | — | 17 语含中文 | ⚪ 待核实 |
+| [Matcha-TTS](#tts-classic-matcha)<br><sub>条件流匹配非自回归声学模型 · 来源：shivammehta25/Matcha-TTS</sub> | [2023-09](https://arxiv.org/abs/2309.03199) · 论文首发 | [代码](https://github.com/shivammehta25/Matcha-TTS) | — | — | — | — | 英语 | ⚪ 待核实 |
+| [Parler-TTS Mini v1](#tts-classic-parler)<br><sub>描述控制风格；支持流式音频生成 · 来源：huggingface/parler-tts / parler-tts/parler-tts-mini-v1</sub> | [2024-06-26](https://huggingface.co/parler-tts/parler-tts-mini-v1) · HF 建仓 | [代码](https://github.com/huggingface/parler-tts) | [模型卡](https://huggingface.co/parler-tts/parler-tts-mini-v1) | 880M（官方 README） | — | — | 英语 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 
@@ -98,22 +122,6 @@
 [版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　首块可播放 PCM、实时率、中文可懂度与音色相似度。分开记录文本是否可增量输入、声学模型是否缓存状态、波形是否可分块输出。首包从提交首段文本计至首块可播放 PCM，另记参考音色缓存、包长和长文本稳定性。
-
-#### 按推理模式选模型
-
-流式以首块可播放 PCM 为准；文本能否逐步输入，见具体接口。分句合成列入非流式。双模式在两处列出，总数按条目去重。
-
-##### 流式
-
-[CuteTTS-Lite](#tts-28) · [M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [CosyVoice 2](#tts-06)
-
-##### 非流式
-
-[M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [Inflect-Micro-v2-zh](#tts-04) · [Hojo-TTS-Light](#tts-03) · [Supertonic 3](#tts-20) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [Chatterbox Turbo](#tts-21) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [KittenTTS Nano](#tts-18) · [ZipVoice](#tts-10) · [Spark-TTS](#tts-26) · [Kokoro](#tts-09) · [CosyVoice 2](#tts-06) · [F5-TTS](#tts-13) · [MeloTTS](#tts-11) · [VITS](#tts-14) · [FastSpeech 2](#tts-15)
-
-##### 声码器组件
-
-[Vocos](#tts-12) · [Parallel WaveGAN（2019）](#tts-23) · [MelGAN（2019）](#tts-22)
 
 #### 版本索引
 
@@ -149,6 +157,11 @@
 | [FastSpeech 2](#tts-15) | [2020-06-08](https://arxiv.org/abs/2006.04558) · 论文公开 | [代码](https://github.com/ming024/FastSpeech2) | ⚪ 待核实 |
 | [Parallel WaveGAN（2019）](#tts-23) | [2019-10-25](https://arxiv.org/abs/1910.11480) · 论文公开 | [代码](https://github.com/kan-bayashi/ParallelWaveGAN) | ⚪ 待核实 |
 | [MelGAN（2019）](#tts-22) | [2019-10](https://arxiv.org/abs/1910.06711) · 论文公开 | [代码](https://github.com/descriptinc/melgan-neurips) | ⚪ 待核实 |
+| [StyleTTS2](#tts-classic-styletts2) | [2023-06](https://arxiv.org/abs/2306.07691) · 论文首发 | [代码](https://github.com/yl4579/StyleTTS2) | ⚪ 待核实 |
+| [OpenVoice V1](#tts-classic-openvoice-v1) | [2023-12](https://arxiv.org/abs/2312.01479) · 论文首发 | [代码](https://github.com/myshell-ai/OpenVoice) | ⚪ 待核实 |
+| [XTTS-v2](#tts-classic-xtts-v2) | [2023-10-31](https://huggingface.co/coqui/XTTS-v2) · HF 建仓 | [代码](https://github.com/coqui-ai/TTS) · [模型卡](https://huggingface.co/coqui/XTTS-v2) | ⚪ 待核实 |
+| [Matcha-TTS](#tts-classic-matcha) | [2023-09](https://arxiv.org/abs/2309.03199) · 论文首发 | [代码](https://github.com/shivammehta25/Matcha-TTS) | ⚪ 待核实 |
+| [Parler-TTS Mini v1](#tts-classic-parler) | [2024-06-26](https://huggingface.co/parler-tts/parler-tts-mini-v1) · HF 建仓 | [代码](https://github.com/huggingface/parler-tts) · [模型卡](https://huggingface.co/parler-tts/parler-tts-mini-v1) | ⚪ 待核实 |
 
 #### 指标速览
 
@@ -495,5 +508,60 @@ GAN 声码器；历史低延迟基线。
 
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
 
+
+<a id="tts-classic-styletts2"></a>
+
+##### StyleTTS2
+
+风格扩散与对抗训练，离线音质对照。
+
+- **时间及依据**　[2023-06](https://arxiv.org/abs/2306.07691) · 论文首发。
+- **上游入口**　[代码](https://github.com/yl4579/StyleTTS2)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="tts-classic-openvoice-v1"></a>
+
+##### OpenVoice V1
+
+跨语种音色转换，区别于已收录 V2。
+
+- **时间及依据**　[2023-12](https://arxiv.org/abs/2312.01479) · 论文首发。
+- **上游入口**　[代码](https://github.com/myshell-ai/OpenVoice)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="tts-classic-xtts-v2"></a>
+
+##### XTTS-v2
+
+多语零样本合成；支持流式音频输出。
+
+- **时间及依据**　[2023-10-31](https://huggingface.co/coqui/XTTS-v2) · HF 建仓。
+- **上游入口**　[代码](https://github.com/coqui-ai/TTS) · [模型卡](https://huggingface.co/coqui/XTTS-v2)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="tts-classic-matcha"></a>
+
+##### Matcha-TTS
+
+条件流匹配非自回归声学模型。
+
+- **时间及依据**　[2023-09](https://arxiv.org/abs/2309.03199) · 论文首发。
+- **上游入口**　[代码](https://github.com/shivammehta25/Matcha-TTS)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="tts-classic-parler"></a>
+
+##### Parler-TTS Mini v1
+
+描述控制风格；支持流式音频生成。
+
+- **时间及依据**　[2024-06-26](https://huggingface.co/parler-tts/parler-tts-mini-v1) · HF 建仓。
+- **上游入口**　[代码](https://github.com/huggingface/parler-tts) · [模型卡](https://huggingface.co/parler-tts/parler-tts-mini-v1)。
+- **参数与评测**　参数：880M（官方 README）；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
 
 </details>

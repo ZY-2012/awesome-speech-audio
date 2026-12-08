@@ -1,10 +1,10 @@
 <!-- FILE: topics/asr.md -->
-## 🎧 语音识别 Automatic Speech Recognition
+## 语音识别 ASR
 
 > 中文 CER、稳定 partial 延迟、final 延迟与实时率。
 
 
-[返回 README](../README.md) · [上一类：语音合成](tts.md) · [下一类：语音对话助手](assistant.md)
+[首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：语音合成](tts.md) · [下一类：语音对话助手](assistant.md)
 
 ### 已适配区
 
@@ -26,7 +26,22 @@
 
 **新补录推理模式：** Nemotron 3.5（缓存真流式/批量）、FireRedASR2-AED（离线）、TurboCTC（流式待核）； 流式：Vosk、Sherpa-NCNN · 非流式：faster-whisper、WhisperX、Distil-Whisper；faster-whisper 的滚动切块另计。
 
-历史流式/非流式双入口保留在原有资料折叠区，双模式不重复计数。
+双模式在正文标注，主表只计一次。
+
+### 按推理模式选模型
+
+流式以话音结束前可获得中间文本为准。各条目注明增量推理、滚动窗口或部署包提供的能力。双模式在两处列出，总数按条目去重。
+
+**流式**
+
+[Qwen3-ASR-0.6B](#asr-07) · [Moonshine Streaming Tiny](#asr-11) · [Fun-ASR](#asr-09) · [SenseVoiceSmall](#asr-05) · [Paraformer-streaming](#asr-02) · [Zipformer / streaming transducer](#asr-01) · [Whisper.cpp](#asr-12) · [Sherpa-ONNX](#asr-14) · [Conv-Emformer Transducer](#asr-13) · [WeNet / U2](#asr-03)
+
+**非流式**
+
+[MOSS-Transcribe-Diarize](#asr-10) · [Qwen3-ASR-0.6B](#asr-07) · [Fun-ASR](#asr-09) · [FireRedASR AED-L](#asr-06) · [Moonshine](#asr-04) · [SenseVoiceSmall](#asr-05) · [Whisper.cpp](#asr-12) · [Sherpa-ONNX](#asr-14) · [Whisper](#asr-08) · [WeNet / U2](#asr-03)
+
+
+**经典补录：** SeamlessStreaming（流式）；wav2vec 2.0、HuBERT、MMS、Conformer-CTC Small（整段基线）；WavLM 为语音表征组件，非独立识别器。
 
 ### 完整收录表
 
@@ -54,6 +69,12 @@
 | **Nemotron 3.5 ASR Streaming 0.6B**<br><sub>缓存真流式与批量双模式<br>来源：NVIDIA/NeMo-Speech.cpp / nvidia/nemotron-3.5-asr-streaming-0.6b</sub> | 2026-06-04 · 模型卡发布 | [代码](https://github.com/NVIDIA/NeMo-Speech.cpp) | [模型卡](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | 600M；HF 张量638M | — | 80/160/320/560/1120 ms 可配置块长（不等于实测延迟） | 普通话及多语 | ⚪ 待核实 |
 | **FireRedASR2-AED**<br><sub>中文离线AED；社区CTC不是此检查点<br>来源：FireRedTeam/FireRedASR2S / FireRedTeam/FireRedASR2-AED</sub> | 2026-02-12 · 发布 | [代码](https://github.com/FireRedTeam/FireRedASR2S) | [模型卡](https://huggingface.co/FireRedTeam/FireRedASR2-AED) | — | 4普通话集平均CER 3.05%；19方言集11.67% | H20 TensorRT-LLM 相对 PyTorch 12.7×（AISHELL-1） | 中/英/方言 | ⚪ 待核实 |
 | **Granite Speech 5.0 TurboCTC**<br><sub>紧凑CTC；中文不支持，流式待核<br>来源：handy-computer/transcribe.cpp / ibm-granite/granite-speech-5.0-470m-turboctc</sub> | 2026-10-21 · 多语版本 | [代码](https://github.com/handy-computer/transcribe.cpp) | [模型卡](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) | 470M | 英文九集平均WER 5.51% | — | 英/法/德/西/葡/意/日 | ⚪ 待核实 |
+| [wav2vec 2.0 Base 960h](#asr-classic-wav2vec2)<br><sub>预训练编码器＋CTC 英语识别 · 来源：facebookresearch/fairseq / facebook/wav2vec2-base-960h</sub> | [2020-06](https://arxiv.org/abs/2006.11477) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/wav2vec2-base-960h) | 94.4M（HF 张量） | — | — | 英语 | ⚪ 待核实 |
+| [HuBERT Large LS960 FT](#asr-classic-hubert)<br><sub>自监督语音表征，微调后用于 ASR · 来源：facebookresearch/fairseq / facebook/hubert-large-ls960-ft</sub> | [2021-06](https://arxiv.org/abs/2106.07447) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/hubert-large-ls960-ft) | — | — | — | 英语 | ⚪ 待核实 |
+| [MMS-1B-All](#asr-classic-mms)<br><sub>多语种 CTC；按语言加载 adapter · 来源：facebookresearch/fairseq / facebook/mms-1b-all</sub> | [2023-05-27](https://huggingface.co/facebook/mms-1b-all) · HF 建仓 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/mms-1b-all) | 约 1B（模型卡） | — | — | 1162 语，含中文 | ⚪ 待核实 |
+| [SeamlessStreaming](#asr-classic-seamless)<br><sub>增量识别及翻译，多语流式对照 · 来源：facebookresearch/seamless_communication / facebook/seamless-streaming</sub> | [2023-11-29](https://huggingface.co/facebook/seamless-streaming) · HF 建仓 | [代码](https://github.com/facebookresearch/seamless_communication) | [模型卡](https://huggingface.co/facebook/seamless-streaming) | 2.5B（模型卡） | — | — | 多语，含中文 | ⚪ 待核实 |
+| [WavLM Large](#asr-classic-wavlm)<br><sub>预训练语音表征，需接 ASR 任务头 · 来源：microsoft/unilm / microsoft/wavlm-large</sub> | [2021-10](https://arxiv.org/abs/2110.13900) · 论文首发 | [代码](https://github.com/microsoft/unilm) | [模型卡](https://huggingface.co/microsoft/wavlm-large) | — | — | — | 英语预训练 | ⚪ 待核实 |
+| [NeMo Conformer-CTC Small (en-US)](#asr-classic-conformer)<br><sub>小型非自回归 CTC 英语识别 · 来源：NVIDIA-NeMo/Speech / nvidia/stt_en_conformer_ctc_small</sub> | [2023-06-12](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) · HF 建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) | [模型卡](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) | 约 13M | v1.6.0 greedy：LibriSpeech clean/other WER 3.7%/8.1% | — | 英语 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 
@@ -87,18 +108,6 @@
 
 > **本栏关注**　中文错字率、首个稳定文本、右视野与尾延迟。记录 chunk、右视野、历史缓存及尾静音，分别报首个 partial、稳定文本延迟、final 延迟。普通话报 CER、英语报 WER；保留数据集、标点/数字归一化规则。
 
-#### 按推理模式选模型
-
-流式以话音结束前可获得中间文本为准。各条目注明增量推理、滚动窗口或部署包提供的能力。双模式在两处列出，总数按条目去重。
-
-##### 流式
-
-[Qwen3-ASR-0.6B](#asr-07) · [Moonshine Streaming Tiny](#asr-11) · [Fun-ASR](#asr-09) · [SenseVoiceSmall](#asr-05) · [Paraformer-streaming](#asr-02) · [Zipformer / streaming transducer](#asr-01) · [Whisper.cpp](#asr-12) · [Sherpa-ONNX](#asr-14) · [Conv-Emformer Transducer](#asr-13) · [WeNet / U2](#asr-03)
-
-##### 非流式
-
-[MOSS-Transcribe-Diarize](#asr-10) · [Qwen3-ASR-0.6B](#asr-07) · [Fun-ASR](#asr-09) · [FireRedASR AED-L](#asr-06) · [Moonshine](#asr-04) · [SenseVoiceSmall](#asr-05) · [Whisper.cpp](#asr-12) · [Sherpa-ONNX](#asr-14) · [Whisper](#asr-08) · [WeNet / U2](#asr-03)
-
 #### 版本索引
 
 14 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
@@ -119,6 +128,12 @@
 | [Conv-Emformer Transducer](#asr-13) | [2022-12-08](https://huggingface.co/csukuangfj/icefall-asr-wenetspeech-conv-emformer-transducer-stateless-small-2022-12-08) · HF 权重建仓 | [代码](https://github.com/k2-fsa/icefall) · [模型卡](https://huggingface.co/csukuangfj/icefall-asr-wenetspeech-conv-emformer-transducer-stateless-small-2022-12-08) | ⚪ 待核实 |
 | [Whisper](#asr-08) | [2022-09-26](https://huggingface.co/openai/whisper-small) · HF 权重建仓 | [代码](https://github.com/openai/whisper) · [模型卡](https://huggingface.co/openai/whisper-small) | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Whisper) |
 | [WeNet / U2](#asr-03) | [2021](https://github.com/wenet-e2e/wenet) · WeNet 论文 | [代码](https://github.com/wenet-e2e/wenet) | ⚪ 待核实 |
+| [wav2vec 2.0 Base 960h](#asr-classic-wav2vec2) | [2020-06](https://arxiv.org/abs/2006.11477) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) · [模型卡](https://huggingface.co/facebook/wav2vec2-base-960h) | ⚪ 待核实 |
+| [HuBERT Large LS960 FT](#asr-classic-hubert) | [2021-06](https://arxiv.org/abs/2106.07447) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) · [模型卡](https://huggingface.co/facebook/hubert-large-ls960-ft) | ⚪ 待核实 |
+| [MMS-1B-All](#asr-classic-mms) | [2023-05-27](https://huggingface.co/facebook/mms-1b-all) · HF 建仓 | [代码](https://github.com/facebookresearch/fairseq) · [模型卡](https://huggingface.co/facebook/mms-1b-all) | ⚪ 待核实 |
+| [SeamlessStreaming](#asr-classic-seamless) | [2023-11-29](https://huggingface.co/facebook/seamless-streaming) · HF 建仓 | [代码](https://github.com/facebookresearch/seamless_communication) · [模型卡](https://huggingface.co/facebook/seamless-streaming) | ⚪ 待核实 |
+| [WavLM Large](#asr-classic-wavlm) | [2021-10](https://arxiv.org/abs/2110.13900) · 论文首发 | [代码](https://github.com/microsoft/unilm) · [模型卡](https://huggingface.co/microsoft/wavlm-large) | ⚪ 待核实 |
+| [NeMo Conformer-CTC Small (en-US)](#asr-classic-conformer) | [2023-06-12](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) · HF 建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) · [模型卡](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) | ⚪ 待核实 |
 
 #### 指标速览
 
@@ -302,5 +317,71 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
 
+
+<a id="asr-classic-wav2vec2"></a>
+
+##### wav2vec 2.0 Base 960h
+
+预训练编码器＋CTC 英语识别。
+
+- **时间及依据**　[2020-06](https://arxiv.org/abs/2006.11477) · 论文首发。
+- **上游入口**　[代码](https://github.com/facebookresearch/fairseq) · [模型卡](https://huggingface.co/facebook/wav2vec2-base-960h)。
+- **参数与评测**　参数：94.4M（HF 张量）；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="asr-classic-hubert"></a>
+
+##### HuBERT Large LS960 FT
+
+自监督语音表征，微调后用于 ASR。
+
+- **时间及依据**　[2021-06](https://arxiv.org/abs/2106.07447) · 论文首发。
+- **上游入口**　[代码](https://github.com/facebookresearch/fairseq) · [模型卡](https://huggingface.co/facebook/hubert-large-ls960-ft)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="asr-classic-mms"></a>
+
+##### MMS-1B-All
+
+多语种 CTC；按语言加载 adapter。
+
+- **时间及依据**　[2023-05-27](https://huggingface.co/facebook/mms-1b-all) · HF 建仓。
+- **上游入口**　[代码](https://github.com/facebookresearch/fairseq) · [模型卡](https://huggingface.co/facebook/mms-1b-all)。
+- **参数与评测**　参数：约 1B（模型卡）；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="asr-classic-seamless"></a>
+
+##### SeamlessStreaming
+
+增量识别及翻译，多语流式对照。
+
+- **时间及依据**　[2023-11-29](https://huggingface.co/facebook/seamless-streaming) · HF 建仓。
+- **上游入口**　[代码](https://github.com/facebookresearch/seamless_communication) · [模型卡](https://huggingface.co/facebook/seamless-streaming)。
+- **参数与评测**　参数：2.5B（模型卡）；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="asr-classic-wavlm"></a>
+
+##### WavLM Large
+
+预训练语音表征，需接 ASR 任务头。
+
+- **时间及依据**　[2021-10](https://arxiv.org/abs/2110.13900) · 论文首发。
+- **上游入口**　[代码](https://github.com/microsoft/unilm) · [模型卡](https://huggingface.co/microsoft/wavlm-large)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="asr-classic-conformer"></a>
+
+##### NeMo Conformer-CTC Small (en-US)
+
+小型非自回归 CTC 英语识别。
+
+- **时间及依据**　[2023-06-12](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) · HF 建仓。
+- **上游入口**　[代码](https://github.com/NVIDIA-NeMo/Speech) · [模型卡](https://huggingface.co/nvidia/stt_en_conformer_ctc_small)。
+- **参数与评测**　参数：约 13M；质量：v1.6.0 greedy：LibriSpeech clean/other WER 3.7%/8.1%；速度：—。
+- **AXERA 适配**　⚪ 待核实。
 
 </details>
