@@ -1,4 +1,54 @@
-# 语音对话助手
+## 🤖 语音对话助手 Speech Assistant
+
+> 中文多轮任务成功率、打断恢复、停说至首 PCM。
+
+[返回总览](../README.md) · [维护协议](../docs/maintenance.md) · [更新记录](../CHANGELOG.md)
+
+### 已适配区
+
+> 本轮先统一栏目结构，不在此阶段重新判定既有适配结论。第 4 轮将逐项对照 AXERA 官方 GitHub 与 Hugging Face 入口复核。
+
+| 模型/工程 | AXERA 状态 | 官方适配依据 |
+|---|---|---|
+| 第 4 轮统一核验并迁移 | — | — |
+
+### 待关注候选区
+
+> 第 2、3 轮依据 GitHub stars、近期提交与 Hugging Face 下载量/更新时间补录；未完成链接核验的条目统一标记为 ⚪。
+
+| 候选方向 | 关注重点 | 核实状态 |
+|---|---|---|
+| 待第 2 轮检索补录 | 参数规模、中文能力、流式能力、质量与速度 | ⚪ 待核实 |
+
+### 完整收录表
+
+| 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
+|---|---|---|---|---|---|---|---|---|
+| 第 2 轮起按来源核验后迁移既有条目 | — | — | — | — | — | — | — | ⚪ 待核实 |
+
+<details>
+<summary>选型建议（第 2–3 轮补充）</summary>
+
+- **中文轻量流式：** 待按端侧芯片、流式接口和中文实测结果筛选。
+- **通用离线：** 待按质量、参数量及推理资源筛选。
+- **研究对比：** 保留有论文、模型卡或可复现实验的代表性工程。
+
+</details>
+
+<details>
+<summary>补充说明：收录标准、数据口径与待补录项</summary>
+
+- 主表范围：2019 年至今；2019 年以前的经典工程单列为“经典参考”。
+- 数据只采用上游 README、模型卡、论文或官方部署记录；未披露的数据写“—”。
+- 适配状态以 AXERA 官方 GitHub / Hugging Face 可核实条目为准。
+- 本轮保留既有内容及锚点，下一轮再按统一表格迁移，避免丢失历史信息。
+
+</details>
+
+---
+
+<details>
+<summary>现有专栏内容（原文保留，下一轮统一迁移）</summary>
 
 [首页](../README.md)　/　语音助手　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
 
@@ -6,7 +56,7 @@
 
 > **本栏关注**　停说到出声、多轮理解、打断和常驻内存。先用同一组中文音频测回答正确率、纠正后的三轮记忆。再固定同一 TTS，测停说至首文本、首 PCM 和打断恢复时间。区分端到端、两级和三级级联。
 
-## 版本索引
+#### 版本索引
 
 11 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
 
@@ -24,9 +74,9 @@
 | [Qwen2.5-Omni-3B](#assistant-03) | [2025-04-30](https://github.com/QwenLM/Qwen2.5-Omni) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-3B) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Qwen2.5-Omni-3B.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
 | [LLaMA-Omni 2 Bilingual](#assistant-07) | [2025-04-15](https://huggingface.co/ICTNLP/LLaMA-Omni2-1.5B-Bilingual) · HF 权重建仓 | [代码](https://github.com/ictnlp/LLaMA-Omni2) · [模型卡](https://huggingface.co/ICTNLP/LLaMA-Omni2-1.5B-Bilingual) | ⚪ 待核实 |
 
-## 指标速览
+#### 指标速览
 
-### 语音理解与交互时序
+##### 语音理解与交互时序
 
 | 版本 | 公开结果 | 测量对象 |
 |---|---|---|
@@ -35,13 +85,13 @@
 | [Haru-4B](#assistant-09) | 133 ms / 帧 | 双工状态更新时间 |
 | [EdgeIn-v1](#assistant-11) | 完整 JSON 正确率 93.49% | FSC 未见说话人的语音命令 |
 
-## 参数与评测
+#### 参数与评测
 
 HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
 
 <a id="assistant-10"></a>
 
-### Rush-0.8B
+##### Rush-0.8B
 
 语音输入、文本主干与适配器；中文开放问答和完整出声链路需按权重实测。
 
@@ -50,7 +100,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="assistant-02"></a>
 
-### AX8850 M.2 助手
+##### AX8850 M.2 助手
 
 主机 + M.2 加速，适合 AX8850 对照。
 
@@ -60,7 +110,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="assistant-09"></a>
 
-### Haru-4B
+##### Haru-4B
 
 用户已有移植工作；4B 级全双工参照。
 
@@ -71,7 +121,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="assistant-04"></a>
 
-### LFM3-Omni-2B
+##### LFM3-Omni-2B
 
 2.17B 总量；语音直接问答，文本输出可外接 TTS。
 
@@ -82,7 +132,7 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 <a id="assistant-01"></a>
 
-### AX Audio SDK（级联）
+##### AX Audio SDK（级联）
 
 TEN-VAD、SenseVoice、Qwen3-1.7B、Hojo；C++ 常驻。
 
@@ -91,7 +141,7 @@ TEN-VAD、SenseVoice、Qwen3-1.7B、Hojo；C++ 常驻。
 
 <a id="assistant-11"></a>
 
-### EdgeIn-v1
+##### EdgeIn-v1
 
 中英语音指令、文本回答；约 2.03B 全量。
 
@@ -102,7 +152,7 @@ TEN-VAD、SenseVoice、Qwen3-1.7B、Hojo；C++ 常驻。
 
 <a id="assistant-06"></a>
 
-### Audio-Interaction
+##### Audio-Interaction
 
 每 0.4 s 音频块决策，流式输入并输出文本。
 
@@ -113,7 +163,7 @@ TEN-VAD、SenseVoice、Qwen3-1.7B、Hojo；C++ 常驻。
 
 <a id="assistant-08"></a>
 
-### MiniMind-O
+##### MiniMind-O
 
 轻量语音交互；对照短问答与多轮记忆。
 
@@ -123,7 +173,7 @@ TEN-VAD、SenseVoice、Qwen3-1.7B、Hojo；C++ 常驻。
 
 <a id="assistant-05"></a>
 
-### Eureka-Audio-Instruct
+##### Eureka-Audio-Instruct
 
 Qwen3-1.7B + Whisper 编码器；完整权重约 2.54B。
 
@@ -133,7 +183,7 @@ Qwen3-1.7B + Whisper 编码器；完整权重约 2.54B。
 
 <a id="assistant-03"></a>
 
-### Qwen2.5-Omni-3B
+##### Qwen2.5-Omni-3B
 
 Thinker/Talker；支持纯文本回答后外接 TTS。
 
@@ -144,7 +194,7 @@ Thinker/Talker；支持纯文本回答后外接 TTS。
 
 <a id="assistant-07"></a>
 
-### LLaMA-Omni 2 Bilingual
+##### LLaMA-Omni 2 Bilingual
 
 中英双语，1.5B 指语言主干；研究权重。
 
@@ -153,3 +203,6 @@ Thinker/Talker；支持纯文本回答后外接 TTS。
 - **来源**　[代码](https://github.com/ictnlp/LLaMA-Omni2) · [模型卡](https://huggingface.co/ICTNLP/LLaMA-Omni2-1.5B-Bilingual)
 
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
+
+
+</details>
