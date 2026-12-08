@@ -1,17 +1,10 @@
 # 音频降噪与增强
 
-[首页](../README.md)　/　降噪与增强　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
+[首页](../README.md)　/　降噪与增强　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
+
+[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　DNSMOS、PESQ、STOI 与算法延时。以相同噪声、输入 SNR 与采样率比较 DNSMOS、STOI、PESQ；另测帧长、lookahead、CPU 前后处理和完整链路 RTF。
-
-## 指标速览
-
-### 板端处理速度
-
-| 工程 | 输入 | AX 端结果 | 计时范围 |
-|---|---|---|---|
-| [FastEnhancer Tiny](#denoise-07) | 16 / 48 kHz | C++ RTF 0.02 / 0.05 | AX650，剔除加载 |
-| [H-GTCRN](#denoise-02) | 16 kHz | RTF 约 0.36 | AX650，CPU 与 NPU 全链路 |
 
 ## 版本索引
 
@@ -26,6 +19,15 @@
 | [DeepFilterNet](#denoise-04) | [2021-10](https://arxiv.org/abs/2110.05588) · 论文公开 | [代码](https://github.com/Rikorose/DeepFilterNet) | ⚪ 待核实 |
 | [FullSubNet](#denoise-05) | [2020-10](https://arxiv.org/abs/2010.15508) · 论文公开 | [代码](https://github.com/Audio-WestlakeU/FullSubNet) | ⚪ 待核实 |
 | [DNS Challenge](#denoise-06) | [2020-01-14](https://github.com/microsoft/DNS-Challenge/commit/02f176a0d112ebe41257d3c9407ca7f324135705) · 工程提交 | [代码](https://github.com/microsoft/DNS-Challenge) | ⚪ 待核实 |
+
+## 指标速览
+
+### 板端处理速度
+
+| 工程 | 输入 | AX 端结果 | 计时范围 |
+|---|---|---|---|
+| [FastEnhancer Tiny](#denoise-07) | 16 / 48 kHz | C++ RTF 0.02 / 0.05 | AX650，剔除加载 |
+| [H-GTCRN](#denoise-02) | 16 kHz | RTF 约 0.36 | AX650，CPU 与 NPU 全链路 |
 
 ## 参数与评测
 

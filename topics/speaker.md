@@ -1,19 +1,10 @@
 # 声纹识别与说话人分离标注
 
-[首页](../README.md)　/　声纹与说话人　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
+[首页](../README.md)　/　声纹与说话人　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
+
+[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　声纹验证 EER 与分离标注 DER。声纹验证报告 EER/minDCF 与 trials；多人分离标注另报 DER、collar、是否含重叠。记录 embedding 窗长、步长及阈值。
-
-## 指标速览
-
-### 中文声纹验证
-
-| 模型 | 参数 | VoxCeleb1-O EER ↓ | CNCeleb EER ↓ | 3D-Speaker EER ↓ |
-|---|---:|---:|---:|---:|
-| [ERes2NetV2](#speaker-01) | 17.8M | 0.61% | 6.14% | 6.52% |
-| [CAM++](#speaker-02) | 7.2M | 0.65% | 6.78% | 7.75% |
-
-两行来自 3D-Speaker 的同一张验证表。多人录音的分离标注使用 DER，详见下方 pyannote 与 Sortformer 条目。
 
 ## 版本索引
 
@@ -27,6 +18,17 @@
 | [CAMPPlus](#speaker-02) | [2023-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) |
 | [ECAPA-TDNN](#speaker-03) | [2022-03-02](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) · HF 权重建仓 | [代码](https://github.com/speechbrain/speechbrain) · [模型卡](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | ⚪ 待核实 |
 | [WavLM speaker verification](#speaker-06) | [2022-03-02](https://huggingface.co/microsoft/wavlm-base-plus-sv) · HF 权重建仓 | [代码](https://github.com/microsoft/unilm) · [模型卡](https://huggingface.co/microsoft/wavlm-base-plus-sv) | ⚪ 待核实 |
+
+## 指标速览
+
+### 中文声纹验证
+
+| 模型 | 参数 | VoxCeleb1-O EER ↓ | CNCeleb EER ↓ | 3D-Speaker EER ↓ |
+|---|---:|---:|---:|---:|
+| [ERes2NetV2](#speaker-01) | 17.8M | 0.61% | 6.14% | 6.52% |
+| [CAM++](#speaker-02) | 7.2M | 0.65% | 6.78% | 7.75% |
+
+两行来自 3D-Speaker 的同一张验证表。多人录音的分离标注使用 DER，详见下方 pyannote 与 Sortformer 条目。
 
 ## 参数与评测
 

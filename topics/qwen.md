@@ -1,20 +1,10 @@
 # Qwen 系列语言主干
 
-[首页](../README.md)　/　Qwen 语言主干　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
+[首页](../README.md)　/　Qwen 语言主干　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
+
+[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　中文能力、首 token、解码速度与板端内存。区分 Base 和 Instruct，记录实际 checkpoint、量化、上下文、prefill/decode tok/s、首 token 和 KV 占用；多轮中文指令固定测试题。
-
-## 指标速览
-
-### AX650 文本解码
-
-| 检查点 | 精度 | 解码速度 ↑ | CMM |
-|---|---|---:|---:|
-| [Qwen2.5-0.5B-Instruct](#qwen-03) | W8A16 / W4A16 | 28 / 44 tok/s | — |
-| [Qwen3-0.6B](#qwen-10) | W8A16 | 16.90 tok/s | 1.3 GiB |
-| [Qwen3-1.7B](#qwen-04) | W8A16 | 8.6 tok/s | 2.4 GiB |
-
-各部署包分别测量，解码速度与首 token 延迟分开记录。
 
 ## 版本索引
 
@@ -32,6 +22,18 @@
 | [Qwen2](#qwen-02) | [2024-06-06](https://github.com/QwenLM/Qwen2) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2) · [模型卡](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct) | ⚪ 待核实 |
 | [Qwen 1.5](#qwen-01) | [2024-02-05](https://github.com/QwenLM/Qwen1.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen1.5) · [模型卡](https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat) | ⚪ 待核实 |
 | [Qwen（2023）](#qwen-07) | [2023-11-30](https://huggingface.co/Qwen/Qwen-1_8B) · HF 权重建仓 | [代码](https://github.com/QwenLM/Qwen) · [模型卡](https://huggingface.co/Qwen/Qwen-1_8B) | ⚪ 待核实 |
+
+## 指标速览
+
+### AX650 文本解码
+
+| 检查点 | 精度 | 解码速度 ↑ | CMM |
+|---|---|---:|---:|
+| [Qwen2.5-0.5B-Instruct](#qwen-03) | W8A16 / W4A16 | 28 / 44 tok/s | — |
+| [Qwen3-0.6B](#qwen-10) | W8A16 | 16.90 tok/s | 1.3 GiB |
+| [Qwen3-1.7B](#qwen-04) | W8A16 | 8.6 tok/s | 2.4 GiB |
+
+各部署包分别测量，解码速度与首 token 延迟分开记录。
 
 ## 参数与评测
 
