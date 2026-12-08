@@ -14,6 +14,8 @@
 
 ### 待关注候选区
 
+- **FlashVAD v0.1**：因果流式ONNX；实验阶段非生产推荐。
+
 - **pyannote VAD**：模型卡版本；非 diarization 主任务。
 - **ricky0123/vad**：JS 流式集成参考，不是新网络。
 - **Earshot**：流式、无需浮点。
@@ -34,6 +36,7 @@
 | **Earshot**<br><sub>Rust 超轻量流式检测 · 流式、无需浮点<br>来源：pykeio/earshot</sub> | 2026 · PyPI 发布 | [代码](https://github.com/pykeio/earshot) | — | — | AISHELL-4 AUROC 0.93、80%召回 FPR 5.8% | Ryzen 7 5800X 单线程 SIMD RTF 0.00005 | 语音（含中文评测） | ⚪ 待核实 |
 | **rVADfast**<br><sub>无监督鲁棒语音活动检测 · 分段算法参考<br>来源：zhenghuatan/rVADfast</sub> | 2019-06 · 预印本 | [代码](https://github.com/zhenghuatan/rVADfast) | — | 非神经算法 | — | — | 语音 | ⚪ 待核实 |
 | **SpeechBrain CRDNN VAD**<br><sub>小型卷积循环语音活动检测 · 模型独立；流式需验证<br>来源：speechbrain/speechbrain / speechbrain/vad-crdnn-libriparty</sub> | 2022-03-02 · HF 建仓 | [代码](https://github.com/speechbrain/speechbrain) | [模型卡](https://huggingface.co/speechbrain/vad-crdnn-libriparty) | — | — | — | 英语评测 | ⚪ 待核实 |
+| **FlashVAD v0.1**<br><sub>因果流式ONNX；实验阶段非生产推荐<br>来源：codingstark-dev/flashvad / oss-codes/flashvad</sub> | 2026-07-27 · HF 建仓 | [代码](https://github.com/codingstark-dev/flashvad) | [模型卡](https://huggingface.co/oss-codes/flashvad) | 46,170 | 公开30段集误报26.3%（有选型偏差） | — | 多语训练，无中文验证 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 

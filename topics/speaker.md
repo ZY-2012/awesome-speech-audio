@@ -8,11 +8,14 @@
 
 ### 已适配区
 
-[ERes2NetV2 / 3D-Speaker](#speaker-01) 🟢 · [CAMPPlus](#speaker-02) 🟢 · [Sortformer](#speaker-05) 🟡 · [pyannote.audio](#speaker-04) 🟡
+[ERes2NetV2 / 3D-Speaker](#speaker-01) 🟢 · [CAMPPlus](#speaker-02) 🟢 · [Sortformer](#speaker-05) 🟡 · [pyannote.audio](#speaker-04) 🟡 · Nemotron-3-Diarization 🟢
 
 > 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
 
 ### 待关注候选区
+
+- **pyannote community-1**：离线分离标注；区别3.1，权重需授权访问。
+- **SEED**：扩散声纹嵌入增强；研究对照。
 
 - **WeSpeaker / ResNet34-LM**：HF 为 pyannote 集成检查点。
 - **VoxCeleb trainer**：训练框架；不等同单一模型。
@@ -26,6 +29,7 @@
 |---|---|---|---|---|---|---|---|---|
 | [ERes2NetV2 / 3D-Speaker](#speaker-01)<br><sub>说话人验证 embedding，阈值需按场景标定。 · 来源：modelscope/3D-Speaker</sub> | [2024-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | — | — | 17.8M；VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.61% / 6.14% / 6.52%。 | AX650 单次推理 5.09 ms（模型卡）。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/3D-Speaker.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/3D-Speaker) |
 | [CAMPPlus](#speaker-02)<br><sub>声纹 embedding；工程含跨话段聚类。 · 来源：modelscope/3D-Speaker</sub> | [2023-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | — | — | 7.2M；VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.65% / 6.78% / 7.75%。 | AX650 NPU1；每 0.75 s 取样，非推理延迟。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) |
+| **Nemotron-3-Diarization**<br><sub>最多8人，流式/离线；独立于4spk-v1<br>来源：NVIDIA/NeMo-Speech.cpp / nvidia/Nemotron-3-Diarization</sub> | 2026-09-23 · 发布 | [代码](https://github.com/NVIDIA/NeMo-Speech.cpp) | [模型卡](https://huggingface.co/nvidia/Nemotron-3-Diarization) | — | AX650N AMI两场低延迟DER 29.08% | AX650N NPU3 C++ RTF 0.179（低延迟）；0.0066（offline） | 中/英（AX包标签） | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Nemotron-3-Diarization.AXERA) |
 | [Sortformer](#speaker-05)<br><sub>多说话人分离标注；AX 包为 Nemotron-3，谱系线索 · 来源：NVIDIA-NeMo/Speech</sub> | [2024-12-09](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) · HF 权重建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) | [模型卡](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) | HF 张量统计 123.5M。 | 123M；4spk-v1 默认后处理，DIHARD3-Eval DER 16.28%，CH109 DER 6.27%。 | 不同变体。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Nemotron-3-Diarization.AXERA) |
 | [pyannote.audio](#speaker-04)<br><sub>多人会议分离标注；关注 DER。 · 来源：pyannote/pyannote-audio</sub> | [2023-11-16](https://huggingface.co/pyannote/speaker-diarization-3.1) · HF 权重建仓 | [代码](https://github.com/pyannote/pyannote-audio) | [模型卡](https://huggingface.co/pyannote/speaker-diarization-3.1) | — | speaker-diarization-3.1，Full 口径 DER：AMI headset mix 18.8%，DIHARD 3 21.7%，VoxConverse v0.3 11.3%。 | 官方包具体版本需复核。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/pyannote-speaker-diarization.axera) |
 | [ECAPA-TDNN](#speaker-03)<br><sub>说话人验证，VoxCeleb 预训练。 · 来源：speechbrain/speechbrain</sub> | [2022-03-02](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) · HF 权重建仓 | [代码](https://github.com/speechbrain/speechbrain) | [模型卡](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | — | SpeechBrain 权重，VoxCeleb1-test cleaned EER 0.80%。 | 作者卡 VoxCeleb EER 0.80%（05-03-21 版）。 | — | ⚪ 待核实 |
@@ -35,6 +39,8 @@
 | **VoiceprintRecognition-Pytorch**<br><sub>声纹训练和推理工程 · 适配前拆分具体网络<br>来源：yeyupiaoling/VoiceprintRecognition-Pytorch</sub> | 2024-10-12 · v1.1 | [代码](https://github.com/yeyupiaoling/VoiceprintRecognition-Pytorch) | — | 随模型 | — | — | 中文数据可选 | ⚪ 待核实 |
 | **SSLSV**<br><sub>自监督说话人验证训练 · 研究对照<br>来源：theolepage/sslsv</sub> | 2025-06 · v2.0 | [代码](https://github.com/theolepage/sslsv) | — | 随模型 | — | — | 语音 | ⚪ 待核实 |
 | **Diart**<br><sub>低延迟在线说话人标注 · 流式管线；非单网络<br>来源：juanmc2005/diart</sub> | 2021 · 论文 | [代码](https://github.com/juanmc2005/diart) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **pyannote community-1**<br><sub>离线分离标注；区别3.1，权重需授权访问<br>来源：pyannote/pyannote-audio / pyannote/speaker-diarization-community-1</sub> | 2025-09 · 模型卡评测版本 | [代码](https://github.com/pyannote/pyannote-audio) | [模型卡](https://huggingface.co/pyannote/speaker-diarization-community-1) | — | CALLHOME DER 26.7%；VoxConverse v0.3 11.2% | — | 语音 | ⚪ 待核实 |
+| **SEED**<br><sub>扩散声纹嵌入增强；研究对照<br>来源：kaistmm/seed-pytorch</sub> | 2025-05 · 预印本 | [代码](https://github.com/kaistmm/seed-pytorch) | — | — | 环境失配评测作者报告识别准确度较基线最高改善19.6% | — | 语音 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 

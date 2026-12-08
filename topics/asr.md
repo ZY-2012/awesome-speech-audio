@@ -14,13 +14,17 @@
 
 ### 待关注候选区
 
+- **Nemotron 3.5 ASR Streaming 0.6B**：缓存真流式与批量双模式。
+- **FireRedASR2-AED**：中文离线AED；社区CTC不是此检查点。
+- **Granite Speech 5.0 TurboCTC**：紧凑CTC；中文不支持，流式待核。
+
 - **faster-whisper / small**：离线模型；切块工程流式。
 - **WhisperX**：非流式。
 - **Vosk API**：流式。
 - **Distil-Whisper large-v3**：离线；非中文。
 - **Sherpa-NCNN / 双语小型 Zipformer**：流式；非独立新架构。
 
-**新补录推理模式：** 流式：Vosk、Sherpa-NCNN · 非流式：faster-whisper、WhisperX、Distil-Whisper；faster-whisper 的滚动切块另计。
+**新补录推理模式：** Nemotron 3.5（缓存真流式/批量）、FireRedASR2-AED（离线）、TurboCTC（流式待核）； 流式：Vosk、Sherpa-NCNN · 非流式：faster-whisper、WhisperX、Distil-Whisper；faster-whisper 的滚动切块另计。
 
 历史流式/非流式双入口保留在原有资料折叠区，双模式不重复计数。
 
@@ -47,6 +51,9 @@
 | **Vosk API**<br><sub>轻量离线端侧连续识别 · 流式<br>来源：alphacep/vosk-api</sub> | 2019-09-03 · 建仓 | [代码](https://github.com/alphacep/vosk-api) | — | — | — | — | 中/英等 20+ | ⚪ 待核实 |
 | **Distil-Whisper large-v3**<br><sub>蒸馏 Whisper 英文识别 · 离线；非中文<br>来源：huggingface/distil-whisper / distil-whisper/distil-large-v3</sub> | 2024-03-21 · HF 建仓 | [代码](https://github.com/huggingface/distil-whisper) | [模型卡](https://huggingface.co/distil-whisper/distil-large-v3) | 756M | 短段 WER 9.7%；长段 sequential 10.8% | 相对加速 6.3×（模型卡） | 英语 | ⚪ 待核实 |
 | **Sherpa-NCNN / 双语小型 Zipformer**<br><sub>NCNN 端侧流式识别实现 · 流式；非独立新架构<br>来源：k2-fsa/sherpa-ncnn / csukuangfj/sherpa-ncnn-streaming-zipformer-small-bilingual-zh-en-2023-02-16</sub> | 2023-02-16 · HF 建仓 | [代码](https://github.com/k2-fsa/sherpa-ncnn) | [模型卡](https://huggingface.co/csukuangfj/sherpa-ncnn-streaming-zipformer-small-bilingual-zh-en-2023-02-16) | — | — | — | 中/英 | ⚪ 待核实 |
+| **Nemotron 3.5 ASR Streaming 0.6B**<br><sub>缓存真流式与批量双模式<br>来源：NVIDIA/NeMo-Speech.cpp / nvidia/nemotron-3.5-asr-streaming-0.6b</sub> | 2026-06-04 · 模型卡发布 | [代码](https://github.com/NVIDIA/NeMo-Speech.cpp) | [模型卡](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | 600M；HF 张量638M | — | 80/160/320/560/1120 ms 可配置块长（不等于实测延迟） | 普通话及多语 | ⚪ 待核实 |
+| **FireRedASR2-AED**<br><sub>中文离线AED；社区CTC不是此检查点<br>来源：FireRedTeam/FireRedASR2S / FireRedTeam/FireRedASR2-AED</sub> | 2026-02-12 · 发布 | [代码](https://github.com/FireRedTeam/FireRedASR2S) | [模型卡](https://huggingface.co/FireRedTeam/FireRedASR2-AED) | — | 4普通话集平均CER 3.05%；19方言集11.67% | H20 TensorRT-LLM 相对 PyTorch 12.7×（AISHELL-1） | 中/英/方言 | ⚪ 待核实 |
+| **Granite Speech 5.0 TurboCTC**<br><sub>紧凑CTC；中文不支持，流式待核<br>来源：handy-computer/transcribe.cpp / ibm-granite/granite-speech-5.0-470m-turboctc</sub> | 2026-10-21 · 多语版本 | [代码](https://github.com/handy-computer/transcribe.cpp) | [模型卡](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) | 470M | 英文九集平均WER 5.51% | — | 英/法/德/西/葡/意/日 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 

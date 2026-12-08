@@ -8,13 +8,13 @@
 
 ### 已适配区
 
-[Qwen3.8-27B](#qwen-06) 🟢 · [Qwen3.5](#qwen-05) 🟢 · [Qwen3](#qwen-04) 🟢 · [Qwen3-0.6B](#qwen-10) 🟢 · [Qwen2.5](#qwen-03) 🟢 · Qwen3-4B-Instruct-2507 🟢 · Qwen3-4B 🟢 · Qwen2.5-1.5B-Instruct 🟢 · Qwen2.5-3B-Instruct 🟢 · Qwen3-8B 🟡
+[Qwen3.8-27B](#qwen-06) 🟢 · [Qwen3.5](#qwen-05) 🟢 · [Qwen3](#qwen-04) 🟢 · [Qwen3-0.6B](#qwen-10) 🟢 · [Qwen2.5](#qwen-03) 🟢 · Qwen3-4B-Instruct-2507 🟢 · Qwen3-4B 🟢 · Qwen2.5-1.5B-Instruct 🟢 · Qwen2.5-3B-Instruct 🟢 · Qwen3-8B 🟡 · Qwen3.5-2B 🟢 · Qwen3.5-4B 🟢
 
 > 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
 
 ### 待关注候选区
 
-本轮新增版本已具备适配或同系列证据；待核实历史条目见下表。
+本轮补充 2B/4B 版本官方包；待核实历史条目见下表。
 
 ### 完整收录表
 
@@ -29,6 +29,8 @@
 | **Qwen3-4B**<br><sub>思考和非思考混合语言主干 · 中等体量<br>来源：QwenLM/Qwen3 / Qwen/Qwen3-4B</sub> | 2025-04-29 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-4B) | 4.0B | — | AX650 W8A16 4.01 tok/s；CMM 5.1 GiB | 中/英等 | 🟢 [官方包](https://huggingface.co/AXERA-TECH/Qwen3-4B) |
 | **Qwen2.5-1.5B-Instruct**<br><sub>小型指令模型 · 适合与 1.7B 基线对比<br>来源：QwenLM/Qwen3 / Qwen/Qwen2.5-1.5B-Instruct</sub> | 2024-09-19 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | 1.54B | — | AX650 W8A16 / W4A16 12 / 17 tok/s | 中/英等 | 🟢 [官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-1.5B-Instruct) |
 | **Qwen2.5-3B-Instruct**<br><sub>中型指令模型 · 模型卡 Qwen Research license，商用需核实<br>来源：QwenLM/Qwen3 / Qwen/Qwen2.5-3B-Instruct</sub> | 2024-09-19 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) | 3.09B | — | —（官方卡未填速度） | 中/英等 | 🟢 [官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-3B-Instruct) |
+| **Qwen3.5-2B**<br><sub>2B混合主干；链接为AX转换工程<br>来源：AXERA-TECH/Qwen3_5.AXERA / Qwen/Qwen3.5-2B</sub> | 2026-02-28 · HF 建仓 | [代码](https://github.com/AXERA-TECH/Qwen3_5.AXERA) | [模型卡](https://huggingface.co/Qwen/Qwen3.5-2B) | 2B LM；HF总2.27B | 非思考 MMLU-Pro 55.3 | AX8860 decode 76.2 tok/s；MTP最高128.5（特定贪心任务）；4k prefill 6774 tok/s | 中/英等 | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.5-2B-AX8860-llama.cpp) |
+| **Qwen3.5-4B**<br><sub>4B质量对照；链接为AX转换工程<br>来源：AXERA-TECH/Qwen3_5.AXERA / Qwen/Qwen3.5-4B</sub> | 2026-02-27 · HF 建仓 | [代码](https://github.com/AXERA-TECH/Qwen3_5.AXERA) | [模型卡](https://huggingface.co/Qwen/Qwen3.5-4B) | 4B LM；HF总4.66B | — | AX8860 decode 62.3 tok/s；MTP最高128.0（特定贪心任务）；4k prefill 5040 tok/s | 中/英等 | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.5-4B-AX8860-llama.cpp) |
 | **Qwen3-8B**<br><sub>较大语言质量参照 · 非轻量优先<br>来源：QwenLM/Qwen3 / Qwen/Qwen3-8B</sub> | 2025-04-29 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-8B) | 8.2B | — | — | 中/英等 | 🟡 [同系列](https://huggingface.co/AXERA-TECH/Qwen3-4B) |
 | [Qwen3 Base](#qwen-09)<br><sub>预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。 · 来源：QwenLM/Qwen3</sub> | [2025-04-29](https://github.com/QwenLM/Qwen3) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B-Base) | HF 张量统计 1.72B。 | — | — | — | ⚪ 待核实 |
 | [Qwen2.5 Base](#qwen-08)<br><sub>预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。 · 来源：QwenLM/Qwen2.5</sub> | [2024-09-19](https://github.com/QwenLM/Qwen2.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B) | HF 张量统计 494.0M。 | 0.49B 总参数、0.36B 非嵌入参数，24 层；当前配置上下文 32,768 token。 | — | — | ⚪ 待核实 |

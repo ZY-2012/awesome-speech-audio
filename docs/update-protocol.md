@@ -31,3 +31,6 @@ HF 按 [downloads](https://huggingface.co/models?sort=downloads) 与 [lastModifi
 
 - [热门工程检索日志](search-log-round2.md)
 - [人工核实清单](manual-review-round2.md)
+
+- [近期模型检索日志（第 3 轮）](search-log-round3.md)
+- [全量人工核实（第 3 轮）](manual-review-round3.md)

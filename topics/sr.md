@@ -14,6 +14,8 @@
 
 ### 待关注候选区
 
+- **AudioSR OpenVINO**：AudioSR的OpenVINO拆图部署，非新架构。
+
 - **AERO**：8→16/24k、12→48k。
 - **FlashSR（KAIST）**：48k 输出；HF 为第三方再分发。
 - **VoiceFixer**：2–44.1k→44.1k；非流式。
@@ -35,6 +37,7 @@
 | **VoiceFixer**<br><sub>修复低分辨率、削波及噪声 · 2–44.1k→44.1k；非流式<br>来源：haoheliu/voicefixer</sub> | 2021-09 · 论文 | [代码](https://github.com/haoheliu/voicefixer) | — | — | — | — | 语音 | ⚪ 待核实 |
 | **NU-Wave**<br><sub>扩散式神经音频上采样 · 研究基线<br>来源：maum-ai/nuwave</sub> | 2021-04 · 论文 | [代码](https://github.com/maum-ai/nuwave) | — | — | — | — | 音频 | ⚪ 待核实 |
 | **FlashSR（YatharthS）**<br><sub>HierSpeech++ 轻量上采样 · 16→48k；非 KAIST 同名模型<br>来源：ysharma3501/FlashSR / YatharthS/FlashSR</sub> | 2025-11-16 · HF 建仓 | [代码](https://github.com/ysharma3501/FlashSR) | [模型卡](https://huggingface.co/YatharthS/FlashSR) | —（ONNX约500KB非参数量） | — | 上游称200–400×实时，设备未明 | 音频 | ⚪ 待核实 |
+| **AudioSR OpenVINO**<br><sub>AudioSR的OpenVINO拆图部署，非新架构<br>来源：intel/openvino-plugins-ai-audacity / BOGDANIMAL/versatile_audio_super_resolution_openvino</sub> | 2026-04-25 · HF IR 建仓 | [代码](https://github.com/intel/openvino-plugins-ai-audacity) | [模型卡](https://huggingface.co/BOGDANIMAL/versatile_audio_super_resolution_openvino) | — | — | — | 通用音频 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 
