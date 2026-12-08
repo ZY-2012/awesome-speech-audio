@@ -1,14 +1,14 @@
 <!-- FILE: topics/assistant.md -->
-## 🤖 语音对话助手 Speech Assistant
+## 语音对话助手 Speech Assistant
 
 > 中文多轮任务成功率、打断恢复、停说至首 PCM。
 
 
-[返回 README](../README.md) · [上一类：语音识别](asr.md) · [下一类：降噪与语音增强](denoise.md)
+[首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：语音识别](asr.md) · [下一类：降噪与语音增强](denoise.md)
 
 ### 已适配区
 
-[AX8850 M.2 助手](#assistant-02) 🟢 · [AX Audio SDK（级联）](#assistant-01) 🟢 · [Qwen2.5-Omni-3B](#assistant-03) 🟢 · [Haru-4B](#assistant-09) 🔵 · [MiniMind-O](#assistant-08) 🔵
+[AX8850 M.2 助手](#assistant-02) 🟢 · [AX Audio SDK（级联）](#assistant-01) 🟢 · [Qwen2.5-Omni-3B](#assistant-03) 🟢 · [Haru-4B](#assistant-09) 🔵 · [MiniMind-O](#assistant-08) 🔵 · [Qwen2.5-Omni-7B](#assistant-classic-omni7b) 🟡
 
 > 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
 
@@ -33,6 +33,7 @@
 | [Qwen2.5-Omni-3B](#assistant-03)<br><sub>Thinker/Talker；支持纯文本回答后外接 TTS。 · 来源：QwenLM/Qwen2.5-Omni</sub> | [2025-04-30](https://github.com/QwenLM/Qwen2.5-Omni) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-3B) | HF 张量统计 5.54B。 | LiquidAI 同表：OmniBench overall / speech 47.11 / 45.65 [对照表](https://huggingface.co/LiquidAI/LFM3-Omni-2B)。 | 3B 指主干。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Qwen2.5-Omni-3B.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
 | [Haru-4B](#assistant-09)<br><sub>用户已有移植工作；4B 级全双工参照。 · 来源：higurashi-ai/Haru</sub> | [2026-11-12](https://huggingface.co/higurashi-ai/Haru-4B) · HF 权重建仓 | [代码](https://github.com/higurashi-ai/Haru) | [模型卡](https://huggingface.co/higurashi-ai/Haru-4B) | HF 张量统计 5.27B。 | 原生双工 7.5 Hz，每 133 ms 更新一帧；首个有声回答延迟待板测。 | [个人适配记录](https://github.com/ZY-2012/Large-Model-Adaptation/tree/main/examples/haru)。 | — | 🔵 社区/个人 |
 | [MiniMind-O](#assistant-08)<br><sub>轻量语音交互；对照短问答与多轮记忆。 · 来源：jingyaogong/minimind-o</sub> | [2026-05-05](https://github.com/jingyaogong/minimind-o) · 版本发布 | [代码](https://github.com/jingyaogong/minimind-o) | — | — | minimind-3o 约 0.1B；3o-moe 约 0.3B 总量、约 0.1B 激活。 | 用户已有板端经验；官方状态单独核验。 | — | 🔵 社区/个人 |
+| [Qwen2.5-Omni-7B](#assistant-classic-omni7b)<br><sub>Thinker/Talker 多模态听说，非全双工证据 · 来源：QwenLM/Qwen2.5-Omni / Qwen/Qwen2.5-Omni-7B</sub> | [2025-03-22](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) · HF 建仓 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) | 7B 主干；HF 张量约 10.73B | — | — | 中/英 | 🟡 同系列已有适配 [3B 官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
 | [Rush-0.8B](#assistant-10)<br><sub>语音输入、文本主干与适配器；中文开放问答和完整出声链路需按权 · 来源：Shiyao-Huang/rush</sub> | [2026-11-29](https://huggingface.co/swmt/Rush-0.8B) · HF 权重建仓 | [代码](https://github.com/Shiyao-Huang/rush) | [模型卡](https://huggingface.co/swmt/Rush-0.8B) | — | v0.1.0：Qwen3.5-0.8B 主干 + 冻结的 185M ASR encoder + 24 层 DualFFN 适配器；该包未附 FastReflexHead 权重。0.8B 版 VoiceBench 与首响待核。 | — | 中文 | ⚪ 待核实 |
 | [LFM3-Omni-2B](#assistant-04)<br><sub>2.17B 总量；语音直接问答，文本输出可外接 TTS。 · 来源：LiquidAI/LFM3-Omni-2B</sub> | [2026-10-21](https://huggingface.co/LiquidAI/LFM3-Omni-2B) · HF 权重建仓 | — | [模型卡](https://huggingface.co/LiquidAI/LFM3-Omni-2B) | HF 张量统计 2.17B。 | OmniBench overall / speech 46.32 / 48.25，衡量多模态理解。 | 中文多轮与首播待板测。 | — | ⚪ 待核实 |
 | [EdgeIn-v1](#assistant-11)<br><sub>中英语音指令、文本回答；约 2.03B 全量。 · 来源：chenjz24/EdgeIn-v1</sub> | [2026-09-10](https://huggingface.co/chenjz24/EdgeIn-v1) · HF 权重建仓 | — | [模型卡](https://huggingface.co/chenjz24/EdgeIn-v1) | HF 张量统计 2.03B。 | FSC 未见说话人验证：每种视图 3,118 条；整条 JSON 正确率 93.49%，字段准确率 96.79%。 | 复杂口述推理待测。 | 中/英 | ⚪ 待核实 |
@@ -47,6 +48,9 @@
 | **LFM3-Audio-2B**<br><sub>流式听说；社区推理工程，非全双工证据<br>来源：0xShug0/audio.cpp / LiquidAI/LFM3-Audio-2B</sub> | 2026-09-08 · HF 建仓 | [代码](https://github.com/0xShug0/audio.cpp) | [模型卡](https://huggingface.co/LiquidAI/LFM3-Audio-2B) | 2B 总量 | — | — | 英语语音对话；中文ASR/TTS等 | ⚪ 待核实 |
 | **Qwen-Audio-3.1-Jev-Tiny**<br><sub>流式音频决策/路由；非开放式LM或TTS<br>来源：QwenAudio/Qwen-Audio-Jev / FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny</sub> | 2026-11-30 · HF 建仓 | [代码](https://github.com/QwenAudio/Qwen-Audio-Jev) | [模型卡](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny) | HF 张量927M（0.8B主干） | — | 160 ms 决策窗；L20Z缓存30/40窗达标（一次冷启动实验） | 中文能力需分任务测 | ⚪ 待核实 |
 | **Ultravox 0.5 Llama-3.2-1B**<br><sub>语音输入、流式文本输出，外接TTS<br>来源：fixie-ai/ultravox / fixie-ai/ultravox-v0_5-llama-3_2-1b</sub> | 2025-02 · 版本发布 | [代码](https://github.com/fixie-ai/ultravox) | [模型卡](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_2-1b) | 1B LM + Whisper-large-v3-turbo encoder；HF张量非全量 | CoVoST2 zh→en BLEU 4.76 | — | 含中文标签；问答质量待测 | ⚪ 待核实 |
+| [Moshi](#assistant-classic-moshi)<br><sub>原生全双工英语语音对话 · 来源：kyutai-labs/moshi / kyutai/moshika-pytorch-bf16</sub> | [2024-09-17](https://huggingface.co/kyutai/moshika-pytorch-bf16) · HF 建仓 | [代码](https://github.com/kyutai-labs/moshi) | [模型卡](https://huggingface.co/kyutai/moshika-pytorch-bf16) | 7B 主干；HF 张量约 7.69B | — | README：理论 160 ms，L4 实际约 200 ms；非板测 | 英语 | ⚪ 待核实 |
+| [Mini-Omni](#assistant-classic-mini-omni)<br><sub>流式语音输出研究基线，非全双工证据 · 来源：gpt-omni/mini-omni / gpt-omni/mini-omni</sub> | [2024-08-27](https://huggingface.co/gpt-omni/mini-omni) · HF 建仓 | [代码](https://github.com/gpt-omni/mini-omni) | [模型卡](https://huggingface.co/gpt-omni/mini-omni) | — | — | — | 英语 | ⚪ 待核实 |
+| [FunAudioLLM-APP](#assistant-classic-funaudiollm)<br><sub>SenseVoice＋LLM＋CosyVoice 应用 · 来源：QwenAudio/FunAudioLLM-APP</sub> | [2024-07](https://arxiv.org/abs/2407.04051) · 技术报告（非 App 建仓日） | [代码](https://github.com/QwenAudio/FunAudioLLM-APP) | — | — | — | — | 多语含中文（组件能力） | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 
@@ -97,6 +101,10 @@
 | [Eureka-Audio-Instruct](#assistant-05) | [2026-02-17](https://huggingface.co/cslys1999/Eureka-Audio-Instruct) · HF 权重建仓 | [代码](https://github.com/Alittleegg/Eureka-Audio) · [模型卡](https://huggingface.co/cslys1999/Eureka-Audio-Instruct) | ⚪ 待核实 |
 | [Qwen2.5-Omni-3B](#assistant-03) | [2025-04-30](https://github.com/QwenLM/Qwen2.5-Omni) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-3B) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Qwen2.5-Omni-3B.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
 | [LLaMA-Omni 2 Bilingual](#assistant-07) | [2025-04-15](https://huggingface.co/ICTNLP/LLaMA-Omni2-1.5B-Bilingual) · HF 权重建仓 | [代码](https://github.com/ictnlp/LLaMA-Omni2) · [模型卡](https://huggingface.co/ICTNLP/LLaMA-Omni2-1.5B-Bilingual) | ⚪ 待核实 |
+| [Qwen2.5-Omni-7B](#assistant-classic-omni7b) | [2025-03-22](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) · HF 建仓 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) | 🟡 同系列已有适配 [3B 官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
+| [Moshi](#assistant-classic-moshi) | [2024-09-17](https://huggingface.co/kyutai/moshika-pytorch-bf16) · HF 建仓 | [代码](https://github.com/kyutai-labs/moshi) · [模型卡](https://huggingface.co/kyutai/moshika-pytorch-bf16) | ⚪ 待核实 |
+| [Mini-Omni](#assistant-classic-mini-omni) | [2024-08-27](https://huggingface.co/gpt-omni/mini-omni) · HF 建仓 | [代码](https://github.com/gpt-omni/mini-omni) · [模型卡](https://huggingface.co/gpt-omni/mini-omni) | ⚪ 待核实 |
+| [FunAudioLLM-APP](#assistant-classic-funaudiollm) | [2024-07](https://arxiv.org/abs/2407.04051) · 技术报告（非 App 建仓日） | [代码](https://github.com/QwenAudio/FunAudioLLM-APP) | ⚪ 待核实 |
 
 #### 指标速览
 
@@ -228,5 +236,49 @@ Thinker/Talker；支持纯文本回答后外接 TTS。
 
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
 
+
+<a id="assistant-classic-omni7b"></a>
+
+##### Qwen2.5-Omni-7B
+
+Thinker/Talker 多模态听说，非全双工证据。
+
+- **时间及依据**　[2025-03-22](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) · HF 建仓。
+- **上游入口**　[代码](https://github.com/QwenLM/Qwen2.5-Omni) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-7B)。
+- **参数与评测**　参数：7B 主干；HF 张量约 10.73B；质量：—；速度：—。
+- **AXERA 适配**　🟡 同系列已有适配 [3B 官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B)。
+
+<a id="assistant-classic-moshi"></a>
+
+##### Moshi
+
+原生全双工英语语音对话。
+
+- **时间及依据**　[2024-09-17](https://huggingface.co/kyutai/moshika-pytorch-bf16) · HF 建仓。
+- **上游入口**　[代码](https://github.com/kyutai-labs/moshi) · [模型卡](https://huggingface.co/kyutai/moshika-pytorch-bf16)。
+- **参数与评测**　参数：7B 主干；HF 张量约 7.69B；质量：—；速度：README：理论 160 ms，L4 实际约 200 ms；非板测。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="assistant-classic-mini-omni"></a>
+
+##### Mini-Omni
+
+流式语音输出研究基线，非全双工证据。
+
+- **时间及依据**　[2024-08-27](https://huggingface.co/gpt-omni/mini-omni) · HF 建仓。
+- **上游入口**　[代码](https://github.com/gpt-omni/mini-omni) · [模型卡](https://huggingface.co/gpt-omni/mini-omni)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
+<a id="assistant-classic-funaudiollm"></a>
+
+##### FunAudioLLM-APP
+
+SenseVoice＋LLM＋CosyVoice 应用。
+
+- **时间及依据**　[2024-07](https://arxiv.org/abs/2407.04051) · 技术报告（非 App 建仓日）。
+- **上游入口**　[代码](https://github.com/QwenAudio/FunAudioLLM-APP)。
+- **参数与评测**　参数：—；质量：—；速度：—。
+- **AXERA 适配**　⚪ 待核实。
 
 </details>

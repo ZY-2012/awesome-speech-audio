@@ -1,3 +1,4 @@
+<!-- FILE: BACKLOG.md -->
 # 下一批适配候选
 
 [返回首页](README.md)　·　[更新记录](CHANGELOG.md)
@@ -14,3 +15,21 @@
 | 3 · 中文助手 | [LFM3-Omni-2B](https://huggingface.co/LiquidAI/LFM3-Omni-2B) 先测语音输入、文本回复；通过后移植 | [AX650 官方级联](https://github.com/AXERA-TECH/asr-llm-tts-chain) 固定同一 TTS | 三轮中文条件纠正、停说至首 PCM、静置/峰值内存 |
 
 [AX650 / AX8850 超分现有工程](topics/sr.md)用于量化回归；FastWave 有社区板测但实时性仍待优化。
+
+## 下一批适配候选与验收指标
+
+> 难度为预研估计；以下不代表官方已适配。优先中文、可流式、模型体量与 AX650N/AX8850 内存可行性。
+
+| 优先级 | 候选/入口 | 建议验收指标 | 难度 |
+|---|---|---|---|
+| P0 | [XTTS-v2](https://github.com/coqui-ai/TTS) · [HF](https://huggingface.co/coqui/XTTS-v2) | 中文 CER、音色 SIM、TTFA、RTF、峰值内存；权重授权先核 | 高 |
+| P0 | [Matcha-TTS](https://github.com/shivammehta25/Matcha-TTS) | ONNX 声学模型＋声码器 RTF；中文需训练或权重验证 | 中 |
+| P0 | [SeamlessStreaming](https://github.com/facebookresearch/seamless_communication) · [HF](https://huggingface.co/facebook/seamless-streaming) | 中文 CER、partial/final、chunk 与状态内存；先评估体量 | 高 |
+| P1 | [Mini-Omni](https://github.com/gpt-omni/mini-omni) · [HF](https://huggingface.co/gpt-omni/mini-omni) | 英文短问答首 PCM；中文单独核实，非直接中文部署候选 | 高 |
+| P1 | [FunAudioLLM-APP](https://github.com/QwenAudio/FunAudioLLM-APP) | 中文三轮任务成功率、首 PCM、打断恢复；与现有级联对比 | 中 |
+| P2 | [DCCRN](https://github.com/wangtianrui/DCCRN) | 同测试集 PESQ/STOI、连续块状态误差、RTF | 中 |
+| P2 | [NVSR](https://github.com/haoheliu/ssr_eval) | 8/16→44.1 kHz LSD；48k 另测，勿混口径 | 中高 |
+| P2 | [ERes2Net-base](https://github.com/modelscope/3D-Speaker) | CNCeleb EER、FAR/FRR、单次 embedding 延迟；比较 V2 官方包 | 低中 |
+| P2 | [WebRTC VAD](https://github.com/wiseman/py-webrtcvad/blob/master/README.rst) | 噪声误触发、漏检、起止延迟；CPU 参考，不计主表 | 低 |
+
+[测试口径](docs/maintenance.md) · [人工核实清单](docs/manual-review-classic.md)

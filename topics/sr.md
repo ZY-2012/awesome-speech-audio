@@ -1,10 +1,10 @@
 <!-- FILE: topics/sr.md -->
-## 🔊 音频超分 Audio Super-Resolution
+## 音频超分 Audio Super-Resolution
 
 > LSD、高频伪影、块边界与端到端 RTF。
 
 
-[返回 README](../README.md) · [上一类：降噪与语音增强](denoise.md) · [下一类：语音活动检测](vad.md)
+[首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：降噪与语音增强](denoise.md) · [下一类：语音活动检测](vad.md)
 
 ### 已适配区
 
@@ -38,6 +38,7 @@
 | **NU-Wave**<br><sub>扩散式神经音频上采样 · 研究基线<br>来源：maum-ai/nuwave</sub> | 2021-04 · 论文 | [代码](https://github.com/maum-ai/nuwave) | — | — | — | — | 音频 | ⚪ 待核实 |
 | **FlashSR（YatharthS）**<br><sub>HierSpeech++ 轻量上采样 · 16→48k；非 KAIST 同名模型<br>来源：ysharma3501/FlashSR / YatharthS/FlashSR</sub> | 2025-11-16 · HF 建仓 | [代码](https://github.com/ysharma3501/FlashSR) | [模型卡](https://huggingface.co/YatharthS/FlashSR) | —（ONNX约500KB非参数量） | — | 上游称200–400×实时，设备未明 | 音频 | ⚪ 待核实 |
 | **AudioSR OpenVINO**<br><sub>AudioSR的OpenVINO拆图部署，非新架构<br>来源：intel/openvino-plugins-ai-audacity / BOGDANIMAL/versatile_audio_super_resolution_openvino</sub> | 2026-04-25 · HF IR 建仓 | [代码](https://github.com/intel/openvino-plugins-ai-audacity) | [模型卡](https://huggingface.co/BOGDANIMAL/versatile_audio_super_resolution_openvino) | — | — | — | 通用音频 | ⚪ 待核实 |
+| [NVSR](#sr-classic-nvsr)<br><sub>声码器式语音带宽扩展，离线对照 · 来源：haoheliu/ssr_eval</sub> | [2022](https://www.isca-archive.org/interspeech_2022/liu22x_interspeech.html) · Interspeech 2022 | [代码](https://github.com/haoheliu/ssr_eval) | — | 99.0M | README：44.1 kHz 输出，8k/16k 输入 LSD 0.91/0.79 | — | 语音 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 
@@ -83,6 +84,7 @@
 | [FlowHigh](#sr-02) | [2025-01](https://arxiv.org/abs/2501.04926) · 论文公开 | [代码](https://github.com/jjunak-yun/FLowHigh_code) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/FlowHigh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/FlowHigh.AXERA) |
 | [AudioSR](#sr-03) | [2023-09](https://arxiv.org/abs/2309.07314) · 论文公开 | [代码](https://github.com/haoheliu/versatile_audio_super_resolution) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/AudioSR.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/AudioSR.AXERA) |
 | [NU-Wave 2](#sr-04) | [2022-06](https://arxiv.org/abs/2206.08545) · 论文公开 | [代码](https://github.com/maum-ai/nuwave2) | ⚪ 待核实 |
+| [NVSR](#sr-classic-nvsr) | [2022](https://www.isca-archive.org/interspeech_2022/liu22x_interspeech.html) · Interspeech 2022 | [代码](https://github.com/haoheliu/ssr_eval) | ⚪ 待核实 |
 
 #### 指标速览
 
@@ -162,4 +164,21 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
 
 
+<a id="sr-classic-nvsr"></a>
+
+##### NVSR
+
+声码器式语音带宽扩展，离线对照。
+
+- **时间及依据**　[2022](https://www.isca-archive.org/interspeech_2022/liu22x_interspeech.html) · Interspeech 2022。
+- **上游入口**　[代码](https://github.com/haoheliu/ssr_eval)。
+- **参数与评测**　参数：99.0M；质量：README：44.1 kHz 输出，8k/16k 输入 LSD 0.91/0.79；速度：—。
+- **AXERA 适配**　⚪ 待核实。
+
 </details>
+
+### 待核实线索（不计主表）
+
+- APNet：名称对应声码器线索，未证实指定作者的独立超分工程。
+- BEVGAN、TF-GAN：未定位到可验证的同名音频超分上游；⚠️ 链接未验证，暂不提供猜测链接。
+- NVSR：已确认作者评测仓库含基线和权重入口，44.1 kHz 结果不得当作 48 kHz 实测。

@@ -1,10 +1,10 @@
 <!-- FILE: topics/qwen.md -->
-## 🧠 Qwen 语言主干 Qwen Language Backbone
+## Qwen 语言主干 LLM
 
 > 中文任务表现、TTFT、decode tok/s 与内存。
 
 
-[返回 README](../README.md) · [上一类：声纹与说话人标注](speaker.md) · [下一类：语音合成](tts.md)
+[首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：声纹与说话人标注](speaker.md) · [下一类：语音合成](tts.md)
 
 ### 已适配区
 

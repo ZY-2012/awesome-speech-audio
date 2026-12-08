@@ -16,6 +16,14 @@
 
 HF 按 [downloads](https://huggingface.co/models?sort=downloads) 与 [lastModified](https://huggingface.co/models?sort=lastModified) 检索；标签缺失或结果不足时补关键词。GH 查询模板：`topic:{topic} created:>=2019-01-01 stars:>=10 pushed:>=2025-01-01 archived:false sort:stars-desc`（后续例行更新将 pushed 下限滚动至过去 12 个月）。每个 topic 独立查询，再合并去重。
 
+## 每月更新流程
+
+1. HF 模型清单：`https://huggingface.co/models?pipeline_tag={TASK}&sort=lastModified`；VAD/SR 补 `search={关键词}`，Qwen 加 `search=qwen`。机器接口使用 `https://huggingface.co/api/models`；下载排序用于热门回补。
+2. GitHub：`https://api.github.com/search/repositories?q=topic:{topic}+created:>=2019-01-01+stars:>=10&sort=stars&per_page=100`；多 topic 分开，定期增量另加滚动 pushed 日期与 archived:false。
+3. AXERA 对账：[GitHub](https://github.com/AXERA-TECH) · [HF](https://huggingface.co/AXERA-TECH)；检查具体模型与版本证据后再升级状态，不能靠名称自动标绿。
+4. 每月 1 日扫描生成 `docs/scan-report-YYYY-MM.md`；人工核实后再按贡献协议入主表、同步速览计数、CHANGELOG。
+5. 关注上游 Releases / Watch 与 HF 组织页。搜索窗口并非全量，报告必须记录返回数量、错误与窗口限制。
+
 ## 条目模板
 
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
@@ -34,3 +42,6 @@ HF 按 [downloads](https://huggingface.co/models?sort=downloads) 与 [lastModifi
 
 - [近期模型检索日志（第 3 轮）](search-log-round3.md)
 - [全量人工核实（第 3 轮）](manual-review-round3.md)
+
+- [经典工程补录检索记录](search-log-classic.md)
+- [经典工程人工核实清单](manual-review-classic.md)
