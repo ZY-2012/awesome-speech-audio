@@ -1,0 +1,14 @@
+interface:
+  display_name: Awesome Speech Audio 专属维护
+  short_description: 维护语音音频八类模型库，核验AXERA适配，更新端侧候选及评测指标
+  default_prompt: 使用 $maintain-awesome-speech-audio 更新 awesome-speech-audio 仓库并提交
+    PR。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

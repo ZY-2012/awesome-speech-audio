@@ -78,6 +78,8 @@
 - 每 2–4 周复查上游 release、模型卡更新时间及 AXERA 官方适配入口。
 - 详细流程见 [CONTRIBUTING](CONTRIBUTING.md) · [更新协议](docs/update-protocol.md) · [评测与旧版维护说明](docs/maintenance.md)。
 
+- 仓库专属维护 Skill：[maintain-awesome-speech-audio](.agents/skills/maintain-awesome-speech-audio/SKILL.md)，用于模型检索、AXERA 对账与更新审计。
+
 ## 更新记录
 
 - **2026-12-08 · 经典工程补录与导航统一**：新增 22 条（含 2 个同系列线索），共 167 条；[检索记录](docs/search-log-classic.md) · [人工核实](docs/manual-review-classic.md)。
@@ -90,3 +92,4 @@
 - **2026-12-08**：建立 8 类任务目录及端侧评测关注维度。
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
+
