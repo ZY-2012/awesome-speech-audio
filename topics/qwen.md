@@ -1,20 +1,146 @@
 # Qwen 系列语言主干
 
-[返回首页](../README.md) · [适配候选](../BACKLOG.md)
+[首页](../README.md)　/　Qwen 语言主干　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
 
-区分 Base 和 Instruct，记录实际 checkpoint、量化、上下文、prefill/decode tok/s、首 token 和 KV 占用；多轮中文指令固定测试题。
+> **本栏关注**　中文能力、首 token、解码速度与板端内存。区分 Base 和 Instruct，记录实际 checkpoint、量化、上下文、prefill/decode tok/s、首 token 和 KV 占用；多轮中文指令固定测试题。
 
-| 项目 / 版本 | 功能及流式口径 | HF 张量统计 | 公开质量 / 速度 / 板型 | GitHub · Hugging Face | AXERA 状态及证据 |
-|---|---|---:|---|---|---|
-| **Qwen 1.5** | 2024；0.5B 中文轻量对话历史基线 | 619.6M | — | [代码](https://github.com/QwenLM/Qwen1.5) · [模型卡](https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat) | ⚪ 待核实  |
-| **Qwen2** | 2024；0.5B 对话基线 | 494.0M | — | [代码](https://github.com/QwenLM/Qwen2) · [模型卡](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct) | ⚪ 待核实  |
-| **Qwen2.5** | 0.5B；中文助手低内存基线 | 494.0M | 官方 GPTQ INT4 | [代码](https://github.com/QwenLM/Qwen2.5) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-0.5B-Instruct-GPTQ-Int4) |
-| **Qwen3** | 1.7B；现有助手语言质量基线 | 2.03B | 官方板端权重 | [代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-1.7B) |
-| **Qwen3.5** | 0.8B；按纯文本路径使用 | 873.4M | AX650；官方包注明 C128/P1152/CTX2047 | [代码](https://github.com/QwenLM/Qwen3.5) · [模型卡](https://huggingface.co/Qwen/Qwen3.5-0.8B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.5-0.8B-AX650-C128-P1152-CTX2047) |
-| **Qwen3.8-27B** | 大模型质量参照；AX8860 已有官方包 | 27.78B | AX8860 SGLang | [代码](https://github.com/QwenLM/Qwen3.8) · [模型卡](https://huggingface.co/Qwen/Qwen3.8-27B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.8-27B-AX8860-SGLang) |
-| **Qwen（2023）** | 预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调 | 1.84B | — | [代码](https://github.com/QwenLM/Qwen) · [模型卡](https://huggingface.co/Qwen/Qwen-1_8B) | ⚪ 待核实  |
-| **Qwen2.5 Base** | 预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调 | 494.0M | — | [代码](https://github.com/QwenLM/Qwen2.5) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B) | ⚪ 待核实  |
-| **Qwen3 Base** | 预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调 | 1.72B | — | [代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B-Base) | ⚪ 待核实  |
-| **Qwen3-0.6B** | 低容量中文助手基线 | 751.6M | 官方权重 | [代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-0.6B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-0.6B) |
+## 指标速览
 
-HF 张量统计取对应仓库可读元数据；可能只计单个组件，完整系统还可能依赖声码器、tokenizer 等。— 表示本轮未核实独立入口或指标。板端数字来自行内 AX 文档，上游数字来自行内模型卡或工程。更多对照规则见[维护说明](../MAINTENANCE.md)。
+### AX650 文本解码
+
+| 检查点 | 精度 | 解码速度 ↑ | CMM |
+|---|---|---:|---:|
+| [Qwen2.5-0.5B-Instruct](#qwen-03) | W8A16 / W4A16 | 28 / 44 tok/s | — |
+| [Qwen3-0.6B](#qwen-10) | W8A16 | 16.90 tok/s | 1.3 GiB |
+| [Qwen3-1.7B](#qwen-04) | W8A16 | 8.6 tok/s | 2.4 GiB |
+
+各部署包分别测量，解码速度与首 token 延迟分开记录。
+
+## 版本索引
+
+10 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
+
+| 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
+|---|---|---|---|
+| [Qwen3.8-27B](#qwen-06) | [2026-08-05](https://huggingface.co/Qwen/Qwen3.8-27B) · HF 权重建仓 | [代码](https://github.com/QwenLM/Qwen3.8) · [模型卡](https://huggingface.co/Qwen/Qwen3.8-27B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.8-27B-AX8860-SGLang) |
+| [Qwen3.5](#qwen-05) | [2026-02-28](https://huggingface.co/Qwen/Qwen3.5-0.8B) · HF 权重建仓 | [代码](https://github.com/QwenLM/Qwen3.5) · [模型卡](https://huggingface.co/Qwen/Qwen3.5-0.8B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.5-0.8B-AX650-C128-P1152-CTX2047) |
+| [Qwen3](#qwen-04) | [2025-04-29](https://github.com/QwenLM/Qwen3) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-1.7B) |
+| [Qwen3 Base](#qwen-09) | [2025-04-29](https://github.com/QwenLM/Qwen3) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B-Base) | ⚪ 待核实 |
+| [Qwen3-0.6B](#qwen-10) | [2025-04-29](https://github.com/QwenLM/Qwen3) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-0.6B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-0.6B) |
+| [Qwen2.5](#qwen-03) | [2024-09-19](https://github.com/QwenLM/Qwen2.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-0.5B-Instruct-GPTQ-Int4) |
+| [Qwen2.5 Base](#qwen-08) | [2024-09-19](https://github.com/QwenLM/Qwen2.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B) | ⚪ 待核实 |
+| [Qwen2](#qwen-02) | [2024-06-06](https://github.com/QwenLM/Qwen2) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2) · [模型卡](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct) | ⚪ 待核实 |
+| [Qwen 1.5](#qwen-01) | [2024-02-05](https://github.com/QwenLM/Qwen1.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen1.5) · [模型卡](https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat) | ⚪ 待核实 |
+| [Qwen（2023）](#qwen-07) | [2023-11-30](https://huggingface.co/Qwen/Qwen-1_8B) · HF 权重建仓 | [代码](https://github.com/QwenLM/Qwen) · [模型卡](https://huggingface.co/Qwen/Qwen-1_8B) | ⚪ 待核实 |
+
+## 参数与评测
+
+HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
+
+<a id="qwen-06"></a>
+
+### Qwen3.8-27B
+
+大模型质量参照；AX8860 已有官方包。
+
+- **权重规模**　HF 张量统计 27.78B。
+- **部署与评测记录**　AX8860 SGLang，单独分发的 NVFP4 语言权重约 21G。
+- **补充数据**　27B、64 层；原生上下文 262,144 token。
+- **来源**　[代码](https://github.com/QwenLM/Qwen3.8) · [模型卡](https://huggingface.co/Qwen/Qwen3.8-27B) · 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.8-27B-AX8860-SGLang)
+
+<a id="qwen-05"></a>
+
+### Qwen3.5
+
+0.8B；按纯文本路径使用。
+
+- **权重规模**　HF 张量统计 873.4M。
+- **公开指标**　0.8B 非思考模式：MMLU-Pro 29.7、C-Eval 46.4、IFEval 52.1；思考模式 MMLU-Pro 42.3。
+- **部署与评测记录**　AX650 多模态示例，384×384 单图 TTFT 282 ms，解码 18.5 tok/s；纯文本 TTFT 待测。
+- **来源**　[代码](https://github.com/QwenLM/Qwen3.5) · [模型卡](https://huggingface.co/Qwen/Qwen3.5-0.8B) · 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.5-0.8B-AX650-C128-P1152-CTX2047)
+
+<a id="qwen-04"></a>
+
+### Qwen3
+
+1.7B；现有助手语言质量基线。
+
+- **权重规模**　HF 张量统计 2.03B。
+- **公开指标**　1.7B 非思考模式：MMLU-Pro 40.2、C-Eval 61.0 [Qwen3.5 同表对照](https://huggingface.co/Qwen/Qwen3.5-0.8B)。
+- **部署与评测记录**　AX650 W8A16 8.6 tok/s；CMM 2.4 GiB、Flash 2.6 GiB。
+- **来源**　[代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B) · 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-1.7B)
+
+<a id="qwen-09"></a>
+
+### Qwen3 Base
+
+预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。
+
+- **权重规模**　HF 张量统计 1.72B。
+- **评测数据**　当前版本的质量与速度数值待核实。
+- **补充数据**　1.7B 总量、1.4B 非嵌入参数；28 层，16 个 Q 头 / 8 个 KV 头，原生上下文 32,768。
+- **来源**　[代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B-Base)
+
+<a id="qwen-10"></a>
+
+### Qwen3-0.6B
+
+低容量中文助手基线。
+
+- **权重规模**　HF 张量统计 751.6M。
+- **部署与评测记录**　AX650 W8A16 16.90 tok/s；CMM 1.3 GiB、Flash 1.2 GiB。
+- **补充数据**　0.60B 总量、0.44B 非嵌入参数；28 层，原生上下文 32,768。
+- **来源**　[代码](https://github.com/QwenLM/Qwen3) · [模型卡](https://huggingface.co/Qwen/Qwen3-0.6B) · 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-0.6B)
+
+<a id="qwen-03"></a>
+
+### Qwen2.5
+
+0.5B；中文助手低内存基线。
+
+- **权重规模**　HF 张量统计 494.0M。
+- **部署与评测记录**　AX650，W8A16 / W4A16 为 28 / 44 tok/s。
+- **补充数据**　0.49B 总量、0.36B 非嵌入参数，24 层；上下文 32,768。
+- **来源**　[代码](https://github.com/QwenLM/Qwen2.5) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-0.5B-Instruct-GPTQ-Int4)
+
+<a id="qwen-08"></a>
+
+### Qwen2.5 Base
+
+预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。
+
+- **权重规模**　HF 张量统计 494.0M。
+- **公开指标**　0.49B 总参数、0.36B 非嵌入参数，24 层；当前配置上下文 32,768 token。
+- **来源**　[代码](https://github.com/QwenLM/Qwen2.5) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B)
+
+<a id="qwen-02"></a>
+
+### Qwen2
+
+2024；0.5B 对话基线。
+
+- **权重规模**　HF 张量统计 494.0M。
+- **公开指标**　0.5B-Instruct，MMLU 37.9、C-Eval 45.2。
+- **来源**　[代码](https://github.com/QwenLM/Qwen2) · [模型卡](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct)
+
+<a id="qwen-01"></a>
+
+### Qwen 1.5
+
+2024；0.5B 中文轻量对话历史基线。
+
+- **权重规模**　HF 张量统计 619.6M。
+- **公开指标**　0.5B-Chat，MMLU 35.0、C-Eval 37.2 [Qwen2 同表对照](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct)。
+- **来源**　[代码](https://github.com/QwenLM/Qwen1.5) · [模型卡](https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat)
+
+<a id="qwen-07"></a>
+
+### Qwen（2023）
+
+预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。
+
+- **权重规模**　HF 张量统计 1.84B。
+- **评测数据**　当前版本的质量与速度数值待核实。
+- **来源**　[代码](https://github.com/QwenLM/Qwen) · [模型卡](https://huggingface.co/Qwen/Qwen-1_8B)
+
+[↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)

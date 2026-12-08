@@ -1,17 +1,101 @@
 # 音频降噪与增强
 
-[返回首页](../README.md) · [适配候选](../BACKLOG.md)
+[首页](../README.md)　/　降噪与增强　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
 
-以相同噪声、输入 SNR 与采样率比较 DNSMOS、STOI、PESQ；另测帧长、lookahead、CPU 前后处理和完整链路 RTF。
+> **本栏关注**　DNSMOS、PESQ、STOI 与算法延时。以相同噪声、输入 SNR 与采样率比较 DNSMOS、STOI、PESQ；另测帧长、lookahead、CPU 前后处理和完整链路 RTF。
 
-| 项目 / 版本 | 功能及流式口径 | HF 张量统计 | 公开质量 / 速度 / 板型 | GitHub · Hugging Face | AXERA 状态及证据 |
-|---|---|---:|---|---|---|
-| **GTCRN** | 低复杂度因果时频增强 | — | AX650N | [代码](https://github.com/Xiaobin-Rong/gtcrn) · — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/gtcrn.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/gtcrn.axera) |
-| **H-GTCRN** | 多通道增强；分开计 CPU 空间处理与 NPU 推理 | — | AX650；10 s 样例端到端约 3.6 s | [代码](https://github.com/Max1Wz/H-GTCRN) · — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/H-GTCRN.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/H-GTCRN.AXERA) |
-| **Lightweight Speech Denoising** | 轻量实时降噪，适合多芯片回归 | — | AX620Q、AX630C、AX650 已验证 | [代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Lightweight-Speech-Denoising.axera) |
-| **DeepFilterNet** | 全带宽实时深度滤波；带流式客户端 | — | — | [代码](https://github.com/Rikorose/DeepFilterNet) · — | ⚪ 待核实  |
-| **FullSubNet** | 全频带/子频带融合；语音质量基线 | — | — | [代码](https://github.com/Audio-WestlakeU/FullSubNet) · — | ⚪ 待核实  |
-| **DNS Challenge** | 数据、测试集及 DNSMOS 评测入口 | — | — | [代码](https://github.com/microsoft/DNS-Challenge) · — | ⚪ 待核实  |
-| **FastEnhancer** | 流式降噪；分别核对采样率、模型加载和端到端耗时 | — | AX650 C++ / Python 对照见模型卡 | [代码](https://github.com/aask1357/fastenhancer) · — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/fastenhancer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
+## 指标速览
 
-HF 张量统计取对应仓库可读元数据；可能只计单个组件，完整系统还可能依赖声码器、tokenizer 等。— 表示本轮未核实独立入口或指标。板端数字来自行内 AX 文档，上游数字来自行内模型卡或工程。更多对照规则见[维护说明](../MAINTENANCE.md)。
+### 板端处理速度
+
+| 工程 | 输入 | AX 端结果 | 计时范围 |
+|---|---|---|---|
+| [FastEnhancer Tiny](#denoise-07) | 16 / 48 kHz | C++ RTF 0.02 / 0.05 | AX650，剔除加载 |
+| [H-GTCRN](#denoise-02) | 16 kHz | RTF 约 0.36 | AX650，CPU 与 NPU 全链路 |
+
+## 版本索引
+
+7 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
+
+| 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
+|---|---|---|---|
+| [Lightweight Speech Denoising](#denoise-03) | [2026-05-08](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera/commit/c9883a39ecdcc7910b5e9461a95d6af83779596f) · 工程提交 | [代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Lightweight-Speech-Denoising.axera) |
+| [H-GTCRN](#denoise-02) | [2026-03-13](https://github.com/Max1Wz/H-GTCRN) · 代码及权重发布 | [代码](https://github.com/Max1Wz/H-GTCRN) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/H-GTCRN.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/H-GTCRN.AXERA) |
+| [FastEnhancer](#denoise-07) | [2025-09](https://arxiv.org/abs/2509.21867) · 论文公开 | [代码](https://github.com/aask1357/fastenhancer) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/fastenhancer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
+| [GTCRN](#denoise-01) | [2024](https://github.com/Xiaobin-Rong/gtcrn) · ICASSP 论文 | [代码](https://github.com/Xiaobin-Rong/gtcrn) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/gtcrn.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/gtcrn.axera) |
+| [DeepFilterNet](#denoise-04) | [2021-10](https://arxiv.org/abs/2110.05588) · 论文公开 | [代码](https://github.com/Rikorose/DeepFilterNet) | ⚪ 待核实 |
+| [FullSubNet](#denoise-05) | [2020-10](https://arxiv.org/abs/2010.15508) · 论文公开 | [代码](https://github.com/Audio-WestlakeU/FullSubNet) | ⚪ 待核实 |
+| [DNS Challenge](#denoise-06) | [2020-01-14](https://github.com/microsoft/DNS-Challenge/commit/02f176a0d112ebe41257d3c9407ca7f324135705) · 工程提交 | [代码](https://github.com/microsoft/DNS-Challenge) | ⚪ 待核实 |
+
+## 参数与评测
+
+HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
+
+<a id="denoise-03"></a>
+
+### Lightweight Speech Denoising
+
+轻量实时降噪，适合多芯片回归。
+
+- **部署与评测记录**　AX620Q、AX630C、AX650 已验证。
+- **补充数据**　tiny_v5 的 AX620Q / AX630C / AX650 实测 RTF 依次为 0.0332 / 0.0232 / 0.0117。
+- **来源**　[代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Lightweight-Speech-Denoising.axera)
+
+<a id="denoise-02"></a>
+
+### H-GTCRN
+
+多通道增强；分开计 CPU 空间处理与 NPU 推理。
+
+- **公开指标**　AX650 16 kHz 样例，24.2 MB；全链路 RTF 约 0.36，单计 NPU 为 0.0023。
+- **部署与评测记录**　AX650；10 s 样例端到端约 3.6 s。
+- **来源**　[代码](https://github.com/Max1Wz/H-GTCRN) · 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/H-GTCRN.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/H-GTCRN.AXERA)
+
+<a id="denoise-07"></a>
+
+### FastEnhancer
+
+流式降噪；分别核对采样率、模型加载和端到端耗时。
+
+- **公开指标**　T / B 两款在 Xeon 的 RTF 0.012 / 0.022；原表 PESQ 2.99 / 3.13、STOI 0.940 / 0.945。
+- **部署与评测记录**　AX650，16 / 48 kHz 的 Tiny 版 21,774 / 28,078 参数；C++ RTF 0.02 / 0.05，Python 0.21 / 0.34，剔除加载耗时。
+- **来源**　[代码](https://github.com/aask1357/fastenhancer) · 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/fastenhancer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/fastenhancer.axera)
+
+<a id="denoise-01"></a>
+
+### GTCRN
+
+低复杂度因果时频增强。
+
+- **公开指标**　48.2K，33.0 MMAC/s；DNS3 blind 的 DNSMOS P.808 3.44、OVRL 2.70；i5-12400 流式 RTF 0.07。
+- **部署与评测记录**　AX650N。
+- **来源**　[代码](https://github.com/Xiaobin-Rong/gtcrn) · 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/gtcrn.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/gtcrn.axera)
+
+<a id="denoise-04"></a>
+
+### DeepFilterNet
+
+全带宽实时深度滤波；带流式客户端。
+
+- **公开指标**　第三方 DNS4 blind 复测，DeepFilterNet3 的 DNSMOS P.808 3.71、OVL 2.96 [实验表 3](https://arxiv.org/abs/2512.16420)。
+- **来源**　[代码](https://github.com/Rikorose/DeepFilterNet)
+
+<a id="denoise-05"></a>
+
+### FullSubNet
+
+全频带/子频带融合；语音质量基线。
+
+- **公开指标**　第三方 DNS4 blind 复测，DNSMOS P.808 3.62、OVL 2.90 [实验表 3](https://arxiv.org/abs/2512.16420)。
+- **来源**　[代码](https://github.com/Audio-WestlakeU/FullSubNet)
+
+<a id="denoise-06"></a>
+
+### DNS Challenge
+
+数据、测试集及 DNSMOS 评测入口。
+
+- **评测数据**　此条为数据与评测工具。DNSMOS P.835 分项报告语音质量 SIG、背景 BAK、整体 OVRL；权重规模或推理 RTF 按参评降噪模型填写。
+- **来源**　[代码](https://github.com/microsoft/DNS-Challenge)
+
+[↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
