@@ -1,18 +1,10 @@
 # 语音活动检测
 
-[首页](../README.md)　/　语音活动检测　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
+[首页](../README.md)　/　语音活动检测　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
+
+[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　漏检率、误报率、起止点延迟与帧移。比较漏检、误报、截断句首比例和尾点延迟；固定帧长、采样率、阈值和尾静音，同一测试集做噪声分层。
-
-## 指标速览
-
-### 检测质量与帧移
-
-| 版本 | 评测条件 | 主要指标 |
-|---|---|---|
-| [FireRedVAD](#vad-05) | FLEURS-VAD-102，离线 | F1 97.57%，误报 2.69%，漏检 3.62% |
-| [MarbleNet v2](#vad-04) | AISHELL4-test | ROC-AUC 92.27（百分制） |
-| [TEN VAD](#vad-01) | 16 kHz | 帧移 10 / 16 ms |
 
 ## 版本索引
 
@@ -25,6 +17,16 @@
 | [MarbleNet](#vad-04) | [2025-05-08](https://huggingface.co/nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0) · HF 权重建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) · [模型卡](https://huggingface.co/nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0) | ⚪ 待核实 |
 | [FSMN-VAD](#vad-03) | [2024-02-01](https://huggingface.co/funasr/fsmn-vad) · HF 权重建仓 | [代码](https://github.com/modelscope/FunASR) · [模型卡](https://huggingface.co/funasr/fsmn-vad) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/FireRedASR-AED) |
 | [Silero VAD](#vad-02) | [2021-04-30](https://github.com/snakers4/silero-vad/commit/8e4ec7ed6e9595590f74e951879c6af433c051e9) · 工程提交 | [代码](https://github.com/snakers4/silero-vad) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/SileroVAD) |
+
+## 指标速览
+
+### 检测质量与帧移
+
+| 版本 | 评测条件 | 主要指标 |
+|---|---|---|
+| [FireRedVAD](#vad-05) | FLEURS-VAD-102，离线 | F1 97.57%，误报 2.69%，漏检 3.62% |
+| [MarbleNet v2](#vad-04) | AISHELL4-test | ROC-AUC 92.27（百分制） |
+| [TEN VAD](#vad-01) | 16 kHz | 帧移 10 / 16 ms |
 
 ## 参数与评测
 

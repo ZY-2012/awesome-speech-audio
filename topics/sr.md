@@ -1,8 +1,23 @@
 # 音频超分与带宽扩展
 
-[首页](../README.md)　/　音频超分　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
+[首页](../README.md)　/　音频超分　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
+
+[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　8 / 16 → 48 kHz 的频谱误差与实时率。按 8→48 kHz、16→48 kHz 分开。比较 LSD、高频伪影、块边界、长音频 RTF 与实际首块；区分真增量和分窗 overlap-add。
+
+## 版本索引
+
+6 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
+
+| 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
+|---|---|---|---|
+| [FastWave](#sr-06) | [2026-03](https://arxiv.org/abs/2603.04122) · 论文公开 | [代码](https://github.com/Nikait/FastWave) | 🔵 社区/个人 |
+| [UniverSR](#sr-05) | [2026-02-25](https://huggingface.co/woongzip1/universr-speech) · HF 权重建仓 | [代码](https://github.com/woongzip1/UniverSR) · [模型卡](https://huggingface.co/woongzip1/universr-speech) | 🔵 社区/个人 |
+| [LavaSR](#sr-01) | [2026-02-11](https://huggingface.co/YatharthS/LavaSR) · HF 权重建仓 | [代码](https://github.com/ysharma3501/LavaSR) · [模型卡](https://huggingface.co/YatharthS/LavaSR) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/LavaSR.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/LavaSR.AXERA) |
+| [FlowHigh](#sr-02) | [2025-01](https://arxiv.org/abs/2501.04926) · 论文公开 | [代码](https://github.com/jjunak-yun/FLowHigh_code) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/FlowHigh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/FlowHigh.AXERA) |
+| [AudioSR](#sr-03) | [2023-09](https://arxiv.org/abs/2309.07314) · 论文公开 | [代码](https://github.com/haoheliu/versatile_audio_super_resolution) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/AudioSR.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/AudioSR.AXERA) |
+| [NU-Wave 2](#sr-04) | [2022-06](https://arxiv.org/abs/2206.08545) · 论文公开 | [代码](https://github.com/maum-ai/nuwave2) | ⚪ 待核实 |
 
 ## 指标速览
 
@@ -17,19 +32,6 @@ FastWave 作者在 VCTK 的 8 位测试说话人上比较了四种方法。输�
 | NU-Wave 2 · 8 NFE | 1.15 ± 0.10 | 0.94 ± 0.08 | 1.8M |
 | FlowHigh | 0.96 ± 0.08 | 0.85 ± 0.09 | 49.4M |
 | AudioSR | 1.55 ± 0.15 | 1.37 ± 0.16 | 1285.4M |
-
-## 版本索引
-
-6 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
-
-| 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
-|---|---|---|---|
-| [FastWave](#sr-06) | [2026-03](https://arxiv.org/abs/2603.04122) · 论文公开 | [代码](https://github.com/Nikait/FastWave) | 🔵 社区/个人 |
-| [UniverSR](#sr-05) | [2026-02-25](https://huggingface.co/woongzip1/universr-speech) · HF 权重建仓 | [代码](https://github.com/woongzip1/UniverSR) · [模型卡](https://huggingface.co/woongzip1/universr-speech) | 🔵 社区/个人 |
-| [LavaSR](#sr-01) | [2026-02-11](https://huggingface.co/YatharthS/LavaSR) · HF 权重建仓 | [代码](https://github.com/ysharma3501/LavaSR) · [模型卡](https://huggingface.co/YatharthS/LavaSR) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/LavaSR.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/LavaSR.AXERA) |
-| [FlowHigh](#sr-02) | [2025-01](https://arxiv.org/abs/2501.04926) · 论文公开 | [代码](https://github.com/jjunak-yun/FLowHigh_code) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/FlowHigh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/FlowHigh.AXERA) |
-| [AudioSR](#sr-03) | [2023-09](https://arxiv.org/abs/2309.07314) · 论文公开 | [代码](https://github.com/haoheliu/versatile_audio_super_resolution) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/AudioSR.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/AudioSR.AXERA) |
-| [NU-Wave 2](#sr-04) | [2022-06](https://arxiv.org/abs/2206.08545) · 论文公开 | [代码](https://github.com/maum-ai/nuwave2) | ⚪ 待核实 |
 
 ## 参数与评测
 

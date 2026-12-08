@@ -1,19 +1,10 @@
 # 语音对话助手
 
-[首页](../README.md)　/　语音助手　·　[适配队列](../BACKLOG.md)　·　[测试口径](../MAINTENANCE.md)
+[首页](../README.md)　/　语音助手　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
+
+[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　停说到出声、多轮理解、打断和常驻内存。先用同一组中文音频测回答正确率、纠正后的三轮记忆。再固定同一 TTS，测停说至首文本、首 PCM 和打断恢复时间。区分端到端、两级和三级级联。
-
-## 指标速览
-
-### 语音理解与交互时序
-
-| 版本 | 公开结果 | 测量对象 |
-|---|---|---|
-| [LFM3-Omni-2B](#assistant-04) | OmniBench speech 48.25 | 多模态理解 |
-| [Qwen2.5-Omni-3B](#assistant-03) | OmniBench speech 45.65 | 同表对照 |
-| [Haru-4B](#assistant-09) | 133 ms / 帧 | 双工状态更新时间 |
-| [EdgeIn-v1](#assistant-11) | 完整 JSON 正确率 93.49% | FSC 未见说话人的语音命令 |
 
 ## 版本索引
 
@@ -32,6 +23,17 @@
 | [Eureka-Audio-Instruct](#assistant-05) | [2026-02-17](https://huggingface.co/cslys1999/Eureka-Audio-Instruct) · HF 权重建仓 | [代码](https://github.com/Alittleegg/Eureka-Audio) · [模型卡](https://huggingface.co/cslys1999/Eureka-Audio-Instruct) | ⚪ 待核实 |
 | [Qwen2.5-Omni-3B](#assistant-03) | [2025-04-30](https://github.com/QwenLM/Qwen2.5-Omni) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) · [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-3B) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Qwen2.5-Omni-3B.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
 | [LLaMA-Omni 2 Bilingual](#assistant-07) | [2025-04-15](https://huggingface.co/ICTNLP/LLaMA-Omni2-1.5B-Bilingual) · HF 权重建仓 | [代码](https://github.com/ictnlp/LLaMA-Omni2) · [模型卡](https://huggingface.co/ICTNLP/LLaMA-Omni2-1.5B-Bilingual) | ⚪ 待核实 |
+
+## 指标速览
+
+### 语音理解与交互时序
+
+| 版本 | 公开结果 | 测量对象 |
+|---|---|---|
+| [LFM3-Omni-2B](#assistant-04) | OmniBench speech 48.25 | 多模态理解 |
+| [Qwen2.5-Omni-3B](#assistant-03) | OmniBench speech 45.65 | 同表对照 |
+| [Haru-4B](#assistant-09) | 133 ms / 帧 | 双工状态更新时间 |
+| [EdgeIn-v1](#assistant-11) | 完整 JSON 正确率 93.49% | FSC 未见说话人的语音命令 |
 
 ## 参数与评测
 
