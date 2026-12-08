@@ -1,51 +1,63 @@
+<!-- FILE: topics/sr.md -->
 ## 🔊 音频超分 Audio Super-Resolution
 
 > LSD、高频伪影、块边界与端到端 RTF。
 
-[返回总览](../README.md) · [维护协议](../docs/maintenance.md) · [更新记录](../CHANGELOG.md)
+
+[返回 README](../README.md) · [上一类：降噪与语音增强](denoise.md) · [下一类：语音活动检测](vad.md)
 
 ### 已适配区
 
-> 本轮先统一栏目结构，不在此阶段重新判定既有适配结论。第 4 轮将逐项对照 AXERA 官方 GitHub 与 Hugging Face 入口复核。
+[LavaSR](#sr-01) 🟢 · [FlowHigh](#sr-02) 🟢 · [AudioSR](#sr-03) 🟢 · [FastWave](#sr-06) 🔵 · [UniverSR](#sr-05) 🔵
 
-| 模型/工程 | AXERA 状态 | 官方适配依据 |
-|---|---|---|
-| 第 4 轮统一核验并迁移 | — | — |
+> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
 
 ### 待关注候选区
 
-> 第 2、3 轮依据 GitHub stars、近期提交与 Hugging Face 下载量/更新时间补录；未完成链接核验的条目统一标记为 ⚪。
-
-| 候选方向 | 关注重点 | 核实状态 |
-|---|---|---|
-| 待第 2 轮检索补录 | 参数规模、中文能力、流式能力、质量与速度 | ⚪ 待核实 |
+- **AERO**：8→16/24k、12→48k。
+- **FlashSR（KAIST）**：48k 输出；HF 为第三方再分发。
+- **VoiceFixer**：2–44.1k→44.1k；非流式。
+- **NU-Wave**：研究基线。
+- **FlashSR（YatharthS）**：16→48k；非 KAIST 同名模型。
 
 ### 完整收录表
 
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
 |---|---|---|---|---|---|---|---|---|
-| 第 2 轮起按来源核验后迁移既有条目 | — | — | — | — | — | — | — | ⚪ 待核实 |
+| [LavaSR](#sr-01)<br><sub>8–48 kHz 输入 → 48 kHz；含降噪。 · 来源：ysharma3501/LavaSR</sub> | [2026-02-11](https://huggingface.co/YatharthS/LavaSR) · HF 权重建仓 | [代码](https://github.com/ysharma3501/LavaSR) | [模型卡](https://huggingface.co/YatharthS/LavaSR) | — | AX650 NPU3 三个 axmodel 合计 38 MB。 | AX650 NPU3 C++ 全链路 RTF 0.061。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/LavaSR.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/LavaSR.AXERA) |
+| [FlowHigh](#sr-02)<br><sub>8/16 kHz → 48 kHz 语音带宽扩展。 · 来源：jjunak-yun/FLowHigh_code</sub> | [2025-01](https://arxiv.org/abs/2501.04926) · 论文公开 | [代码](https://github.com/jjunak-yun/FLowHigh_code) | — | — | Flow 35.4M + BigVGAN 14.0M，两个 axmodel 合计 58 MB。 | AX650 NPU3 Python RTF 0.24（20–60 s）。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/FlowHigh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/FlowHigh.AXERA) |
+| [AudioSR](#sr-03)<br><sub>扩散式超分至 48 kHz；离线质量对照。 · 来源：haoheliu/versatile_audio_super_resolution</sub> | [2023-09](https://arxiv.org/abs/2309.07314) · 论文公开 | [代码](https://github.com/haoheliu/versatile_audio_super_resolution) | — | — | — | AX650 NPU3，5.12 s、DDIM-10；完整链路与 PyTorch 相似度 0.9917。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/AudioSR.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/AudioSR.AXERA) |
+| [FastWave](#sr-06)<br><sub>6–48 kHz → 48 kHz；多步生成。 · 来源：Nikait/FastWave</sub> | [2026-03](https://arxiv.org/abs/2603.04122) · 论文公开 | [代码](https://github.com/Nikait/FastWave) | — | — | — | AX650 C++ 4 步 RTF 5.51、8 步 10.97；[社区权重及实测](https://huggingface.co/HY-2012/FastWave.AXERA)。 | — | 🔵 社区/个人 |
+| [UniverSR](#sr-05)<br><sub>语音与通用音频分别提供权重，关注量化后高频。 · 来源：woongzip1/UniverSR</sub> | [2026-02-25](https://huggingface.co/woongzip1/universr-speech) · HF 权重建仓 | [代码](https://github.com/woongzip1/UniverSR) | [模型卡](https://huggingface.co/woongzip1/universr-speech) | — | speech 权重支持 8 / 12 / 16 / 24 → 48 kHz；板端重点核对 8 kHz、16 kHz 两档。 | [社区 AX 权重](https://huggingface.co/HY-2012/UniverSR.AXERA)。 | — | 🔵 社区/个人 |
+| [NU-Wave 2](#sr-04)<br><sub>多输入采样率带宽扩展，扩散声码。 · 来源：maum-ai/nuwave2</sub> | [2022-06](https://arxiv.org/abs/2206.08545) · 论文公开 | [代码](https://github.com/maum-ai/nuwave2) | — | — | — | — | — | ⚪ 待核实 |
+| **AERO**<br><sub>频谱域语音带宽扩展 · 8→16/24k、12→48k<br>来源：slp-rl/aero</sub> | 2022-11 · 论文 | [代码](https://github.com/slp-rl/aero) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **FlashSR（KAIST）**<br><sub>单步蒸馏扩散通用音频超分 · 48k 输出；HF 为第三方再分发<br>来源：jakeoneijk/FlashSR_Inference / laion/FlashSR_One-step_Versatile_Audio_Super-resolution</sub> | 2025-01 · 论文 | [代码](https://github.com/jakeoneijk/FlashSR_Inference) | [模型卡](https://huggingface.co/laion/FlashSR_One-step_Versatile_Audio_Super-resolution) | — | — | — | 语音/音乐/音效 | ⚪ 待核实 |
+| **VoiceFixer**<br><sub>修复低分辨率、削波及噪声 · 2–44.1k→44.1k；非流式<br>来源：haoheliu/voicefixer</sub> | 2021-09 · 论文 | [代码](https://github.com/haoheliu/voicefixer) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **NU-Wave**<br><sub>扩散式神经音频上采样 · 研究基线<br>来源：maum-ai/nuwave</sub> | 2021-04 · 论文 | [代码](https://github.com/maum-ai/nuwave) | — | — | — | — | 音频 | ⚪ 待核实 |
+| **FlashSR（YatharthS）**<br><sub>HierSpeech++ 轻量上采样 · 16→48k；非 KAIST 同名模型<br>来源：ysharma3501/FlashSR / YatharthS/FlashSR</sub> | 2025-11-16 · HF 建仓 | [代码](https://github.com/ysharma3501/FlashSR) | [模型卡](https://huggingface.co/YatharthS/FlashSR) | —（ONNX约500KB非参数量） | — | 上游称200–400×实时，设备未明 | 音频 | ⚪ 待核实 |
+
+**状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
+
+> “—”表示来源未披露或尚未核实；历史数据沿用已有来源，不与本轮重新核验混同。指标列保留原始口径（可能包含多项数据）。
 
 <details>
-<summary>选型建议（第 2–3 轮补充）</summary>
+<summary>选型建议</summary>
 
-- **中文轻量流式：** 待按端侧芯片、流式接口和中文实测结果筛选。
-- **通用离线：** 待按质量、参数量及推理资源筛选。
-- **研究对比：** 保留有论文、模型卡或可复现实验的代表性工程。
+- **中文轻量流式：** 16→48k 优先评估 YatharthS FlashSR、LavaSR、FlowHigh。
+- **通用离线：** AERO、VoiceFixer 是不同输出采样率的离线对照。
+- **研究对比：** KAIST FlashSR、NU-Wave 用于扩散研究；块处理不等于真流式。
 
 </details>
 
 <details>
-<summary>补充说明：收录标准、数据口径与待补录项</summary>
+<summary>补充说明与收录口径</summary>
 
-- 主表范围：2019 年至今；2019 年以前的经典工程单列为“经典参考”。
-- 数据只采用上游 README、模型卡、论文或官方部署记录；未披露的数据写“—”。
-- 适配状态以 AXERA 官方 GitHub / Hugging Face 可核实条目为准。
-- 本轮保留既有内容及锚点，下一轮再按统一表格迁移，避免丢失历史信息。
+- 2019 年至今；工程与模型分别计数，同一模型不同部署实现明确标明。旧条目链接、指标和锚点原样保留于下方历史资料。
+- 第 2 轮每类新增 5 条。全部候选 GitHub README 已读取，HF 有可用对应卡则附；不以其他任务权重代替当前模型权重。
+- 数据不可横向直接比较，速度需记录芯片、精度、输入范围；具体见[维护协议](../CONTRIBUTING.md)及[本轮检索日志](../docs/search-log-round2.md)。
+- [待人工核实清单](../docs/manual-review-round2.md)
 
 </details>
-
----
 
 <details>
 <summary>现有专栏内容（原文保留，下一轮统一迁移）</summary>

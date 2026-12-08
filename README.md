@@ -1,3 +1,4 @@
+<!-- FILE: README.md -->
 # Awesome Speech & Audio
 
 **端侧语音与音频模型选型库**：按任务整理开源工程、模型权重、公开指标及 AXERA 适配状态。
@@ -9,22 +10,26 @@
 **文档入口：** [8 类模型专栏](#类别导航) · [维护协议](docs/maintenance.md) · [更新记录](CHANGELOG.md) · [适配候选队列](BACKLOG.md)
 
 ![Last updated](https://img.shields.io/badge/last--updated-2026--12--08-blue)
-![Entries](https://img.shields.io/badge/entries-87-informational)
+![Entries](https://img.shields.io/badge/entries-127-informational)
 ![Categories](https://img.shields.io/badge/categories-8-blueviolet)
 ![License](https://img.shields.io/badge/license-not%20specified-lightgrey)
+
+[TTS](topics/tts.md) · [ASR](topics/asr.md) · [语音助手](topics/assistant.md) · [降噪](topics/denoise.md) · [超分](topics/sr.md) · [VAD](topics/vad.md) · [声纹](topics/speaker.md) · [Qwen](topics/qwen.md) · [维护协议](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
 ## 类别导航
 
 | 类别 | 收录数 | 🟢已适配 | ⚪待核实 | 本月新增 | 优先级 | 跳转 |
 |---|---:|---:|---:|---:|:---:|---|
-| 🗣️ [语音合成](topics/tts.md) | 28 | 13 | 14 | 0 | ★★★ | [查看](topics/tts.md) |
-| 🎧 [语音识别](topics/asr.md) | 14 | 7 | 6 | 0 | ★★★ | [查看](topics/asr.md) |
-| 🤖 [语音对话助手](topics/assistant.md) | 11 | 3 | 6 | 0 | ★★ | [查看](topics/assistant.md) |
-| 🧹 [降噪与语音增强](topics/denoise.md) | 7 | 4 | 3 | 0 | ★ | [查看](topics/denoise.md) |
-| 🔊 [音频超分](topics/sr.md) | 6 | 3 | 1 | 0 | ★ | [查看](topics/sr.md) |
-| 📊 [语音活动检测](topics/vad.md) | 5 | 3 | 2 | 0 | ★ | [查看](topics/vad.md) |
-| 🆔 [声纹与说话人标注](topics/speaker.md) | 6 | 2 | 2 | 0 | ★ | [查看](topics/speaker.md) |
-| 🧠 [Qwen 语言主干](topics/qwen.md) | 10 | 5 | 5 | 0 | ★ | [查看](topics/qwen.md) |
+| 🗣️ [语音合成](topics/tts.md) | 33 | 13 | 19 | 5 | ★★★ | [查看](topics/tts.md) |
+| 🎧 [语音识别](topics/asr.md) | 19 | 7 | 11 | 5 | ★★★ | [查看](topics/asr.md) |
+| 🤖 [语音对话助手](topics/assistant.md) | 16 | 3 | 11 | 5 | ★★ | [查看](topics/assistant.md) |
+| 🧹 [降噪与语音增强](topics/denoise.md) | 12 | 4 | 8 | 5 | ★ | [查看](topics/denoise.md) |
+| 🔊 [音频超分](topics/sr.md) | 11 | 3 | 6 | 5 | ★ | [查看](topics/sr.md) |
+| 📊 [语音活动检测](topics/vad.md) | 10 | 3 | 7 | 5 | ★ | [查看](topics/vad.md) |
+| 🆔 [声纹与说话人标注](topics/speaker.md) | 11 | 2 | 7 | 5 | ★ | [查看](topics/speaker.md) |
+| 🧠 [Qwen 语言主干](topics/qwen.md) | 15 | 9 | 5 | 5 | ★ | [查看](topics/qwen.md) |
+
+总计 **127** 条：🟢 44 · 🟡 5 · 🔵 4 · ⚪ 74。新增按本轮相对于 87 条初始目录计算。
 
 **状态图例：** 🟢 官方工程/包 · 🟡 同系列已有适配 · 🔵 社区适配 · ⚪ 待核实
 
@@ -43,16 +48,16 @@
 
 | 方向 / 候选 | 关注理由 | 适配难度预估 |
 |---|---|---|
-| 轻量流式 TTS | 优先改善首块 PCM 延迟、中文自然度与长文本稳定性 | 中–高 |
-| 蒸馏型 TTS | 有机会降低参数量与端侧推理成本 | 中 |
-| 中文流式 ASR | 提升稳定 partial 延迟与持续识别实时率 | 中–高 |
-| 小型 Conformer / Emformer ASR | 适合作为低内存流式识别对照 | 中 |
-| 端到端语音助手 | 减少 ASR→LLM→TTS 级联时延与模块协同成本 | 高 |
-| 轻量全双工语音模型 | 关注打断、边听边说及状态管理能力 | 高 |
-| 轻量语音增强网络 | 适合实时前处理，需兼顾语音失真和算法延迟 | 中 |
-| 8/16→48 kHz 音频超分 | 重点验证高频重建、块边界和端到端速度 | 高 |
-| 低延迟 VAD | 直接影响端点检测、首响和误切体验 | 低–中 |
-| 小型声纹模型 | 适合本地身份验证及说话人分段前处理 | 中 |
+| [CuteTTS-distill](topics/tts.md#tts-01) | 中文流式轻量；对比量化后首 PCM | 中 |
+| [M5-TTS 50M](topics/tts.md#tts-02) | 低容量主干和 codec，优化首包 | 中 |
+| [OmniVoice](topics/tts.md) | 多语种克隆；验证轻量扩散和 RTF | 中高 |
+| [Zipformer](topics/asr.md#asr-01) | 中文真流式 baseline；验证 partial 延迟 | 中 |
+| [Vosk](topics/asr.md) | 轻量 CPU 连续识别对照 | 中 |
+| [MooER-omni-v1](topics/assistant.md) | 普通话输入与原生对话路径，核实总量 | 高 |
+| [DPDFNet](topics/denoise.md) | 16/48k 有状态 ONNX，适合帧级板测 | 中 |
+| [FlashSR（YatharthS）](topics/sr.md) | ONNX 轻量 16→48k，与 LavaSR 对比 | 低中 |
+| [Earshot](topics/vad.md) | 无需浮点的低延迟中文噪声检测基线 | 低中 |
+| [WeSpeaker](topics/speaker.md) | 轻量声纹检查点与中文阈值标定 | 中 |
 
 > 难度为端侧适配工作量的初步估计，不代表模型精度或性能结论；具体以芯片算子支持、内存、量化和实测为准。
 
@@ -62,9 +67,11 @@
 - 收录门槛至少满足三项中的两项：GitHub stars ≥10、近 12 个月有提交、有 README 或模型卡。
 - 参数量、质量指标和速度只记录上游可追溯数据；未披露统一写“—”。
 - 每 2–4 周复查上游 release、模型卡更新时间及 AXERA 官方适配入口。
-- 详细流程、字段定义和更新模板见[维护说明](docs/maintenance.md)。
+- 详细流程见 [CONTRIBUTING](CONTRIBUTING.md) · [更新协议](docs/update-protocol.md) · [评测与旧版维护说明](docs/maintenance.md)。
 
 ## 更新记录
+
+- **2026-12-08 · 第 2 轮**：8 类各补 5 条，共 127 条；新增 4 个 AXERA 官方包、1 个同系列线索。 [检索日志](docs/search-log-round2.md) · [人工核实](docs/manual-review-round2.md)
 
 - **2026-12-08**：启动 README 与 8 个类别页的统一结构重构；保留原有条目与锚点。
 - **2026-12-08**：建立 8 类任务目录及端侧评测关注维度。
