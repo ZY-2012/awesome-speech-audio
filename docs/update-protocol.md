@@ -1,0 +1,33 @@
+<!-- FILE: docs/update-protocol.md -->
+# 更新协议
+
+## 查询映射
+
+| 类别 | HF pipeline_tag / 关键词 | GitHub topic（分别检索） |
+|---|---|---|
+| [tts](../topics/tts.md) | text-to-speech | text-to-speech |
+| [asr](../topics/asr.md) | automatic-speech-recognition | speech-recognition, asr |
+| [assistant](../topics/assistant.md) | audio-text-to-text | voice-assistant, speech-to-speech |
+| [denoise](../topics/denoise.md) | audio-source-separation | speech-enhancement, noise-suppression |
+| [sr](../topics/sr.md) | audio-to-audio / audio super resolution | audio-super-resolution |
+| [vad](../topics/vad.md) | 无标准 tag / voice activity detection | voice-activity-detection, vad |
+| [speaker](../topics/speaker.md) | audio-classification | speaker-verification, speaker-recognition |
+| [qwen](../topics/qwen.md) | text-generation / qwen | qwen, llm |
+
+HF 按 [downloads](https://huggingface.co/models?sort=downloads) 与 [lastModified](https://huggingface.co/models?sort=lastModified) 检索；标签缺失或结果不足时补关键词。GH 查询模板：`topic:{topic} created:>=2019-01-01 stars:>=10 pushed:>=2025-01-01 archived:false sort:stars-desc`（后续例行更新将 pushed 下限滚动至过去 12 个月）。每个 topic 独立查询，再合并去重。
+
+## 条目模板
+
+| 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
+|---|---|---|---|---|---|---|---|---|
+| 模型名；简介；来源：仓库名 / 模型 ID | 具体发布日或建仓/论文 | 代码 | 模型卡或 — | — | 数据集/指标 | 芯片/精度/RTF | 中/英等 | ⚪ 待核实 |
+
+- TTS/ASR 额外在简介中写流式、非流式、双模式、工程切块或待核；不将分块输出误作真流式输入。
+- 核实 🟢 官方、🟡 同系列、🔵 社区、⚪ 待核实；每次附直接证据。
+- 原始数、返回窗口、去重数、按门槛剔除数（可得到时）、最终数逐项记录。元数据缺失不得估计。
+- 发布前检查表格列数、旧模型锚点、README 汇总及新增数一致。
+
+## 本轮记录
+
+- [热门工程检索日志](search-log-round2.md)
+- [人工核实清单](manual-review-round2.md)

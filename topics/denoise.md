@@ -1,51 +1,64 @@
+<!-- FILE: topics/denoise.md -->
 ## 🧹 降噪与语音增强 Speech Enhancement
 
 > DNSMOS、PESQ、STOI 与算法延迟。
 
-[返回总览](../README.md) · [维护协议](../docs/maintenance.md) · [更新记录](../CHANGELOG.md)
+
+[返回 README](../README.md) · [上一类：语音对话助手](assistant.md) · [下一类：音频超分](sr.md)
 
 ### 已适配区
 
-> 本轮先统一栏目结构，不在此阶段重新判定既有适配结论。第 4 轮将逐项对照 AXERA 官方 GitHub 与 Hugging Face 入口复核。
+[Lightweight Speech Denoising](#denoise-03) 🟢 · [H-GTCRN](#denoise-02) 🟢 · [FastEnhancer](#denoise-07) 🟢 · [GTCRN](#denoise-01) 🟢
 
-| 模型/工程 | AXERA 状态 | 官方适配依据 |
-|---|---|---|
-| 第 4 轮统一核验并迁移 | — | — |
+> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
 
 ### 待关注候选区
 
-> 第 2、3 轮依据 GitHub stars、近期提交与 Hugging Face 下载量/更新时间补录；未完成链接核验的条目统一标记为 ⚪。
-
-| 候选方向 | 关注重点 | 核实状态 |
-|---|---|---|
-| 待第 2 轮检索补录 | 参数规模、中文能力、流式能力、质量与速度 | ⚪ 待核实 |
+- **ClearerVoice-Studio**：工具集；分别评估各权重。
+- **SepFormer WHAM 16k**：离线。
+- **SGMSE**：迭代扩散；离线对照。
+- **MP-SENet**：实时性待测。
+- **DPDFNet**：流式；ONNX/TFLite。
 
 ### 完整收录表
 
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
 |---|---|---|---|---|---|---|---|---|
-| 第 2 轮起按来源核验后迁移既有条目 | — | — | — | — | — | — | — | ⚪ 待核实 |
+| [Lightweight Speech Denoising](#denoise-03)<br><sub>轻量实时降噪，适合多芯片回归。 · 来源：AXERA-TECH/Lightweight-Speech-Denoising.axera</sub> | [2026-05-08](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera/commit/c9883a39ecdcc7910b5e9461a95d6af83779596f) · 工程提交 | [代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) | — | — | — | AX620Q、AX630C、AX650 已验证。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Lightweight-Speech-Denoising.axera) |
+| [H-GTCRN](#denoise-02)<br><sub>多通道增强；分开计 CPU 空间处理与 NPU 推理。 · 来源：Max1Wz/H-GTCRN</sub> | [2026-03-13](https://github.com/Max1Wz/H-GTCRN) · 代码及权重发布 | [代码](https://github.com/Max1Wz/H-GTCRN) | — | — | AX650 16 kHz 样例，24.2 MB；全链路 RTF 约 0.36，单计 NPU 为 0.0023。 | AX650；10 s 样例端到端约 3.6 s。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/H-GTCRN.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/H-GTCRN.AXERA) |
+| [FastEnhancer](#denoise-07)<br><sub>流式降噪；分别核对采样率、模型加载和端到端耗时。 · 来源：aask1357/fastenhancer</sub> | [2025-09](https://arxiv.org/abs/2509.21867) · 论文公开 | [代码](https://github.com/aask1357/fastenhancer) | — | — | T / B 两款在 Xeon 的 RTF 0.012 / 0.022；原表 PESQ 2.99 / 3.13、STOI 0.940 / 0.945。 | AX650，16 / 48 kHz 的 Tiny 版 21,774 / 28,078 参数；C++ RTF 0.02 / 0.05，Python 0.21 / 0.34，剔除加载耗时。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/fastenhancer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
+| [GTCRN](#denoise-01)<br><sub>低复杂度因果时频增强。 · 来源：Xiaobin-Rong/gtcrn</sub> | [2024](https://github.com/Xiaobin-Rong/gtcrn) · ICASSP 论文 | [代码](https://github.com/Xiaobin-Rong/gtcrn) | — | — | 48.2K，33.0 MMAC/s；DNS3 blind 的 DNSMOS P.808 3.44、OVRL 2.70；i5-12400 流式 RTF 0.07。 | AX650N。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/gtcrn.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/gtcrn.axera) |
+| [DeepFilterNet](#denoise-04)<br><sub>全带宽实时深度滤波；带流式客户端。 · 来源：Rikorose/DeepFilterNet</sub> | [2021-10](https://arxiv.org/abs/2110.05588) · 论文公开 | [代码](https://github.com/Rikorose/DeepFilterNet) | — | — | 第三方 DNS4 blind 复测，DeepFilterNet3 的 DNSMOS P.808 3.71、OVL 2.96 [实验表 3](https://arxiv.org/abs/2512.16420)。 | — | — | ⚪ 待核实 |
+| [FullSubNet](#denoise-05)<br><sub>全频带/子频带融合；语音质量基线。 · 来源：Audio-WestlakeU/FullSubNet</sub> | [2020-10](https://arxiv.org/abs/2010.15508) · 论文公开 | [代码](https://github.com/Audio-WestlakeU/FullSubNet) | — | — | 第三方 DNS4 blind 复测，DNSMOS P.808 3.62、OVL 2.90 [实验表 3](https://arxiv.org/abs/2512.16420)。 | — | — | ⚪ 待核实 |
+| [DNS Challenge](#denoise-06)<br><sub>数据、测试集及 DNSMOS 评测入口。 · 来源：microsoft/DNS-Challenge</sub> | [2020-01-14](https://github.com/microsoft/DNS-Challenge/commit/02f176a0d112ebe41257d3c9407ca7f324135705) · 工程提交 | [代码](https://github.com/microsoft/DNS-Challenge) | — | — | — | — | — | ⚪ 待核实 |
+| **ClearerVoice-Studio**<br><sub>FRCRN、MossFormer 等增强工具集 · 工具集；分别评估各权重<br>来源：modelscope/ClearerVoice-Studio</sub> | 2024-11 · 发布 | [代码](https://github.com/modelscope/ClearerVoice-Studio) | — | 随模型 | — | — | 语音 | ⚪ 待核实 |
+| **SepFormer WHAM 16k**<br><sub>基于分离架构的语音降噪 · 离线<br>来源：speechbrain/speechbrain / speechbrain/sepformer-wham16k-enhancement</sub> | 2022-06-30 · HF 建仓 | [代码](https://github.com/speechbrain/speechbrain) | [模型卡](https://huggingface.co/speechbrain/sepformer-wham16k-enhancement) | — | WHAM test SI-SNR 13.8；PESQ 2.20 | — | 英语评测 | ⚪ 待核实 |
+| **SGMSE**<br><sub>扩散式语音增强与去混响 · 迭代扩散；离线对照<br>来源：sp-uhh/sgmse / sp-uhh/speech-enhancement-sgmse</sub> | 2021 · 首篇研究 | [代码](https://github.com/sp-uhh/sgmse) | [模型卡](https://huggingface.co/sp-uhh/speech-enhancement-sgmse) | — | — | — | 英语评测 | ⚪ 待核实 |
+| **MP-SENet**<br><sub>并行估计幅度和相位谱 · 实时性待测<br>来源：yxlu-0102/MP-SENet</sub> | 2023-05 · 论文 | [代码](https://github.com/yxlu-0102/MP-SENet) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **DPDFNet**<br><sub>8/16/48k 有状态实时增强 · 流式；ONNX/TFLite<br>来源：ceva-ip/DPDFNet / Ceva-IP/DPDFNet</sub> | 2025-12-17 · HF 建仓 | [代码](https://github.com/ceva-ip/DPDFNet) | [模型卡](https://huggingface.co/Ceva-IP/DPDFNet) | 16k 2.31–3.54M（README） | — | 首块缓冲约20 ms、后续约10 ms（算法） | 语音 | ⚪ 待核实 |
+
+**状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
+
+> “—”表示来源未披露或尚未核实；历史数据沿用已有来源，不与本轮重新核验混同。指标列保留原始口径（可能包含多项数据）。
 
 <details>
-<summary>选型建议（第 2–3 轮补充）</summary>
+<summary>选型建议</summary>
 
-- **中文轻量流式：** 待按端侧芯片、流式接口和中文实测结果筛选。
-- **通用离线：** 待按质量、参数量及推理资源筛选。
-- **研究对比：** 保留有论文、模型卡或可复现实验的代表性工程。
+- **中文轻量流式：** 实时端侧优先 GTCRN、DPDFNet，测试帧移与算法延迟。
+- **通用离线：** ClearerVoice、MP-SENet 按权重测试离线增强。
+- **研究对比：** SepFormer、SGMSE 用作质量对照。
 
 </details>
 
 <details>
-<summary>补充说明：收录标准、数据口径与待补录项</summary>
+<summary>补充说明与收录口径</summary>
 
-- 主表范围：2019 年至今；2019 年以前的经典工程单列为“经典参考”。
-- 数据只采用上游 README、模型卡、论文或官方部署记录；未披露的数据写“—”。
-- 适配状态以 AXERA 官方 GitHub / Hugging Face 可核实条目为准。
-- 本轮保留既有内容及锚点，下一轮再按统一表格迁移，避免丢失历史信息。
+- 2019 年至今；工程与模型分别计数，同一模型不同部署实现明确标明。旧条目链接、指标和锚点原样保留于下方历史资料。
+- 第 2 轮每类新增 5 条。全部候选 GitHub README 已读取，HF 有可用对应卡则附；不以其他任务权重代替当前模型权重。
+- 数据不可横向直接比较，速度需记录芯片、精度、输入范围；具体见[维护协议](../CONTRIBUTING.md)及[本轮检索日志](../docs/search-log-round2.md)。
+- [待人工核实清单](../docs/manual-review-round2.md)
 
 </details>
-
----
 
 <details>
 <summary>现有专栏内容（原文保留，下一轮统一迁移）</summary>

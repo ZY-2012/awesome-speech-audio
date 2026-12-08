@@ -1,51 +1,63 @@
+<!-- FILE: topics/speaker.md -->
 ## 🆔 声纹与说话人标注 Speaker Recognition & Diarization
 
 > EER/minDCF、DER、实时性与模型规模。
 
-[返回总览](../README.md) · [维护协议](../docs/maintenance.md) · [更新记录](../CHANGELOG.md)
+
+[返回 README](../README.md) · [上一类：语音活动检测](vad.md) · [下一类：Qwen 语言主干](qwen.md)
 
 ### 已适配区
 
-> 本轮先统一栏目结构，不在此阶段重新判定既有适配结论。第 4 轮将逐项对照 AXERA 官方 GitHub 与 Hugging Face 入口复核。
+[ERes2NetV2 / 3D-Speaker](#speaker-01) 🟢 · [CAMPPlus](#speaker-02) 🟢 · [Sortformer](#speaker-05) 🟡 · [pyannote.audio](#speaker-04) 🟡
 
-| 模型/工程 | AXERA 状态 | 官方适配依据 |
-|---|---|---|
-| 第 4 轮统一核验并迁移 | — | — |
+> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
 
 ### 待关注候选区
 
-> 第 2、3 轮依据 GitHub stars、近期提交与 Hugging Face 下载量/更新时间补录；未完成链接核验的条目统一标记为 ⚪。
-
-| 候选方向 | 关注重点 | 核实状态 |
-|---|---|---|
-| 待第 2 轮检索补录 | 参数规模、中文能力、流式能力、质量与速度 | ⚪ 待核实 |
+- **WeSpeaker / ResNet34-LM**：HF 为 pyannote 集成检查点。
+- **VoxCeleb trainer**：训练框架；不等同单一模型。
+- **VoiceprintRecognition-Pytorch**：适配前拆分具体网络。
+- **SSLSV**：研究对照。
+- **Diart**：流式管线；非单网络。
 
 ### 完整收录表
 
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
 |---|---|---|---|---|---|---|---|---|
-| 第 2 轮起按来源核验后迁移既有条目 | — | — | — | — | — | — | — | ⚪ 待核实 |
+| [ERes2NetV2 / 3D-Speaker](#speaker-01)<br><sub>说话人验证 embedding，阈值需按场景标定。 · 来源：modelscope/3D-Speaker</sub> | [2024-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | — | — | 17.8M；VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.61% / 6.14% / 6.52%。 | AX650 单次推理 5.09 ms（模型卡）。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/3D-Speaker.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/3D-Speaker) |
+| [CAMPPlus](#speaker-02)<br><sub>声纹 embedding；工程含跨话段聚类。 · 来源：modelscope/3D-Speaker</sub> | [2023-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | — | — | 7.2M；VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.65% / 6.78% / 7.75%。 | AX650 NPU1；每 0.75 s 取样，非推理延迟。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) |
+| [Sortformer](#speaker-05)<br><sub>多说话人分离标注；AX 包为 Nemotron-3，谱系线索 · 来源：NVIDIA-NeMo/Speech</sub> | [2024-12-09](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) · HF 权重建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) | [模型卡](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) | HF 张量统计 123.5M。 | 123M；4spk-v1 默认后处理，DIHARD3-Eval DER 16.28%，CH109 DER 6.27%。 | 不同变体。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Nemotron-3-Diarization.AXERA) |
+| [pyannote.audio](#speaker-04)<br><sub>多人会议分离标注；关注 DER。 · 来源：pyannote/pyannote-audio</sub> | [2023-11-16](https://huggingface.co/pyannote/speaker-diarization-3.1) · HF 权重建仓 | [代码](https://github.com/pyannote/pyannote-audio) | [模型卡](https://huggingface.co/pyannote/speaker-diarization-3.1) | — | speaker-diarization-3.1，Full 口径 DER：AMI headset mix 18.8%，DIHARD 3 21.7%，VoxConverse v0.3 11.3%。 | 官方包具体版本需复核。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/pyannote-speaker-diarization.axera) |
+| [ECAPA-TDNN](#speaker-03)<br><sub>说话人验证，VoxCeleb 预训练。 · 来源：speechbrain/speechbrain</sub> | [2022-03-02](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) · HF 权重建仓 | [代码](https://github.com/speechbrain/speechbrain) | [模型卡](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | — | SpeechBrain 权重，VoxCeleb1-test cleaned EER 0.80%。 | 作者卡 VoxCeleb EER 0.80%（05-03-21 版）。 | — | ⚪ 待核实 |
+| [WavLM speaker verification](#speaker-06)<br><sub>预训练语音表示用于声纹验证；作精度基线。 · 来源：microsoft/unilm</sub> | [2022-03-02](https://huggingface.co/microsoft/wavlm-base-plus-sv) · HF 权重建仓 | [代码](https://github.com/microsoft/unilm) | [模型卡](https://huggingface.co/microsoft/wavlm-base-plus-sv) | — | — | — | — | ⚪ 待核实 |
+| **WeSpeaker / ResNet34-LM**<br><sub>声纹嵌入训练与验证 · HF 为 pyannote 集成检查点<br>来源：wenet-e2e/wespeaker / pyannote/wespeaker-voxceleb-resnet34-LM</sub> | 2023-11-13 · HF 建仓 | [代码](https://github.com/wenet-e2e/wespeaker) | [模型卡](https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM) | — | — | — | 语音 | ⚪ 待核实 |
+| **VoxCeleb trainer**<br><sub>度量学习与声纹训练基线 · 训练框架；不等同单一模型<br>来源：clovaai/voxceleb_trainer</sub> | 2020 · 论文 | [代码](https://github.com/clovaai/voxceleb_trainer) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **VoiceprintRecognition-Pytorch**<br><sub>声纹训练和推理工程 · 适配前拆分具体网络<br>来源：yeyupiaoling/VoiceprintRecognition-Pytorch</sub> | 2024-10-12 · v1.1 | [代码](https://github.com/yeyupiaoling/VoiceprintRecognition-Pytorch) | — | 随模型 | — | — | 中文数据可选 | ⚪ 待核实 |
+| **SSLSV**<br><sub>自监督说话人验证训练 · 研究对照<br>来源：theolepage/sslsv</sub> | 2025-06 · v2.0 | [代码](https://github.com/theolepage/sslsv) | — | 随模型 | — | — | 语音 | ⚪ 待核实 |
+| **Diart**<br><sub>低延迟在线说话人标注 · 流式管线；非单网络<br>来源：juanmc2005/diart</sub> | 2021 · 论文 | [代码](https://github.com/juanmc2005/diart) | — | — | — | — | 语音 | ⚪ 待核实 |
+
+**状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
+
+> “—”表示来源未披露或尚未核实；历史数据沿用已有来源，不与本轮重新核验混同。指标列保留原始口径（可能包含多项数据）。
 
 <details>
-<summary>选型建议（第 2–3 轮补充）</summary>
+<summary>选型建议</summary>
 
-- **中文轻量流式：** 待按端侧芯片、流式接口和中文实测结果筛选。
-- **通用离线：** 待按质量、参数量及推理资源筛选。
-- **研究对比：** 保留有论文、模型卡或可复现实验的代表性工程。
+- **中文轻量流式：** 端侧优先 CAM++、ERes2NetV2、WeSpeaker 轻量权重。
+- **通用离线：** VoxCeleb trainer 和 VoiceprintRecognition 用于离线验证。
+- **研究对比：** SSLSV、Diart 用作自监督和在线说话人标注研究。
 
 </details>
 
 <details>
-<summary>补充说明：收录标准、数据口径与待补录项</summary>
+<summary>补充说明与收录口径</summary>
 
-- 主表范围：2019 年至今；2019 年以前的经典工程单列为“经典参考”。
-- 数据只采用上游 README、模型卡、论文或官方部署记录；未披露的数据写“—”。
-- 适配状态以 AXERA 官方 GitHub / Hugging Face 可核实条目为准。
-- 本轮保留既有内容及锚点，下一轮再按统一表格迁移，避免丢失历史信息。
+- 2019 年至今；工程与模型分别计数，同一模型不同部署实现明确标明。旧条目链接、指标和锚点原样保留于下方历史资料。
+- 第 2 轮每类新增 5 条。全部候选 GitHub README 已读取，HF 有可用对应卡则附；不以其他任务权重代替当前模型权重。
+- 数据不可横向直接比较，速度需记录芯片、精度、输入范围；具体见[维护协议](../CONTRIBUTING.md)及[本轮检索日志](../docs/search-log-round2.md)。
+- [待人工核实清单](../docs/manual-review-round2.md)
 
 </details>
-
----
 
 <details>
 <summary>现有专栏内容（原文保留，下一轮统一迁移）</summary>

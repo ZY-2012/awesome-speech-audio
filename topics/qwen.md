@@ -1,51 +1,63 @@
+<!-- FILE: topics/qwen.md -->
 ## 🧠 Qwen 语言主干 Qwen Language Backbone
 
 > 中文任务表现、TTFT、decode tok/s 与内存。
 
-[返回总览](../README.md) · [维护协议](../docs/maintenance.md) · [更新记录](../CHANGELOG.md)
+
+[返回 README](../README.md) · [上一类：声纹与说话人标注](speaker.md) · [下一类：语音合成](tts.md)
 
 ### 已适配区
 
-> 本轮先统一栏目结构，不在此阶段重新判定既有适配结论。第 4 轮将逐项对照 AXERA 官方 GitHub 与 Hugging Face 入口复核。
+[Qwen3.8-27B](#qwen-06) 🟢 · [Qwen3.5](#qwen-05) 🟢 · [Qwen3](#qwen-04) 🟢 · [Qwen3-0.6B](#qwen-10) 🟢 · [Qwen2.5](#qwen-03) 🟢 · Qwen3-4B-Instruct-2507 🟢 · Qwen3-4B 🟢 · Qwen2.5-1.5B-Instruct 🟢 · Qwen2.5-3B-Instruct 🟢 · Qwen3-8B 🟡
 
-| 模型/工程 | AXERA 状态 | 官方适配依据 |
-|---|---|---|
-| 第 4 轮统一核验并迁移 | — | — |
+> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
 
 ### 待关注候选区
 
-> 第 2、3 轮依据 GitHub stars、近期提交与 Hugging Face 下载量/更新时间补录；未完成链接核验的条目统一标记为 ⚪。
-
-| 候选方向 | 关注重点 | 核实状态 |
-|---|---|---|
-| 待第 2 轮检索补录 | 参数规模、中文能力、流式能力、质量与速度 | ⚪ 待核实 |
+本轮新增版本已具备适配或同系列证据；待核实历史条目见下表。
 
 ### 完整收录表
 
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
 |---|---|---|---|---|---|---|---|---|
-| 第 2 轮起按来源核验后迁移既有条目 | — | — | — | — | — | — | — | ⚪ 待核实 |
+| [Qwen3.8-27B](#qwen-06)<br><sub>大模型质量参照；AX8860 已有官方包。 · 来源：QwenLM/Qwen3.8</sub> | [2026-08-05](https://huggingface.co/Qwen/Qwen3.8-27B) · HF 权重建仓 | [代码](https://github.com/QwenLM/Qwen3.8) | [模型卡](https://huggingface.co/Qwen/Qwen3.8-27B) | HF 张量统计 27.78B。 | — | AX8860 SGLang，单独分发的 NVFP4 语言权重约 21G。 | — | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.8-27B-AX8860-SGLang) |
+| [Qwen3.5](#qwen-05)<br><sub>0.8B；按纯文本路径使用。 · 来源：QwenLM/Qwen3.5</sub> | [2026-02-28](https://huggingface.co/Qwen/Qwen3.5-0.8B) · HF 权重建仓 | [代码](https://github.com/QwenLM/Qwen3.5) | [模型卡](https://huggingface.co/Qwen/Qwen3.5-0.8B) | HF 张量统计 873.4M。 | 0.8B 非思考模式：MMLU-Pro 29.7、C-Eval 46.4、IFEval 52.1；思考模式 MMLU-Pro 42.3。 | AX650 多模态示例，384×384 单图 TTFT 282 ms，解码 18.5 tok/s；纯文本 TTFT 待测。 | — | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3.5-0.8B-AX650-C128-P1152-CTX2047) |
+| [Qwen3](#qwen-04)<br><sub>1.7B；现有助手语言质量基线。 · 来源：QwenLM/Qwen3</sub> | [2025-04-29](https://github.com/QwenLM/Qwen3) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B) | HF 张量统计 2.03B。 | 1.7B 非思考模式：MMLU-Pro 40.2、C-Eval 61.0 [Qwen3.5 同表对照](https://huggingface.co/Qwen/Qwen3.5-0.8B)。 | AX650 W8A16 8.6 tok/s；CMM 2.4 GiB、Flash 2.6 GiB。 | — | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-1.7B) |
+| [Qwen3-0.6B](#qwen-10)<br><sub>低容量中文助手基线。 · 来源：QwenLM/Qwen3</sub> | [2025-04-29](https://github.com/QwenLM/Qwen3) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-0.6B) | HF 张量统计 751.6M。 | — | AX650 W8A16 16.90 tok/s；CMM 1.3 GiB、Flash 1.2 GiB。 | 中文 | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-0.6B) |
+| [Qwen2.5](#qwen-03)<br><sub>0.5B；中文助手低内存基线。 · 来源：QwenLM/Qwen2.5</sub> | [2024-09-19](https://github.com/QwenLM/Qwen2.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | HF 张量统计 494.0M。 | — | AX650，W8A16 / W4A16 为 28 / 44 tok/s。 | 中文 | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-0.5B-Instruct-GPTQ-Int4) |
+| **Qwen3-4B-Instruct-2507**<br><sub>优化的非思考指令模型 · 质量对照；与原 4B 区分<br>来源：QwenLM/Qwen3 / Qwen/Qwen3-4B-Instruct-2507</sub> | 2025-08-06 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | 4.0B | — | AX650 W4A16 5.7 tok/s（官方包） | 中/英等 | 🟢 [官方包](https://huggingface.co/AXERA-TECH/Qwen3-4B-Instruct-2507-GPTQ-Int4) |
+| **Qwen3-4B**<br><sub>思考和非思考混合语言主干 · 中等体量<br>来源：QwenLM/Qwen3 / Qwen/Qwen3-4B</sub> | 2025-04-29 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-4B) | 4.0B | — | AX650 W8A16 4.01 tok/s；CMM 5.1 GiB | 中/英等 | 🟢 [官方包](https://huggingface.co/AXERA-TECH/Qwen3-4B) |
+| **Qwen2.5-1.5B-Instruct**<br><sub>小型指令模型 · 适合与 1.7B 基线对比<br>来源：QwenLM/Qwen3 / Qwen/Qwen2.5-1.5B-Instruct</sub> | 2024-09-19 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | 1.54B | — | AX650 W8A16 / W4A16 12 / 17 tok/s | 中/英等 | 🟢 [官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-1.5B-Instruct) |
+| **Qwen2.5-3B-Instruct**<br><sub>中型指令模型 · 模型卡 Qwen Research license，商用需核实<br>来源：QwenLM/Qwen3 / Qwen/Qwen2.5-3B-Instruct</sub> | 2024-09-19 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) | 3.09B | — | —（官方卡未填速度） | 中/英等 | 🟢 [官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-3B-Instruct) |
+| **Qwen3-8B**<br><sub>较大语言质量参照 · 非轻量优先<br>来源：QwenLM/Qwen3 / Qwen/Qwen3-8B</sub> | 2025-04-29 · 发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-8B) | 8.2B | — | — | 中/英等 | 🟡 [同系列](https://huggingface.co/AXERA-TECH/Qwen3-4B) |
+| [Qwen3 Base](#qwen-09)<br><sub>预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。 · 来源：QwenLM/Qwen3</sub> | [2025-04-29](https://github.com/QwenLM/Qwen3) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3) | [模型卡](https://huggingface.co/Qwen/Qwen3-1.7B-Base) | HF 张量统计 1.72B。 | — | — | — | ⚪ 待核实 |
+| [Qwen2.5 Base](#qwen-08)<br><sub>预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。 · 来源：QwenLM/Qwen2.5</sub> | [2024-09-19](https://github.com/QwenLM/Qwen2.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B) | HF 张量统计 494.0M。 | 0.49B 总参数、0.36B 非嵌入参数，24 层；当前配置上下文 32,768 token。 | — | — | ⚪ 待核实 |
+| [Qwen2](#qwen-02)<br><sub>2024；0.5B 对话基线。 · 来源：QwenLM/Qwen2</sub> | [2024-06-06](https://github.com/QwenLM/Qwen2) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2) | [模型卡](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct) | HF 张量统计 494.0M。 | 0.5B-Instruct，MMLU 37.9、C-Eval 45.2。 | — | — | ⚪ 待核实 |
+| [Qwen 1.5](#qwen-01)<br><sub>2024；0.5B 中文轻量对话历史基线。 · 来源：QwenLM/Qwen1.5</sub> | [2024-02-05](https://github.com/QwenLM/Qwen1.5) · 版本发布 | [代码](https://github.com/QwenLM/Qwen1.5) | [模型卡](https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat) | HF 张量统计 619.6M。 | 0.5B-Chat，MMLU 35.0、C-Eval 37.2 [Qwen2 同表对照](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct)。 | — | 中文 | ⚪ 待核实 |
+| [Qwen（2023）](#qwen-07)<br><sub>预训练基础权重；适合蒸馏和音频对齐，聊天需指令微调。 · 来源：QwenLM/Qwen</sub> | [2023-11-30](https://huggingface.co/Qwen/Qwen-1_8B) · HF 权重建仓 | [代码](https://github.com/QwenLM/Qwen) | [模型卡](https://huggingface.co/Qwen/Qwen-1_8B) | HF 张量统计 1.84B。 | — | — | — | ⚪ 待核实 |
+
+**状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
+
+> “—”表示来源未披露或尚未核实；历史数据沿用已有来源，不与本轮重新核验混同。指标列保留原始口径（可能包含多项数据）。
 
 <details>
-<summary>选型建议（第 2–3 轮补充）</summary>
+<summary>选型建议</summary>
 
-- **中文轻量流式：** 待按端侧芯片、流式接口和中文实测结果筛选。
-- **通用离线：** 待按质量、参数量及推理资源筛选。
-- **研究对比：** 保留有论文、模型卡或可复现实验的代表性工程。
+- **中文轻量流式：** 中文轻量优先 0.6B、1.5B、1.7B，按 TTFT、内存和解码速度对比。
+- **通用离线：** 4B、8B 用作质量上限对照。
+- **研究对比：** 纯 base 与 instruct 分开比较，AX 包的量化方式和上下文不可混同。
 
 </details>
 
 <details>
-<summary>补充说明：收录标准、数据口径与待补录项</summary>
+<summary>补充说明与收录口径</summary>
 
-- 主表范围：2019 年至今；2019 年以前的经典工程单列为“经典参考”。
-- 数据只采用上游 README、模型卡、论文或官方部署记录；未披露的数据写“—”。
-- 适配状态以 AXERA 官方 GitHub / Hugging Face 可核实条目为准。
-- 本轮保留既有内容及锚点，下一轮再按统一表格迁移，避免丢失历史信息。
+- 2019 年至今；工程与模型分别计数，同一模型不同部署实现明确标明。旧条目链接、指标和锚点原样保留于下方历史资料。
+- 第 2 轮每类新增 5 条。全部候选 GitHub README 已读取，HF 有可用对应卡则附；不以其他任务权重代替当前模型权重。
+- 数据不可横向直接比较，速度需记录芯片、精度、输入范围；具体见[维护协议](../CONTRIBUTING.md)及[本轮检索日志](../docs/search-log-round2.md)。
+- [待人工核实清单](../docs/manual-review-round2.md)
 
 </details>
-
----
 
 <details>
 <summary>现有专栏内容（原文保留，下一轮统一迁移）</summary>
