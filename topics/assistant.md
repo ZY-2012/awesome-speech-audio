@@ -14,6 +14,10 @@
 
 ### 待关注候选区
 
+- **LFM3-Audio-2B**：流式听说；社区推理工程，非全双工证据。
+- **Qwen-Audio-3.1-Jev-Tiny**：流式音频决策/路由；非开放式LM或TTS。
+- **Ultravox 0.5 Llama-3.2-1B**：语音输入、流式文本输出，外接TTS。
+
 - **LLaMA-Omni**：非中文，语音响应延迟参照。
 - **Freeze-Omni**：流式语音输出；低延迟参考。
 - **MooER-omni-v1**：Omni 权重源见 GitHub，非其他任务权重。
@@ -40,6 +44,9 @@
 | **MooER-omni-v1**<br><sub>端到端听说对话与语音理解 · Omni 权重源见 GitHub，非其他任务权重<br>来源：MooreThreads/MooER</sub> | 2024-10-24 · 发布 | [代码](https://github.com/MooreThreads/MooER) | — | — | — | — | 普通话输入 | ⚪ 待核实 |
 | **MOSS-Speech**<br><sub>不依赖文本引导的原生语音对话 · 网页流式尚待实现；研究对照<br>来源：OpenMOSS/MOSS-Speech / OpenMOSS-Team/MOSS-Speech</sub> | 2025-09-28 · HF 建仓 | [代码](https://github.com/OpenMOSS/MOSS-Speech) | [模型卡](https://huggingface.co/OpenMOSS-Team/MOSS-Speech) | 9.10B（HF 张量） | — | — | 中/英 | ⚪ 待核实 |
 | **SpeechGPT 2.0 Preview**<br><sub>语音生成与跨模态推理 · 研究对照，端侧体量较大<br>来源：OpenMOSS/SpeechGPT-2.0-preview / OpenMOSS-Team/SpeechGPT-2.0-preview-7B</sub> | 2025-01-26 · HF 建仓 | [代码](https://github.com/OpenMOSS/SpeechGPT-2.0-preview) | [模型卡](https://huggingface.co/OpenMOSS-Team/SpeechGPT-2.0-preview-7B) | 7.77B（HF 张量） | — | — | — | ⚪ 待核实 |
+| **LFM3-Audio-2B**<br><sub>流式听说；社区推理工程，非全双工证据<br>来源：0xShug0/audio.cpp / LiquidAI/LFM3-Audio-2B</sub> | 2026-09-08 · HF 建仓 | [代码](https://github.com/0xShug0/audio.cpp) | [模型卡](https://huggingface.co/LiquidAI/LFM3-Audio-2B) | 2B 总量 | — | — | 英语语音对话；中文ASR/TTS等 | ⚪ 待核实 |
+| **Qwen-Audio-3.1-Jev-Tiny**<br><sub>流式音频决策/路由；非开放式LM或TTS<br>来源：QwenAudio/Qwen-Audio-Jev / FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny</sub> | 2026-11-30 · HF 建仓 | [代码](https://github.com/QwenAudio/Qwen-Audio-Jev) | [模型卡](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny) | HF 张量927M（0.8B主干） | — | 160 ms 决策窗；L20Z缓存30/40窗达标（一次冷启动实验） | 中文能力需分任务测 | ⚪ 待核实 |
+| **Ultravox 0.5 Llama-3.2-1B**<br><sub>语音输入、流式文本输出，外接TTS<br>来源：fixie-ai/ultravox / fixie-ai/ultravox-v0_5-llama-3_2-1b</sub> | 2025-02 · 版本发布 | [代码](https://github.com/fixie-ai/ultravox) | [模型卡](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_2-1b) | 1B LM + Whisper-large-v3-turbo encoder；HF张量非全量 | CoVoST2 zh→en BLEU 4.76 | — | 含中文标签；问答质量待测 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 

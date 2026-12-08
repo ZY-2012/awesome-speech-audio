@@ -14,6 +14,10 @@
 
 ### 待关注候选区
 
+- **Stream.FM**：生成式流匹配流式恢复，含带宽扩展配置。
+- **Real-time RE-USE**：8–48k输入多退化增强；研究权重非商用。
+- **SE-AGCNet**：会议联合降噪与自动增益控制。
+
 - **ClearerVoice-Studio**：工具集；分别评估各权重。
 - **SepFormer WHAM 16k**：离线。
 - **SGMSE**：迭代扩散；离线对照。
@@ -36,6 +40,9 @@
 | **SGMSE**<br><sub>扩散式语音增强与去混响 · 迭代扩散；离线对照<br>来源：sp-uhh/sgmse / sp-uhh/speech-enhancement-sgmse</sub> | 2021 · 首篇研究 | [代码](https://github.com/sp-uhh/sgmse) | [模型卡](https://huggingface.co/sp-uhh/speech-enhancement-sgmse) | — | — | — | 英语评测 | ⚪ 待核实 |
 | **MP-SENet**<br><sub>并行估计幅度和相位谱 · 实时性待测<br>来源：yxlu-0102/MP-SENet</sub> | 2023-05 · 论文 | [代码](https://github.com/yxlu-0102/MP-SENet) | — | — | — | — | 语音 | ⚪ 待核实 |
 | **DPDFNet**<br><sub>8/16/48k 有状态实时增强 · 流式；ONNX/TFLite<br>来源：ceva-ip/DPDFNet / Ceva-IP/DPDFNet</sub> | 2025-12-17 · HF 建仓 | [代码](https://github.com/ceva-ip/DPDFNet) | [模型卡](https://huggingface.co/Ceva-IP/DPDFNet) | 16k 2.31–3.54M（README） | — | 首块缓冲约20 ms、后续约10 ms（算法） | 语音 | ⚪ 待核实 |
+| **Stream.FM**<br><sub>生成式流匹配流式恢复，含带宽扩展配置<br>来源：sp-uhh/streamfm</sub> | 2025-12 · 预印本；2026期刊 | [代码](https://github.com/sp-uhh/streamfm) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **Real-time RE-USE**<br><sub>8–48k输入多退化增强；研究权重非商用<br>来源：altunenes/re-use-rs / nvidia/Real-time_RE-USE</sub> | 2026-04-14 · HF 建仓 | [代码](https://github.com/altunenes/re-use-rs) | [模型卡](https://huggingface.co/nvidia/Real-time_RE-USE) | HF张量13.48M | — | 社区Rust：Apple M3、16k，4–8层每20ms帧耗时8.4–14.7ms | 语言无关 | ⚪ 待核实 |
+| **SE-AGCNet**<br><sub>会议联合降噪与自动增益控制<br>来源：Jinming00/SE-AGCNet</sub> | 2026-06 · 预印本 | [代码](https://github.com/Jinming00/SE-AGCNet) | — | — | — | — | 语音 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 

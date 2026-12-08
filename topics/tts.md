@@ -14,13 +14,16 @@
 
 ### 待关注候选区
 
+- **ZONOS3-Mini**：原生因果波形输出；MoE 轻量算力，非轻量权重。
+- **Irodori-TTS v5 Small**：流匹配音色与风格控制，非中文研究对照。
+
 - **GPT-SoVITS**：分块输出能力需区分输入流式。
 - **ChatTTS**：可分块；权重 CC BY-NC 4.0。
 - **OpenVoice V2**：离线为基线。
 - **IndexTTS-2**：流式待验证。
 - **OmniVoice**：非流式为基线。
 
-**新补录推理模式：** 流式输出候选：ChatTTS（分块） · 非流式：OpenVoice V2、OmniVoice · GPT-SoVITS、IndexTTS-2 的真流式能力待测。
+**新补录推理模式：** ZONOS3-Mini（因果波形输出；文本增量待核）、Irodori-TTS（流匹配，真流式待核）； 流式输出候选：ChatTTS（分块） · 非流式：OpenVoice V2、OmniVoice · GPT-SoVITS、IndexTTS-2 的真流式能力待测。
 
 历史流式/非流式双入口保留在原有资料折叠区，双模式不重复计数。
 
@@ -61,6 +64,8 @@
 | **OpenVoice V2**<br><sub>跨语言音色克隆与风格控制 · 离线为基线<br>来源：myshell-ai/OpenVoice / myshell-ai/OpenVoiceV2</sub> | 2024-04 · 发布 | [代码](https://github.com/myshell-ai/OpenVoice) | [模型卡](https://huggingface.co/myshell-ai/OpenVoiceV2) | — | — | — | 中/英等 | ⚪ 待核实 |
 | **IndexTTS-2**<br><sub>情感及音长可控零样本 TTS · 流式待验证<br>来源：index-tts/index-tts / IndexTeam/IndexTTS-2</sub> | 2025-09-08 · 发布 | [代码](https://github.com/index-tts/index-tts) | [模型卡](https://huggingface.co/IndexTeam/IndexTTS-2) | — | — | — | 中/英 | ⚪ 待核实 |
 | **OmniVoice**<br><sub>多语种扩散式语音克隆 · 非流式为基线<br>来源：k2-fsa/OmniVoice / k2-fsa/OmniVoice</sub> | 2026-03-30 · HF 建仓 | [代码](https://github.com/k2-fsa/OmniVoice) | [模型卡](https://huggingface.co/k2-fsa/OmniVoice) | 612.6M（HF 张量） | — | 上游最低 RTF 0.025（非板端） | 多语种，含中文 | ⚪ 待核实 |
+| **ZONOS3-Mini**<br><sub>原生因果波形输出；MoE 轻量算力，非轻量权重<br>来源：Zyphra/ZONOS3-Mini / Zyphra/ZONOS3-Mini</sub> | 2026-11-09 · HF 建仓 | [代码](https://github.com/Zyphra/ZONOS3-Mini) | [模型卡](https://huggingface.co/Zyphra/ZONOS3-Mini) | 800M 主干总量 / 100M 激活；HF 张量 886M | — | H100 80GB、并发8：首音频中位80 ms | 中/英等43语 | ⚪ 待核实 |
+| **Irodori-TTS v5 Small**<br><sub>流匹配音色与风格控制，非中文研究对照<br>来源：Aratako/Irodori-TTS / Aratako/Irodori-TTS-v5-Small</sub> | 2026-12-07 · HF 建仓 | [代码](https://github.com/Aratako/Irodori-TTS) | [模型卡](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) | 约1.19B | — | — | 日语 | ⚪ 待核实 |
 
 **状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
 

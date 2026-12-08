@@ -10,7 +10,7 @@
 **文档入口：** [8 类模型专栏](#类别导航) · [维护协议](docs/maintenance.md) · [更新记录](CHANGELOG.md) · [适配候选队列](BACKLOG.md)
 
 ![Last updated](https://img.shields.io/badge/last--updated-2026--12--08-blue)
-![Entries](https://img.shields.io/badge/entries-127-informational)
+![Entries](https://img.shields.io/badge/entries-145-informational)
 ![Categories](https://img.shields.io/badge/categories-8-blueviolet)
 ![License](https://img.shields.io/badge/license-not%20specified-lightgrey)
 
@@ -20,16 +20,16 @@
 
 | 类别 | 收录数 | 🟢已适配 | ⚪待核实 | 本月新增 | 优先级 | 跳转 |
 |---|---:|---:|---:|---:|:---:|---|
-| 🗣️ [语音合成](topics/tts.md) | 33 | 13 | 19 | 5 | ★★★ | [查看](topics/tts.md) |
-| 🎧 [语音识别](topics/asr.md) | 19 | 7 | 11 | 5 | ★★★ | [查看](topics/asr.md) |
-| 🤖 [语音对话助手](topics/assistant.md) | 16 | 3 | 11 | 5 | ★★ | [查看](topics/assistant.md) |
-| 🧹 [降噪与语音增强](topics/denoise.md) | 12 | 4 | 8 | 5 | ★ | [查看](topics/denoise.md) |
-| 🔊 [音频超分](topics/sr.md) | 11 | 3 | 6 | 5 | ★ | [查看](topics/sr.md) |
-| 📊 [语音活动检测](topics/vad.md) | 10 | 3 | 7 | 5 | ★ | [查看](topics/vad.md) |
-| 🆔 [声纹与说话人标注](topics/speaker.md) | 11 | 2 | 7 | 5 | ★ | [查看](topics/speaker.md) |
-| 🧠 [Qwen 语言主干](topics/qwen.md) | 15 | 9 | 5 | 5 | ★ | [查看](topics/qwen.md) |
+| 🗣️ [语音合成](topics/tts.md) | 35 | 13 | 21 | 7 | ★★★ | [查看](topics/tts.md) |
+| 🎧 [语音识别](topics/asr.md) | 22 | 7 | 14 | 8 | ★★★ | [查看](topics/asr.md) |
+| 🤖 [语音对话助手](topics/assistant.md) | 19 | 3 | 14 | 8 | ★★ | [查看](topics/assistant.md) |
+| 🧹 [降噪与语音增强](topics/denoise.md) | 15 | 4 | 11 | 8 | ★ | [查看](topics/denoise.md) |
+| 🔊 [音频超分](topics/sr.md) | 12 | 3 | 7 | 6 | ★ | [查看](topics/sr.md) |
+| 📊 [语音活动检测](topics/vad.md) | 11 | 3 | 8 | 6 | ★ | [查看](topics/vad.md) |
+| 🆔 [声纹与说话人标注](topics/speaker.md) | 14 | 3 | 9 | 8 | ★ | [查看](topics/speaker.md) |
+| 🧠 [Qwen 语言主干](topics/qwen.md) | 17 | 11 | 5 | 7 | ★ | [查看](topics/qwen.md) |
 
-总计 **127** 条：🟢 44 · 🟡 5 · 🔵 4 · ⚪ 74。新增按本轮相对于 87 条初始目录计算。
+总计 **145** 条：🟢 47 · 🟡 5 · 🔵 4 · ⚪ 89。本月新增按第 2、3 轮合计，历史条目保留。
 
 **状态图例：** 🟢 官方工程/包 · 🟡 同系列已有适配 · 🔵 社区适配 · ⚪ 待核实
 
@@ -50,11 +50,11 @@
 |---|---|---|
 | [CuteTTS-distill](topics/tts.md#tts-01) | 中文流式轻量；对比量化后首 PCM | 中 |
 | [M5-TTS 50M](topics/tts.md#tts-02) | 低容量主干和 codec，优化首包 | 中 |
-| [OmniVoice](topics/tts.md) | 多语种克隆；验证轻量扩散和 RTF | 中高 |
+| [ZONOS3-Mini](topics/tts.md) | 43 语含普通话；100M 激活但 800M 主干，优先评估 MoE 内存/算子与首包 | 高 |
 | [Zipformer](topics/asr.md#asr-01) | 中文真流式 baseline；验证 partial 延迟 | 中 |
-| [Vosk](topics/asr.md) | 轻量 CPU 连续识别对照 | 中 |
-| [MooER-omni-v1](topics/assistant.md) | 普通话输入与原生对话路径，核实总量 | 高 |
-| [DPDFNet](topics/denoise.md) | 16/48k 有状态 ONNX，适合帧级板测 | 中 |
+| [Nemotron 3.5 ASR](topics/asr.md) | 普通话缓存流式，80–1120 ms 分块；验证板端 CER 与 partial 延迟 | 中高 |
+| [LFM3-Audio-2B](topics/assistant.md) | 2B 级听说模型；中文 ASR/TTS 与英文语音对话区分，核实全双工证据 | 高 |
+| [Real-time RE-USE](topics/denoise.md) | 多采样率多退化流式恢复；Mamba 算子及权重许可需核查 | 中高 |
 | [FlashSR（YatharthS）](topics/sr.md) | ONNX 轻量 16→48k，与 LavaSR 对比 | 低中 |
 | [Earshot](topics/vad.md) | 无需浮点的低延迟中文噪声检测基线 | 低中 |
 | [WeSpeaker](topics/speaker.md) | 轻量声纹检查点与中文阈值标定 | 中 |
@@ -70,6 +70,8 @@
 - 详细流程见 [CONTRIBUTING](CONTRIBUTING.md) · [更新协议](docs/update-protocol.md) · [评测与旧版维护说明](docs/maintenance.md)。
 
 ## 更新记录
+
+- **2026-12-08 · 第 3 轮**：8 类新增 18 条，共 145 条；新增官方包 3 条，待核实 15 条。[检索日志](docs/search-log-round3.md) · [人工核实](docs/manual-review-round3.md)
 
 - **2026-12-08 · 第 2 轮**：8 类各补 5 条，共 127 条；新增 4 个 AXERA 官方包、1 个同系列线索。 [检索日志](docs/search-log-round2.md) · [人工核实](docs/manual-review-round2.md)
 
