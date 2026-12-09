@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-12-09 · Paraformer 流式/非流式对账
+
+- ASR 增补非流式 Paraformer-zh，更新流式版 220M、中英及上游 CER；ASR 28 → 29，全库 167 → 168。
+- 两个精确检查点均未发现 AXERA 官方适配证据，保留 ⚪；全库待核 109 → 110。
+- [检索日志](docs/search-log-2026-12-09-paraformer.md) · [人工核实](docs/manual-review-2026-12-09-paraformer.md)。
+
 ## 2026-12-08 · 导航与经典工程补录
 
 - 统一八类标题和导航，TTS/ASR 推理模式只留在正文，首页八类并列。

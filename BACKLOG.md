@@ -25,6 +25,7 @@
 | P0 | [XTTS-v2](https://github.com/coqui-ai/TTS) · [HF](https://huggingface.co/coqui/XTTS-v2) | 中文 CER、音色 SIM、TTFA、RTF、峰值内存；权重授权先核 | 高 |
 | P0 | [Matcha-TTS](https://github.com/shivammehta25/Matcha-TTS) | ONNX 声学模型＋声码器 RTF；中文需训练或权重验证 | 中 |
 | P0 | [SeamlessStreaming](https://github.com/facebookresearch/seamless_communication) · [HF](https://huggingface.co/facebook/seamless-streaming) | 中文 CER、partial/final、chunk 与状态内存；先评估体量 | 高 |
+| P1 | [Paraformer-zh-streaming](https://huggingface.co/funasr/paraformer-zh-streaming) · [非流式](https://huggingface.co/funasr/paraformer-zh) · [FunASR](https://github.com/modelscope/FunASR) | 先以离线 ONNX 建立 CER/RTF 基线，再做增量 cache、稳定 partial/final 延迟、峰值内存；两版本 AXERA 均待核实 | 中高 |
 | P1 | [Mini-Omni](https://github.com/gpt-omni/mini-omni) · [HF](https://huggingface.co/gpt-omni/mini-omni) | 英文短问答首 PCM；中文单独核实，非直接中文部署候选 | 高 |
 | P1 | [FunAudioLLM-APP](https://github.com/QwenAudio/FunAudioLLM-APP) | 中文三轮任务成功率、首 PCM、打断恢复；与现有级联对比 | 中 |
 | P2 | [DCCRN](https://github.com/wangtianrui/DCCRN) | 同测试集 PESQ/STOI、连续块状态误差、RTF | 中 |
