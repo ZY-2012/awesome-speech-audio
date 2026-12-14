@@ -16,6 +16,10 @@
 
 HF 按 [downloads](https://huggingface.co/models?sort=downloads) 与 [lastModified](https://huggingface.co/models?sort=lastModified) 检索；标签缺失或结果不足时补关键词。GH 查询模板：`topic:{topic} created:>=2019-01-01 stars:>=10 pushed:>=2025-01-01 archived:false sort:stars-desc`（后续例行更新将 pushed 下限滚动至过去 12 个月）。每个 topic 独立查询，再合并去重。
 
+## 提交方式
+
+常规更新直接提交 `main`，无需例行创建 pull request；以最新主干为基线，审计通过后非强制快进，提交后核实远程内容。若发现并发提交，先复核并保留最新变更；用户明确要求或主干保护限制时才走 PR。
+
 ## 每月更新流程
 
 1. HF 模型清单：`https://huggingface.co/models?pipeline_tag={TASK}&sort=lastModified`；VAD/SR 补 `search={关键词}`，Qwen 加 `search=qwen`。机器接口使用 `https://huggingface.co/api/models`；下载排序用于热门回补。

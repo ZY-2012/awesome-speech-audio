@@ -57,7 +57,7 @@
 
 | 方向 / 候选 | 关注理由 | 适配难度预估 |
 |---|---|---|
-| [Hojo-TTS-Light V2](https://github.com/HojoAI/Hojo-TTS-Light) · [详情](topics/tts.md#tts-hojo-v2) | 157M 主体、增量音频、公开缓存 ONNX；复现中文低首包 | 中高 |
+| [Hojo-TTS-Light V2](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · [详情](topics/tts.md#tts-hojo-v2) | 12.5 Hz 新 V2（不同于旧 40M-V2）；157M 主体、增量音频、公开缓存 ONNX；复现中文低首包 | 中高 |
 | [Paradee-zh 8M](https://github.com/green-dalii/paradee-zh) · [详情](topics/tts.md#tts-paradee-zh) | 固定音色超轻量；先测 ARM CPU，再判定 NPU 价值及流式能力 | 低中 |
 | [CuteTTS-distill](https://github.com/OPPO-Mente-Lab/CuteTTS) · [详情](topics/tts.md#tts-01) | 中文流式轻量；对比量化后首 PCM | 中 |
 | [M5-TTS 50M](https://github.com/ASLP-lab/M5-TTS) · [详情](topics/tts.md#tts-02) | 低容量主干和 codec，优化首包 | 中 |

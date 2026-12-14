@@ -18,6 +18,8 @@
 
 ## 维护流程
 
+常规文档/模型台账维护按用户要求直接提交 `main`，提交前核验最新主干、差异及审计结果，禁止强制覆盖；仅明确要求或主干保护限制时创建 PR。
+
 1. 扫描 GitHub topic / release、HF task / 模型卡，筛选热门与近期项目。
 2. 打开上游链接、记录发布日期口径、语言、推理模式、参数/质量/速度；公开来源未披露写 —。指标必须带版本、数据集、硬件或精度口径。
 3. 查 [AXERA GitHub](https://github.com/AXERA-TECH) 与 [AXERA HF](https://huggingface.co/AXERA-TECH)，只依据证据标记。未打开的链接标 ⚪ 并写 ⚠️ 链接未验证。

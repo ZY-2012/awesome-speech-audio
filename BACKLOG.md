@@ -9,10 +9,10 @@
 
 | 优先 | 建议动作 | 对照工程 | 第一项验收 |
 |---|---|---|---|
-| 1 · TTS 新适配预研 | [Hojo-TTS-Light V2](https://github.com/HojoAI/Hojo-TTS-Light) · [详情](topics/tts.md#tts-hojo-v2)：优先复现公开 ONNX | [旧 40M AX 包](https://huggingface.co/AXERA-TECH/Hojo-TTS-Light)（非同检查点） | 逐模块数值一致性、参考音色 cache、中文 CER/SIM、首 PCM 与持续 RTF |
+| 1 · TTS 新适配预研 | [Hojo-TTS-Light V2](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · [详情](topics/tts.md#tts-hojo-v2)：优先复现公开 ONNX | [旧 40M AX 包](https://huggingface.co/AXERA-TECH/Hojo-TTS-Light)（非同检查点） | 逐模块数值一致性、参考音色 cache、中文 CER/SIM、首 PCM 与持续 RTF |
 | 1 · TTS CPU 基线 | [Paradee-zh 8M](https://github.com/green-dalii/paradee-zh) · [详情](topics/tts.md#tts-paradee-zh)：先跑 ARM 纯 Rust/ONNX | Kokoro 固定音色 | 真实中文及混读 CER、主观听感、内存、首 PCM；拆分句级与逐帧 |
 | 2 · ASR 回归 | [Paraformer 双模式官方工程](https://github.com/AXERA-TECH/paraformer-zh.AXERA) | AX650N / AX8860 官方 C++ | 同集 CER/RTF、稳定 partial、端点到 final、长时 cache；不重复适配 |
-| 1 · TTS 新适配预研 | [Spark-TTS 0.5B](https://huggingface.co/SparkAudio/Spark-TTS-0.5B)：先查 codec 能否增量解码，再决定投入 | [M5-TTS](https://github.com/ASLP-lab/M5-TTS) / [Hojo-TTS-Light](https://github.com/HojoAI/Hojo-TTS-Light)（已适配） | 同一中文长句比较首 PCM、峰值内存、边界声；若只支持句级，明确标记 |
+| 1 · TTS 新适配预研 | [Spark-TTS 0.5B](https://huggingface.co/SparkAudio/Spark-TTS-0.5B)：先查 codec 能否增量解码，再决定投入 | [M5-TTS](https://github.com/ASLP-lab/M5-TTS) / [Hojo-TTS-Light](https://github.com/HojoAI/Hojo-TTS-Light/tree/main/Hojo-TTS-Light-40M)（已适配） | 同一中文长句比较首 PCM、峰值内存、边界声；若只支持句级，明确标记 |
 | 1 · TTS 性能优化 | [CuteTTS-Lite](https://huggingface.co/AXERA-TECH/CuteTTS.AXERA/tree/cutetts-lite) 已有单核分支，优先复用 | main 与 lite 固定 NPU1、同一音色缓存 | 复核中文 RTF 0.699、TTFA 1.14 s；分别报词错和相似度 |
 | 2 · 流式 ASR | [中文小型 Conv-Emformer](https://github.com/k2-fsa/icefall) · [详情](topics/asr.md#asr-13) 对照已适配的 Zipformer | 固定普通话近讲/远讲录音及 chunk | CER、稳定 partial 延迟、final 延迟、持续运行 RTF |
 | 3 · 中文助手 | [LFM3-Omni-2B](https://huggingface.co/LiquidAI/LFM3-Omni-2B) 先测语音输入、文本回复；通过后移植 | [AX650 官方级联](https://github.com/AXERA-TECH/asr-llm-tts-chain) 固定同一 TTS | 三轮中文条件纠正、停说至首 PCM、静置/峰值内存 |
@@ -25,7 +25,7 @@
 
 | 优先级 | 候选/入口 | 建议验收指标 | 难度 |
 |---|---|---|---|
-| P0 | [Hojo-TTS-Light V2](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · [GitHub](https://github.com/HojoAI/Hojo-TTS-Light) | ONNX prefill/decode、单步 DiT、增量 VAE；全栈内存、中文 CER/SIM、真实首 PCM | 中高 |
+| P0 | [Hojo-TTS-Light V2](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · [旧系列代码；新 V2 入口待核](https://github.com/HojoAI/Hojo-TTS-Light) | ONNX prefill/decode、单步 DiT、增量 VAE；全栈内存、中文 CER/SIM、真实首 PCM | 中高 |
 | P0 | [Paradee-zh 8M](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual) · [GitHub](https://github.com/green-dalii/paradee-zh) | ARM CPU RTF/TTFA、RSS、固定音色实测；确认原生流式后评估 NPU | 低中 |
 | P1 | [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [推理工程](https://github.com/SoundsGoodAI/fast-gpu-asr) | 与 Paraformer 比较同集 CER、流式不可默认；对齐/timestamps、端侧峰值内存 | 中高 |
 | P2 · 研究 | [VoXtream3](https://huggingface.co/herimor/voxtream3) · [GitHub](https://github.com/herimor/voxtream) | 真文本增量→PCM、RTX/ARM CPU RTF；权重非商用，不作为商用 demo | 高 |

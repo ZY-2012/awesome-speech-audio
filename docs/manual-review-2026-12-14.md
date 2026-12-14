@@ -25,7 +25,7 @@
 | 模型/工程 | GitHub | HF | 状态 / 证据 |
 |---|---|---|---|
 | [VoxCPM 0.5B](https://github.com/OpenBMB/VoxCPM) · [详情](../topics/tts.md#tts-24) | [代码](https://github.com/OpenBMB/VoxCPM) | [模型卡](https://huggingface.co/openbmb/VoxCPM-0.5B) | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/VoxCPM) |
-| [Hojo-TTS-Light V2](https://github.com/HojoAI/Hojo-TTS-Light) · [详情](../topics/tts.md#tts-hojo-v2) | [代码](https://github.com/HojoAI/Hojo-TTS-Light) | [模型卡](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) | 🟡 系列已有 [AX 40M 旧版](https://huggingface.co/AXERA-TECH/Hojo-TTS-Light) |
+| [Hojo-TTS-Light V2](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · [详情](../topics/tts.md#tts-hojo-v2) | [代码](https://github.com/HojoAI/Hojo-TTS-Light) | [模型卡](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) | 🟡 系列已有 [AX 40M 旧版](https://huggingface.co/AXERA-TECH/Hojo-TTS-Light) |
 | [Ming-3.0-tts-0.5B](https://github.com/inclusionAI/Ming-3.0-tts) · [详情](../topics/tts.md#tts-ming3-05b) | [代码](https://github.com/inclusionAI/Ming-3.0-tts) | [模型卡](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | ⚪ 待核实 |
 | [VoXtream3](https://github.com/herimor/voxtream) · [详情](../topics/tts.md#tts-voxtream3) | [代码](https://github.com/herimor/voxtream) | [模型卡](https://huggingface.co/herimor/voxtream3) | ⚪ 待核实 |
 | [Paradee-zh 8M](https://github.com/green-dalii/paradee-zh) · [详情](../topics/tts.md#tts-paradee-zh) | [代码](https://github.com/green-dalii/paradee-zh) | [模型卡](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual) | ⚪ 待核实 |
