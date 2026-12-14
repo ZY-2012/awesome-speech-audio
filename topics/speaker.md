@@ -10,7 +10,7 @@
 
 [ERes2NetV2 / 3D-Speaker](#speaker-01) 🟢 · [CAMPPlus](#speaker-02) 🟢 · [Sortformer](#speaker-05) 🟡 · [pyannote.audio](#speaker-04) 🟡 · Nemotron-3-Diarization 🟢 · [ERes2Net-base](#speaker-classic-eres2net) 🟡
 
-> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
+> 既有标记沿用历史证据；2026-12-14 新证据见完整表和检索日志。
 
 ### 待关注候选区
 
@@ -28,7 +28,7 @@
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
 |---|---|---|---|---|---|---|---|---|
 | [ERes2NetV2 / 3D-Speaker](#speaker-01)<br><sub>说话人验证 embedding，阈值需按场景标定。 · 来源：modelscope/3D-Speaker</sub> | [2024-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | — | — | 17.8M；VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.61% / 6.14% / 6.52%。 | AX650 单次推理 5.09 ms（模型卡）。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/3D-Speaker.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/3D-Speaker) |
-| [CAMPPlus](#speaker-02)<br><sub>声纹 embedding；工程含跨话段聚类。 · 来源：modelscope/3D-Speaker</sub> | [2023-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | — | — | 7.2M；VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.65% / 6.78% / 7.75%。 | AX650 NPU1；每 0.75 s 取样，非推理延迟。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) |
+| [CAMPPlus](#speaker-02)<br><sub>声纹 embedding；工程含跨话段聚类。 · 来源：modelscope/3D-Speaker</sub> | [2023-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | — | 7.2M（上游） | VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.65% / 6.78% / 7.75%；AX C++ 对 ONNX cosine 0.9941 / 0.9927（93 chunks） | AX650 NPU1；每 0.75 s 取样，非推理延迟；新包 AX650N NPU3 / AX8860 NPU4 单次 NPU 2.559 / 0.990 ms，C++ 端到端均 28.2 ms/chunk | 中 / 英（声纹权重） | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) · [AX 代码](https://github.com/AXERA-TECH/campplus.AXERA) · [AX 新权重/说明](https://huggingface.co/AXERA-TECH/campplus.AXERA) |
 | **Nemotron-3-Diarization**<br><sub>最多8人，流式/离线；独立于4spk-v1<br>来源：NVIDIA/NeMo-Speech.cpp / nvidia/Nemotron-3-Diarization</sub> | 2026-09-23 · 发布 | [代码](https://github.com/NVIDIA/NeMo-Speech.cpp) | [模型卡](https://huggingface.co/nvidia/Nemotron-3-Diarization) | — | AX650N AMI两场低延迟DER 29.08% | AX650N NPU3 C++ RTF 0.179（低延迟）；0.0066（offline） | 中/英（AX包标签） | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Nemotron-3-Diarization.AXERA) |
 | [Sortformer](#speaker-05)<br><sub>多说话人分离标注；AX 包为 Nemotron-3，谱系线索 · 来源：NVIDIA-NeMo/Speech</sub> | [2024-12-09](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) · HF 权重建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) | [模型卡](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) | HF 张量统计 123.5M。 | 123M；4spk-v1 默认后处理，DIHARD3-Eval DER 16.28%，CH109 DER 6.27%。 | 不同变体。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Nemotron-3-Diarization.AXERA) |
 | [pyannote.audio](#speaker-04)<br><sub>多人会议分离标注；关注 DER。 · 来源：pyannote/pyannote-audio</sub> | [2023-11-16](https://huggingface.co/pyannote/speaker-diarization-3.1) · HF 权重建仓 | [代码](https://github.com/pyannote/pyannote-audio) | [模型卡](https://huggingface.co/pyannote/speaker-diarization-3.1) | — | speaker-diarization-3.1，Full 口径 DER：AMI headset mix 18.8%，DIHARD 3 21.7%，VoxConverse v0.3 11.3%。 | 官方包具体版本需复核。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/pyannote-speaker-diarization.axera) |
@@ -79,14 +79,14 @@
 
 #### 版本索引
 
-6 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
+版本索引按可核实时间记录（历史补录可能在后）。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
 
 | 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
 |---|---|---|---|
 | [Sortformer](#speaker-05) | [2024-12-09](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) · HF 权重建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) · [模型卡](https://huggingface.co/nvidia/diar_sortformer_4spk-v1) | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Nemotron-3-Diarization.AXERA) |
 | [ERes2NetV2 / 3D-Speaker](#speaker-01) | [2024-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/3D-Speaker.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/3D-Speaker) |
 | [pyannote.audio](#speaker-04) | [2023-11-16](https://huggingface.co/pyannote/speaker-diarization-3.1) · HF 权重建仓 | [代码](https://github.com/pyannote/pyannote-audio) · [模型卡](https://huggingface.co/pyannote/speaker-diarization-3.1) | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/pyannote-speaker-diarization.axera) |
-| [CAMPPlus](#speaker-02) | [2023-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) |
+| [CAMPPlus](#speaker-02) | [2023-08](https://github.com/modelscope/3D-Speaker) · 版本发布 | [代码](https://github.com/modelscope/3D-Speaker) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) · [AX 代码](https://github.com/AXERA-TECH/campplus.AXERA) · [AX 新权重/说明](https://huggingface.co/AXERA-TECH/campplus.AXERA) |
 | [ECAPA-TDNN](#speaker-03) | [2022-03-02](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) · HF 权重建仓 | [代码](https://github.com/speechbrain/speechbrain) · [模型卡](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | ⚪ 待核实 |
 | [WavLM speaker verification](#speaker-06) | [2022-03-02](https://huggingface.co/microsoft/wavlm-base-plus-sv) · HF 权重建仓 | [代码](https://github.com/microsoft/unilm) · [模型卡](https://huggingface.co/microsoft/wavlm-base-plus-sv) | ⚪ 待核实 |
 | [Res2Net（3D-Speaker）](#speaker-classic-res2net) | [2024-01](https://github.com/modelscope/3D-Speaker) · README 训练推理 recipe 发布 | [代码](https://github.com/modelscope/3D-Speaker) | ⚪ 待核实 |
@@ -148,6 +148,8 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 - **公开指标**　7.2M；VoxCeleb1-O / CNCeleb / 3D-Speaker 的 EER 0.65% / 6.78% / 7.75%。
 - **部署与评测记录**　AX650 NPU1；每 0.75 s 取样，非推理延迟。
 - **来源**　[代码](https://github.com/modelscope/3D-Speaker) · 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain)
+
+- **2026-12-10 官方新包**　精确基线 speech_campplus_sv_zh_en_16k-common_advanced；输入 [1,360,80]，输出 192 维；AX650N NPU3 / AX8860 NPU4，U16 + SmoothQuant，93 chunks C++ 对 ONNX cosine 0.9941 / 0.9927，单 NPU 2.559 / 0.990 ms，含 fbank 的 C++ 28.2 ms/chunk，RTF 均 0.037。旧 NPU1 级联记录保留。[AX 代码](https://github.com/AXERA-TECH/campplus.AXERA) · [AX 新权重/说明](https://huggingface.co/AXERA-TECH/campplus.AXERA)。
 
 <a id="speaker-03"></a>
 

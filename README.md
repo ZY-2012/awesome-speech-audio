@@ -9,8 +9,8 @@
 
 **文档入口：** [8 类模型专栏](#类别导航) · [维护协议](docs/maintenance.md) · [更新记录](CHANGELOG.md) · [适配候选队列](BACKLOG.md)
 
-![Last updated](https://img.shields.io/badge/last--updated-2026--12--09-blue)
-![Entries](https://img.shields.io/badge/entries-168-informational)
+![Last updated](https://img.shields.io/badge/last--updated-2026--12--14-blue)
+![Entries](https://img.shields.io/badge/entries-176-informational)
 ![Categories](https://img.shields.io/badge/categories-8-blueviolet)
 ![License](https://img.shields.io/badge/license-not%20specified-lightgrey)
 
@@ -29,16 +29,16 @@
 
 | 类别 | 收录数 | 🟢已适配 | ⚪待核实 | 优先级 | 跳转 |
 |---|---:|---:|---:|:---:|---|
-| 🗣️ [语音合成](topics/tts.md) | 40 | 13 | 26 | ★★★ | [进入专栏](topics/tts.md) |
-| 🎧 [语音识别](topics/asr.md) | 29 | 7 | 21 | ★★★ | [进入专栏](topics/asr.md) |
-| 🤖 [语音对话助手](topics/assistant.md) | 23 | 3 | 17 | ★★ | [进入专栏](topics/assistant.md) |
+| 🗣️ [语音合成](topics/tts.md) | 44 | 13 | 29 | ★★★ | [进入专栏](topics/tts.md) |
+| 🎧 [语音识别](topics/asr.md) | 30 | 9 | 20 | ★★★ | [进入专栏](topics/asr.md) |
+| 🤖 [语音对话助手](topics/assistant.md) | 24 | 3 | 18 | ★★ | [进入专栏](topics/assistant.md) |
 | 🧹 [降噪与语音增强](topics/denoise.md) | 18 | 4 | 14 | ★ | [进入专栏](topics/denoise.md) |
 | 🔊 [音频超分](topics/sr.md) | 13 | 3 | 8 | ★ | [进入专栏](topics/sr.md) |
 | 📊 [语音活动检测](topics/vad.md) | 11 | 3 | 8 | ★ | [进入专栏](topics/vad.md) |
 | 🆔 [声纹与说话人标注](topics/speaker.md) | 17 | 3 | 11 | ★ | [进入专栏](topics/speaker.md) |
-| 🧠 [Qwen 语言主干](topics/qwen.md) | 17 | 11 | 5 | ★ | [进入专栏](topics/qwen.md) |
+| 🧠 [Qwen 语言主干](topics/qwen.md) | 19 | 13 | 5 | ★ | [进入专栏](topics/qwen.md) |
 
-总计 **168** 条：🟢 47 · 🟡 7 · 🔵 4 · ⚪ 110。经典参考及未核实的上游线索不计入主表。
+总计 **176** 条：🟢 51 · 🟡 8 · 🔵 4 · ⚪ 113。经典参考及未核实的上游线索不计入主表。
 
 **状态图例：** 🟢 官方工程/包 · 🟡 同系列已有适配 · 🔵 社区适配 · ⚪ 待核实
 
@@ -57,15 +57,15 @@
 
 | 方向 / 候选 | 关注理由 | 适配难度预估 |
 |---|---|---|
+| [Hojo-TTS-Light V2](topics/tts.md#tts-hojo-v2) | 157M 主体、增量音频、公开缓存 ONNX；复现中文低首包 | 中高 |
+| [Paradee-zh 8M](topics/tts.md#tts-paradee-zh) | 固定音色超轻量；先测 ARM CPU，再判定 NPU 价值及流式能力 | 低中 |
 | [CuteTTS-distill](topics/tts.md#tts-01) | 中文流式轻量；对比量化后首 PCM | 中 |
 | [M5-TTS 50M](topics/tts.md#tts-02) | 低容量主干和 codec，优化首包 | 中 |
-| [ZONOS3-Mini](topics/tts.md) | 43 语含普通话；100M 激活但 800M 主干，优先评估 MoE 内存/算子与首包 | 高 |
-| [Zipformer](topics/asr.md#asr-01) | 中文真流式 baseline；验证 partial 延迟 | 中 |
+| [Paraformer 双检查点](topics/asr.md#asr-02) | 🟢 已适配；用 AX650N/AX8860 实测作为中文流式及离线基线 | 低（回归） |
 | [Nemotron 3.5 ASR](topics/asr.md) | 普通话缓存流式，80–1120 ms 分块；验证板端 CER 与 partial 延迟 | 中高 |
 | [LFM3-Audio-2B](topics/assistant.md) | 2B 级听说模型；中文 ASR/TTS 与英文语音对话区分，核实全双工证据 | 高 |
 | [Real-time RE-USE](topics/denoise.md) | 多采样率多退化流式恢复；Mamba 算子及权重许可需核查 | 中高 |
 | [FlashSR（YatharthS）](topics/sr.md) | ONNX 轻量 16→48k，与 LavaSR 对比 | 低中 |
-| [Earshot](topics/vad.md) | 无需浮点的低延迟中文噪声检测基线 | 低中 |
 | [WeSpeaker](topics/speaker.md) | 轻量声纹检查点与中文阈值标定 | 中 |
 
 > 难度为端侧适配工作量的初步估计，不代表模型精度或性能结论；具体以芯片算子支持、内存、量化和实测为准。
@@ -82,14 +82,13 @@
 
 ## 更新记录
 
+- **2026-12-14 · 周更与官方对账**：新增 8 条，共 176 条；Paraformer 流式/非流式转 🟢，补全 CAM++、MOSS AX8860，新增 Qwen 官方型号 2 条。[检索日志](docs/search-log-2026-12-14.md) · [人工核实](docs/manual-review-2026-12-14.md)。
 - **2026-12-09 · Paraformer 补录**：新增非流式版 1 条，完善流式版；共 168 条。[检索记录](docs/search-log-2026-12-09-paraformer.md) · [人工核实](docs/manual-review-2026-12-09-paraformer.md)。
 - **2026-12-08 · 经典工程补录与导航统一**：新增 22 条（含 2 个同系列线索），共 167 条；[检索记录](docs/search-log-classic.md) · [人工核实](docs/manual-review-classic.md)。
 
 - **2026-12-08 · 第 3 轮**：8 类新增 18 条，共 145 条；新增官方包 3 条，待核实 15 条。[检索日志](docs/search-log-round3.md) · [人工核实](docs/manual-review-round3.md)
 
 - **2026-12-08 · 第 2 轮**：8 类各补 5 条，共 127 条；新增 4 个 AXERA 官方包、1 个同系列线索。 [检索日志](docs/search-log-round2.md) · [人工核实](docs/manual-review-round2.md)
-
-- **2026-12-08**：启动 README 与 8 个类别页的统一结构重构；保留原有条目与锚点。
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 

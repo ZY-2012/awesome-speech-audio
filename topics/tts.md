@@ -8,12 +8,16 @@
 
 ### 已适配区
 
-[CuteTTS-Lite](#tts-28) 🟢 · [M5-TTS 50M](#tts-02) 🟢 · [CuteTTS-distill](#tts-01) 🟢 · [Inflect-Micro-v2-zh](#tts-04) 🟢 · [Hojo-TTS-Light](#tts-03) 🟢 · [MOSS-TTS-Nano](#tts-05) 🟢 · [VoxCPM2](#tts-25) 🟢 · [Qwen3-TTS 0.6B](#tts-08) 🟢 · [CosyVoice 3](#tts-07) 🟢 · [ZipVoice](#tts-10) 🟢 · [Kokoro](#tts-09) 🟢 · [CosyVoice 2](#tts-06) 🟢 · [MeloTTS](#tts-11) 🟢 · [VoxCPM 0.5B](#tts-24) 🟡
+[CuteTTS-Lite](#tts-28) 🟢 · [M5-TTS 50M](#tts-02) 🟢 · [CuteTTS-distill](#tts-01) 🟢 · [Inflect-Micro-v2-zh](#tts-04) 🟢 · [Hojo-TTS-Light](#tts-03) 🟢 · [MOSS-TTS-Nano](#tts-05) 🟢 · [VoxCPM2](#tts-25) 🟢 · [Qwen3-TTS 0.6B](#tts-08) 🟢 · [CosyVoice 3](#tts-07) 🟢 · [ZipVoice](#tts-10) 🟢 · [Kokoro](#tts-09) 🟢 · [CosyVoice 2](#tts-06) 🟢 · [MeloTTS](#tts-11) 🟢 · [VoxCPM 0.5B](#tts-24) 🟡 · [Hojo-TTS-Light V2](#tts-hojo-v2) 🟡
 
-> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
+> 既有标记沿用历史证据；2026-12-14 新证据见完整表和检索日志。
 
 ### 待关注候选区
 
+- **[Hojo-TTS-Light V2](#tts-hojo-v2)**：优先评估 ONNX、缓存状态、单步扩散及中文首 PCM；V2 精确型号尚未发现 AX 官方包。
+- **[Paradee-zh 8M](#tts-paradee-zh)**：固定音色 8M；适合先测 ARM CPU，验证发音、混读、真流式与长句。
+- **[VoXtream3](#tts-voxtream3)**：原生文本/音频双向流式；非商用权重，研究对照。
+- **[Ming-3.0-tts-0.5B](#tts-ming3-05b)**：中文质量对照；0.5B 是主干名义值，完整权重约 1.48B 张量，非超轻量。
 - **ZONOS3-Mini**：原生因果波形输出；MoE 轻量算力，非轻量权重。
 - **Irodori-TTS v5 Small**：流匹配音色与风格控制，非中文研究对照。
 
@@ -33,11 +37,11 @@
 
 **流式**
 
-[CuteTTS-Lite](#tts-28) · [M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [CosyVoice 2](#tts-06)
+[Hojo-TTS-Light V2](#tts-hojo-v2)（音频增量） · [VoXtream3](#tts-voxtream3)（文本与音频增量） · [CuteTTS-Lite](#tts-28) · [M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [CosyVoice 2](#tts-06)
 
 **非流式**
 
-[M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [Inflect-Micro-v2-zh](#tts-04) · [Hojo-TTS-Light](#tts-03) · [Supertonic 3](#tts-20) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [Chatterbox Turbo](#tts-21) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [KittenTTS Nano](#tts-18) · [ZipVoice](#tts-10) · [Spark-TTS](#tts-26) · [Kokoro](#tts-09) · [CosyVoice 2](#tts-06) · [F5-TTS](#tts-13) · [MeloTTS](#tts-11) · [VITS](#tts-14) · [FastSpeech 2](#tts-15)
+[Paradee-zh 8M](#tts-paradee-zh)（原生增量待核） · [Ming-3.0-tts-0.5B](#tts-ming3-05b)（增量待核） · [M5-TTS 50M](#tts-02) · [Breeze TTS 2](#tts-27) · [CuteTTS-distill](#tts-01) · [Inflect-Micro-v2-zh](#tts-04) · [Hojo-TTS-Light](#tts-03) · [Supertonic 3](#tts-20) · [MOSS-TTS-Nano](#tts-05) · [VoxCPM2](#tts-25) · [Qwen3-TTS 0.6B](#tts-08) · [Soprano 1.1](#tts-17) · [Pocket TTS](#tts-16) · [Chatterbox Turbo](#tts-21) · [CosyVoice 3](#tts-07) · [NeuTTS Air](#tts-19) · [VoxCPM 0.5B](#tts-24) · [KittenTTS Nano](#tts-18) · [ZipVoice](#tts-10) · [Spark-TTS](#tts-26) · [Kokoro](#tts-09) · [CosyVoice 2](#tts-06) · [F5-TTS](#tts-13) · [MeloTTS](#tts-11) · [VITS](#tts-14) · [FastSpeech 2](#tts-15)
 
 **声码器组件**
 
@@ -64,6 +68,10 @@
 | [CosyVoice 2](#tts-06)<br><sub>0.5B 系列，支持流式合成与音色克隆。 · 来源：QwenAudio/CosyVoice</sub> | [2024-12](https://github.com/QwenAudio/CosyVoice) · 版本发布 | [代码](https://github.com/QwenAudio/CosyVoice) | [模型卡](https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B) | — | 0.5B；test-zh CER 1.45%、音色相似度 75.7%；test-en WER 2.57%；test-hard CER 6.83%。 | AX650，0–128 token 预填充 104 ms，128–256 token 为 234 ms；解码 21.24 token/s。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Cosyvoice2.Axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/CosyVoice2) |
 | [MeloTTS](#tts-11)<br><sub>中文多说话人基线；适合句级合成。 · 来源：myshell-ai/MeloTTS</sub> | [2024-02-29](https://huggingface.co/myshell-ai/MeloTTS-Chinese) · HF 权重建仓 | [代码](https://github.com/myshell-ai/MeloTTS) | [模型卡](https://huggingface.co/myshell-ai/MeloTTS-Chinese) | — | — | AX650，生成 12 s 耗时 1.5 s，RTF 0.125。 | 中文 | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/MeloTTS) |
 | [VoxCPM 0.5B](#tts-24)<br><sub>无离散 tokenizer 的中英 TTS，流式波形输出。 · 来源：OpenBMB/VoxCPM</sub> | [2025-09](https://github.com/OpenBMB/VoxCPM) · 版本发布 | [代码](https://github.com/OpenBMB/VoxCPM) | [模型卡](https://huggingface.co/openbmb/VoxCPM-0.5B) | — | test-zh CER 0.93%、SIM 77.2%；test-en WER 1.85%、SIM 72.9%；test-hard CER 8.87%。 | 具体权重版本以官方包为准。 | 中/英 | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/VoxCPM) |
+| [Hojo-TTS-Light V2](#tts-hojo-v2)<br><sub>零样本克隆、低帧率流式输出 · 来源：HojoAI/Hojo-TTS-Light-V2</sub> | [2026-12-11](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · HF 权重建仓 | [代码](https://github.com/HojoAI/Hojo-TTS-Light) | [模型卡](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) | LM 86.5M + DiT 70.5M = 157M（不含 codec/编码器） | Seed-ZH CER 1.13%、SIM 0.725；Seed-EN WER 1.86%、SIM 0.688（一步学生） | 作者报告平均 TTFA 11.9 ms、P95 12.3 ms、RTF 0.032；硬件未披露 | 中 / 英 | 🟡 系列已有 [AX 40M 旧版](https://huggingface.co/AXERA-TECH/Hojo-TTS-Light) |
+| [Ming-3.0-tts-0.5B](#tts-ming3-05b)<br><sub>多语克隆、自然语言音色控制 · 来源：inclusionAI/Ming-3.0-tts-0.5B</sub> | [2026-09-22](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) · HF 权重建仓 | [代码](https://github.com/inclusionAI/Ming-3.0-tts) | [模型卡](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | 0.5B Qwen 主干；HF 全仓张量 1.48B | Seed-TTS 模型卡：中文 WER 0.800%、SIM 0.758；英文 WER 1.584%、SIM 0.691 | RTX 5090 社区 audio.cpp Q8_0 warm RTF 0.167–0.175（官方 Python BF16 0.651–0.675，同作者测试） | 中 / 英 / 德 / 西 / 法 / 韩 / 日；川话、粤语 | ⚪ 待核实 |
+| [VoXtream3](#tts-voxtream3)<br><sub>逐词输入、逐帧语音输出 · 来源：herimor/voxtream3</sub> | [2026-12-06](https://huggingface.co/herimor/voxtream3) · HF 权重建仓 | [代码](https://github.com/herimor/voxtream) | [模型卡](https://huggingface.co/herimor/voxtream3) | HF safetensors 472.7M（仓库张量统计） | Seed-EN WER 1.14%、SIM 0.718、UTMOS 3.96 | 作者报告首包 20 ms；RTX 3090 >10× 实时；Q8_0 单 CPU 核实时 | 80 语（含普通话、粤语） | ⚪ 待核实 |
+| [Paradee-zh 8M](#tts-paradee-zh)<br><sub>固定音色超轻量双语合成 · 来源：greenerdalii/paradee-zh-8m-bilingual</sub> | [2026-12-03](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual) · HF 权重建仓 | [代码](https://github.com/green-dalii/paradee-zh) | [模型卡](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual) | 7.885M（作者） | Public-400 Rust：中文 CER 1.64%、英文 WER 0.16%、混读 CER 3.36% | Apple M1 Pro 单线程 76.6× 实时（Accelerate）/ 50.4×（纯 Rust）；冷 TTFA 37.7 ms（stream-pcm） | 中 / 英 / 混读 | ⚪ 待核实 |
 | [Breeze TTS 2](#tts-27)<br><sub>中英合成；重点验证普通话听感、流式首包与许可。 · 来源：BreezeBlue/Breeze-TTS-2</sub> | [2026-08-25](https://huggingface.co/BreezeBlue/Breeze-TTS-2) · HF 权重建仓 | — | [模型卡](https://huggingface.co/BreezeBlue/Breeze-TTS-2) | HF 张量统计 3.47B。 | H100 预热 fast path 首音频 <40 ms、RTF 0.32；eager / 全加速显存约 7.7 / 14.4 GiB。 | — | 中/英 | ⚪ 待核实 |
 | [Supertonic 3](#tts-20)<br><sub>端侧 ONNX 语音合成；按语言和句长核验。 · 来源：supertone-oss-archive/supertonic</sub> | [2026-04-29](https://github.com/supertone-oss-archive/supertonic) · 版本发布 | [代码](https://github.com/supertone-oss-archive/supertonic) | [模型卡](https://huggingface.co/Supertone/supertonic-3) | — | 公开 ONNX 组件合计约 99M，31 种语言。 | — | — | ⚪ 待核实 |
 | [Soprano 1.1](#tts-17)<br><sub>约 80M；低延迟生成候选，先验证目标语言。 · 来源：ekwek1/soprano</sub> | [2026-01-14](https://github.com/ekwek1/soprano) · 版本发布 | [代码](https://github.com/ekwek1/soprano) | [模型卡](https://huggingface.co/ekwek/Soprano-1.1-80M) | HF 张量统计 79.7M。 | 80M；作者报告 GPU / CPU 流式延迟 <15 / <250 ms；长输入峰值吞吐最高 2000× / 20× 实时。 | — | — | ⚪ 待核实 |
@@ -125,12 +133,16 @@
 
 #### 版本索引
 
-28 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
+版本索引按可核实时间记录（历史补录可能在后）。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
 
 | 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
 |---|---|---|---|
+| [Hojo-TTS-Light V2](#tts-hojo-v2) | [2026-12-11](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · HF 权重建仓 | [代码](https://github.com/HojoAI/Hojo-TTS-Light) · [模型卡](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) | 🟡 系列已有 [AX 40M 旧版](https://huggingface.co/AXERA-TECH/Hojo-TTS-Light) |
+| [VoXtream3](#tts-voxtream3) | [2026-12-06](https://huggingface.co/herimor/voxtream3) · HF 权重建仓 | [代码](https://github.com/herimor/voxtream) · [模型卡](https://huggingface.co/herimor/voxtream3) | ⚪ 待核实 |
 | [CuteTTS-Lite](#tts-28) | [2026-12-04](https://github.com/AXERA-TECH/CuteTTS.AXERA/commit/e3dcfa23f9c91eb1329e9779180b337c9da9b92b) · Lite 对照发布 | [代码](https://github.com/AXERA-TECH/CuteTTS.AXERA) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/CuteTTS.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/CuteTTS.AXERA) |
+| [Paradee-zh 8M](#tts-paradee-zh) | [2026-12-03](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual) · HF 权重建仓 | [代码](https://github.com/green-dalii/paradee-zh) · [模型卡](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual) | ⚪ 待核实 |
 | [M5-TTS 50M](#tts-02) | [2026-11-09](https://huggingface.co/ASLP-lab/M5-TTS-50M-VoiceClone) · HF 权重建仓 | [代码](https://github.com/ASLP-lab/M5-TTS) · [模型卡](https://huggingface.co/ASLP-lab/M5-TTS-50M-VoiceClone) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/M5-TTS.AXERA) |
+| [Ming-3.0-tts-0.5B](#tts-ming3-05b) | [2026-09-22](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) · HF 权重建仓 | [代码](https://github.com/inclusionAI/Ming-3.0-tts) · [模型卡](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) | ⚪ 待核实 |
 | [Breeze TTS 2](#tts-27) | [2026-08-25](https://huggingface.co/BreezeBlue/Breeze-TTS-2) · HF 权重建仓 | [模型卡](https://huggingface.co/BreezeBlue/Breeze-TTS-2) | ⚪ 待核实 |
 | [CuteTTS-distill](#tts-01) | [2026-08-24](https://huggingface.co/OPPOer/CuteTTS-distill) · HF 权重建仓 | [代码](https://github.com/OPPO-Mente-Lab/CuteTTS) · [模型卡](https://huggingface.co/OPPOer/CuteTTS-distill) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/CuteTTS.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/CuteTTS.AXERA) |
 | [Inflect-Micro-v2-zh](#tts-04) | [2026-06-25](https://huggingface.co/owensong/Inflect-Micro-v2) · 上游 v2 权重建仓 | [代码](https://github.com/ml-inory/Inflect-Micro-v2-zh) · [模型卡](https://huggingface.co/owensong/Inflect-Micro-v2) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Inflect-Micro-v2-zh) |
@@ -169,6 +181,7 @@
 
 | 版本 | 测试集 | 中文错误率 ↓ | 中文音色相似度 ↑ | 英文错误率 ↓ |
 |---|---|---:|---:|---:|
+| [Hojo-TTS-Light V2](#tts-hojo-v2) | Seed-ZH/EN（一步学生） | 1.13% CER | 0.725 | 1.86% WER |
 | [CuteTTS-distill](#tts-01) | Seed-TTS | 1.47% WER | 75.6 | 2.03% WER |
 | [M5-TTS GRPO](#tts-02) | Seed-TTS | 1.37% CER | — | 2.91% WER |
 | [CosyVoice 2](#tts-06) | test-zh/en | 1.45% CER | 75.7% | 2.57% WER |
@@ -179,6 +192,51 @@
 #### 参数与评测
 
 HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
+
+<a id="tts-ming3-05b"></a>
+
+##### Ming-3.0-tts-0.5B
+
+**推理模式**　整段/分句推理基线；原生文本增量与缓存 PCM 流式尚未确认。
+
+- **参数 / 语言**　0.5B Qwen 主干；HF 全仓张量 1.48B；中 / 英 / 德 / 西 / 法 / 韩 / 日；川话、粤语。44.1 kHz，参考克隆、音色设计、情感/语速/音高控制。
+- **公开指标**　Seed-TTS 模型卡：中文 WER 0.800%、SIM 0.758；英文 WER 1.584%、SIM 0.691（中文一列沿用作者 WER 标题，不擅改 CER）。
+- **速度**　RTX 5090 社区 audio.cpp Q8_0 warm RTF 0.167–0.175（官方 Python BF16 0.651–0.675，同作者测试）；8 CPU 线程，社区作者测 154 字请求及重复、40 字请求；不是板端或首包实测。
+- **部署**　[GGUF 社区包](https://huggingface.co/audio-cpp/Ming-3.0-TTS-0.5B-GGUF) 为整套组件；MIT 模型卡，总代价高于主干名义 0.5B，非首批轻量流式候选。
+- **来源**　[代码](https://github.com/inclusionAI/Ming-3.0-tts) · [模型卡](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) · ⚪ 待核实
+
+<a id="tts-voxtream3"></a>
+
+##### VoXtream3
+
+**推理模式**　全流式文本逐词输入、音频逐帧输出；支持零样本音色提示与实时语速控制。
+
+- **参数 / 语言**　HF safetensors 472.7M（仓库张量统计）；80 语（含中文）。
+- **公开指标**　Seed-EN WER 1.14%、SIM 0.718、UTMOS 3.96。
+- **速度 / 适配**　作者报告首包 20 ms；RTX 3090 >10× 实时；Q8_0 单 CPU 核实时。中文效果需单独实测，权重 CC BY-NC 4.0，作为流式技术研究对照，不列入商用部署首批。
+- **来源**　[代码](https://github.com/herimor/voxtream) · [模型卡](https://huggingface.co/herimor/voxtream3) · ⚪ 待核实
+
+<a id="tts-paradee-zh"></a>
+
+##### Paradee-zh 8M
+
+**推理模式**　支持 PCM 流式接口；原生逐步输入/状态增量未证实，暂按非流式基线。
+
+- **参数 / 语言**　7.885M（作者）；中 / 英 / 混读。
+- **公开指标**　Public-400 Rust：中文 CER 1.64%、英文 WER 0.16%、混读 CER 3.36%。
+- **速度 / 适配**　Apple M1 Pro 单线程 76.6× 实时（Accelerate）/ 50.4×（纯 Rust）；冷 TTFA 37.7 ms（stream-pcm）。v2.0.0 Rust 全栈 16.7 MiB、单句峰值 RSS 55.6 MB；上游为 Kokoro 蒸馏，固定音色不支持克隆；中文质量需用真实录音与主观试听复核。Apache-2.0 模型卡；先做 ARM CPU 基线，再决定是否做 NPU。
+- **来源**　[代码](https://github.com/green-dalii/paradee-zh) · [模型卡](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual) · ⚪ 待核实
+
+<a id="tts-hojo-v2"></a>
+
+##### Hojo-TTS-Light V2
+
+**推理模式**　12.5 Hz 增量音频 latent / 分块 PCM；当前示例需完整待合成文本与参考音频/转写，文本增量未证实。
+
+- **参数 / 语言**　LM 86.5M + DiT 70.5M = 157M（不含 codec/编码器）；中 / 英。
+- **公开指标**　Seed-ZH CER 1.13%、SIM 0.725；Seed-EN WER 1.86%、SIM 0.688（一步学生）。
+- **速度 / 适配**　作者报告平均 TTFA 11.9 ms、P95 12.3 ms、RTF 0.032；硬件未披露。发布仓已有 CUDA 权重与缓存 DiT、分块 VAE 解码、LM prefill/decode ONNX；代码仓 README 仍以旧版为主，V2 入口可复现性需核实。Apache-2.0 模型卡；旧版 AX 包为 40M，并非 V2。
+- **来源**　[代码](https://github.com/HojoAI/Hojo-TTS-Light) · [模型卡](https://huggingface.co/HojoAI/Hojo-TTS-Light-V2) · 🟡 系列已有 [AX 40M 旧版](https://huggingface.co/AXERA-TECH/Hojo-TTS-Light)
 
 <a id="tts-28"></a>
 

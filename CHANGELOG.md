@@ -1,5 +1,12 @@
 # 更新记录
 
+## 2026-12-14 · 八类周更与 AXERA 对账
+
+- 新收录 8 条：TTS 4、ASR 1、语音助手 1、Qwen 2；全库 168 → 176（🟢 51、🟡 8、🔵 4、⚪ 113）。
+- Paraformer-zh 流式 / 非流式两权重均确认 AX650N/AX8860 官方适配；更新 CAM++、MOSS-Transcribe-Diarize 的芯片与实测，保留旧证据。
+- TTS 优先 Hojo-TTS-Light V2 与 Paradee-zh 8M；VoXtream3 非商用研究对照。Qwen4-35B-A3B、Qwen3.5-9B 新增 AX8860 官方包，不作 8GB 轻量候选。
+- [检索日志](docs/search-log-2026-12-14.md) · [人工核实](docs/manual-review-2026-12-14.md) · [适配队列](BACKLOG.md)。
+
 ## 2026-12-09 · Paraformer 流式/非流式对账
 
 - ASR 增补非流式 Paraformer-zh，更新流式版 220M、中英及上游 CER；ASR 28 → 29，全库 167 → 168。
