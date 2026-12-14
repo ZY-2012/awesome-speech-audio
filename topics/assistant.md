@@ -10,10 +10,11 @@
 
 [AX8850 M.2 助手](#assistant-02) 🟢 · [AX Audio SDK（级联）](#assistant-01) 🟢 · [Qwen2.5-Omni-3B](#assistant-03) 🟢 · [Haru-4B](#assistant-09) 🔵 · [MiniMind-O](#assistant-08) 🔵 · [Qwen2.5-Omni-7B](#assistant-classic-omni7b) 🟡
 
-> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
+> 既有标记沿用历史证据；2026-12-14 新证据见完整表和检索日志。
 
 ### 待关注候选区
 
+- **[Ming-3.0-audio-tiny](#assistant-ming3-tiny)**：回补 2026 年版本；2.7B 激活但总 9.3B，先做架构/量化评估，非真全双工结论。
 - **LFM3-Audio-2B**：流式听说；社区推理工程，非全双工证据。
 - **Qwen-Audio-3.1-Jev-Tiny**：流式音频决策/路由；非开放式LM或TTS。
 - **Ultravox 0.5 Llama-3.2-1B**：语音输入、流式文本输出，外接TTS。
@@ -31,9 +32,10 @@
 | [AX8850 M.2 助手](#assistant-02)<br><sub>主机 + M.2 加速，适合 AX8850 对照。 · 来源：AXERA-TECH/asr-llm-tts-m.2-AX8850</sub> | [2026-11-20](https://github.com/AXERA-TECH/asr-llm-tts-m.2-AX8850/commit/eea31d636ec6ef83d4d11aac147e7b55cd517e09) · 工程提交 | [代码](https://github.com/AXERA-TECH/asr-llm-tts-m.2-AX8850) | — | — | 默认配置：48 kHz 输入每请求 ≤100 ms，尾静音 1 s，话段上限 30 s；这些是切段设置。 | AX8850。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-m.2-AX8850) |
 | [AX Audio SDK（级联）](#assistant-01)<br><sub>TEN-VAD、SenseVoice、Qwen3-1.7B、 · 来源：AXERA-TECH/asr-llm-tts-chain</sub> | [2026-09-29](https://github.com/AXERA-TECH/asr-llm-tts-chain/commit/e6528b90e5fba97cdd3855be9cef53b3c63ee29e) · 工程提交 | [代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) | — | — | — | AX650；按 README 区分 NPU1/2。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) |
 | [Qwen2.5-Omni-3B](#assistant-03)<br><sub>Thinker/Talker；支持纯文本回答后外接 TTS。 · 来源：QwenLM/Qwen2.5-Omni</sub> | [2025-04-30](https://github.com/QwenLM/Qwen2.5-Omni) · 版本发布 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-3B) | HF 张量统计 5.54B。 | LiquidAI 同表：OmniBench overall / speech 47.11 / 45.65 [对照表](https://huggingface.co/LiquidAI/LFM3-Omni-2B)。 | 3B 指主干。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Qwen2.5-Omni-3B.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
+| [Qwen2.5-Omni-7B](#assistant-classic-omni7b)<br><sub>Thinker/Talker 多模态听说，非全双工证据 · 来源：QwenLM/Qwen2.5-Omni / Qwen/Qwen2.5-Omni-7B</sub> | [2025-03-22](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) · HF 建仓 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) | 7B 主干；HF 张量约 10.73B | — | — | 中/英 | 🟡 同系列已有适配 [3B 官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
 | [Haru-4B](#assistant-09)<br><sub>用户已有移植工作；4B 级全双工参照。 · 来源：higurashi-ai/Haru</sub> | [2026-11-12](https://huggingface.co/higurashi-ai/Haru-4B) · HF 权重建仓 | [代码](https://github.com/higurashi-ai/Haru) | [模型卡](https://huggingface.co/higurashi-ai/Haru-4B) | HF 张量统计 5.27B。 | 原生双工 7.5 Hz，每 133 ms 更新一帧；首个有声回答延迟待板测。 | [个人适配记录](https://github.com/ZY-2012/Large-Model-Adaptation/tree/main/examples/haru)。 | — | 🔵 社区/个人 |
 | [MiniMind-O](#assistant-08)<br><sub>轻量语音交互；对照短问答与多轮记忆。 · 来源：jingyaogong/minimind-o</sub> | [2026-05-05](https://github.com/jingyaogong/minimind-o) · 版本发布 | [代码](https://github.com/jingyaogong/minimind-o) | — | — | minimind-3o 约 0.1B；3o-moe 约 0.3B 总量、约 0.1B 激活。 | 用户已有板端经验；官方状态单独核验。 | — | 🔵 社区/个人 |
-| [Qwen2.5-Omni-7B](#assistant-classic-omni7b)<br><sub>Thinker/Talker 多模态听说，非全双工证据 · 来源：QwenLM/Qwen2.5-Omni / Qwen/Qwen2.5-Omni-7B</sub> | [2025-03-22](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) · HF 建仓 | [代码](https://github.com/QwenLM/Qwen2.5-Omni) | [模型卡](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) | 7B 主干；HF 张量约 10.73B | — | — | 中/英 | 🟡 同系列已有适配 [3B 官方包](https://huggingface.co/AXERA-TECH/Qwen2.5-Omni-3B) |
+| [Ming-3.0-audio-tiny](#assistant-ming3-tiny)<br><sub>原生语音理解与可选 Talker · 来源：inclusionAI/Ming-3.0-audio-tiny</sub> | [2026-09-03](https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny) · HF 权重建仓 | [代码](https://github.com/inclusionAI/Ming-3.0-audio-flash) | [模型卡](https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny) | 总 9.3B，激活 2.7B（作者）；HF 张量 8.87B | —（Tiny 数值未从共享评测图逐项核定） | — | 中 / 英 | ⚪ 待核实 |
 | [Rush-0.8B](#assistant-10)<br><sub>语音输入、文本主干与适配器；中文开放问答和完整出声链路需按权 · 来源：Shiyao-Huang/rush</sub> | [2026-11-29](https://huggingface.co/swmt/Rush-0.8B) · HF 权重建仓 | [代码](https://github.com/Shiyao-Huang/rush) | [模型卡](https://huggingface.co/swmt/Rush-0.8B) | — | v0.1.0：Qwen3.5-0.8B 主干 + 冻结的 185M ASR encoder + 24 层 DualFFN 适配器；该包未附 FastReflexHead 权重。0.8B 版 VoiceBench 与首响待核。 | — | 中文 | ⚪ 待核实 |
 | [LFM3-Omni-2B](#assistant-04)<br><sub>2.17B 总量；语音直接问答，文本输出可外接 TTS。 · 来源：LiquidAI/LFM3-Omni-2B</sub> | [2026-10-21](https://huggingface.co/LiquidAI/LFM3-Omni-2B) · HF 权重建仓 | — | [模型卡](https://huggingface.co/LiquidAI/LFM3-Omni-2B) | HF 张量统计 2.17B。 | OmniBench overall / speech 46.32 / 48.25，衡量多模态理解。 | 中文多轮与首播待板测。 | — | ⚪ 待核实 |
 | [EdgeIn-v1](#assistant-11)<br><sub>中英语音指令、文本回答；约 2.03B 全量。 · 来源：chenjz24/EdgeIn-v1</sub> | [2026-09-10](https://huggingface.co/chenjz24/EdgeIn-v1) · HF 权重建仓 | — | [模型卡](https://huggingface.co/chenjz24/EdgeIn-v1) | HF 张量统计 2.03B。 | FSC 未见说话人验证：每种视图 3,118 条；整条 JSON 正确率 93.49%，字段准确率 96.79%。 | 复杂口述推理待测。 | 中/英 | ⚪ 待核实 |
@@ -86,7 +88,7 @@
 
 #### 版本索引
 
-11 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
+版本索引按可核实时间记录（历史补录可能在后）。点击日期查看出处，点击模型查看参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
 
 | 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
 |---|---|---|---|
@@ -96,6 +98,7 @@
 | [LFM3-Omni-2B](#assistant-04) | [2026-10-21](https://huggingface.co/LiquidAI/LFM3-Omni-2B) · HF 权重建仓 | [模型卡](https://huggingface.co/LiquidAI/LFM3-Omni-2B) | ⚪ 待核实 |
 | [AX Audio SDK（级联）](#assistant-01) | [2026-09-29](https://github.com/AXERA-TECH/asr-llm-tts-chain/commit/e6528b90e5fba97cdd3855be9cef53b3c63ee29e) · 工程提交 | [代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/asr-llm-tts-chain) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/models-for-asr-chain) |
 | [EdgeIn-v1](#assistant-11) | [2026-09-10](https://huggingface.co/chenjz24/EdgeIn-v1) · HF 权重建仓 | [模型卡](https://huggingface.co/chenjz24/EdgeIn-v1) | ⚪ 待核实 |
+| [Ming-3.0-audio-tiny](#assistant-ming3-tiny) | [2026-09-03](https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny) · HF 权重建仓 | [代码](https://github.com/inclusionAI/Ming-3.0-audio-flash) · [模型卡](https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny) | ⚪ 待核实 |
 | [Audio-Interaction](#assistant-06) | [2026-05-23](https://huggingface.co/zhifeixie/AudioInteraction) · HF 权重建仓 | [代码](https://github.com/xzf-thu/Audio-Interaction) · [模型卡](https://huggingface.co/zhifeixie/AudioInteraction) | ⚪ 待核实 |
 | [MiniMind-O](#assistant-08) | [2026-05-05](https://github.com/jingyaogong/minimind-o) · 版本发布 | [代码](https://github.com/jingyaogong/minimind-o) | 🔵 社区/个人 |
 | [Eureka-Audio-Instruct](#assistant-05) | [2026-02-17](https://huggingface.co/cslys1999/Eureka-Audio-Instruct) · HF 权重建仓 | [代码](https://github.com/Alittleegg/Eureka-Audio) · [模型卡](https://huggingface.co/cslys1999/Eureka-Audio-Instruct) | ⚪ 待核实 |
@@ -120,6 +123,17 @@
 #### 参数与评测
 
 HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
+
+<a id="assistant-ming3-tiny"></a>
+
+##### Ming-3.0-audio-tiny
+
+**推理模式**　音频+文本指令输入，Thinker 文本/识别，Talker 可选语音回复；原生全双工未证实。
+
+- **参数 / 语言**　总 9.3B，激活 2.7B（作者）；HF 张量 8.87B；中 / 英。
+- **公开指标**　—（Tiny 数值未从共享评测图逐项核定）。
+- **速度 / 适配**　—。权重 MIT；总代价不是 2.7B。先量化 Thinker、评估 Talker/编码器占用及 AX650N 8GB 的总内存，暂非轻量首选。
+- **来源**　[代码](https://github.com/inclusionAI/Ming-3.0-audio-flash) · [模型卡](https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny) · ⚪ 待核实
 
 <a id="assistant-10"></a>
 
