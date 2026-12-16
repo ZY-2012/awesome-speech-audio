@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2026-12-17 · 周更、适配对账与文档精简
+
+- 新增 7 条（TTS 1、ASR 1、助手 1、降噪 3、VAD 1；超分/声纹/Qwen 无新增），176 → 183。🟢 51、🟡 9、🔵 5、⚪ 118；Phonon 多检查点同一系列一条，精确版本及许可分列。
+- Paradee-zh 8M：⚪ → 🔵，2026-12-15/16 社区 AX650N 权重及转换工程，CPU+NPU 混合；FastEnhancer Students 🟡 为原架构已有 AX 包，非学生精确适配。
+- 优先 Hojo 新 V2、Euphon VAD-R、FastEnhancer Students；新增 Cohere 4-bit ONNX 和 M5 weight-only 线索，不重复主表计数。RWKV L2 需外接 TTS，非完整一体化输出；无新超分替代证据。
+- 八类 Topic 优先显示计数、当期候选、唯一主表、核心指标；历史索引与长选型列表按需展开，详情锚点保持可见、所有既有条目及原有指标保留。README、候选队列、维护规则统一，历史日志保留不重写。
+- [检索记录](docs/search-log-2026-12-17.md) · [人工核实](docs/manual-review-2026-12-17.md) · [适配队列](BACKLOG.md)。
+
 ## 2026-12-14 · 全库模型链接修复
 
 - 补充 Hojo 旧 50 Hz v2 与 12 月新 12.5 Hz V2 的版本关系，模型名称直达精确模型卡；修复旧 ASR 合集失效 GitHub 链接。常规维护按用户要求直接提交 main，不例行创建 PR；保留审计与非强制更新要求。

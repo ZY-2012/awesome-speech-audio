@@ -3,18 +3,26 @@
 
 > DNSMOS、PESQ、STOI 与算法延迟。
 
-
 [首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：语音对话助手](assistant.md) · [下一类：音频超分](sr.md)
 
-模型名称链接直达上游 GitHub 工程或对应 Hugging Face 模型卡；「详情」为本站参数与评测，AXERA 链接为板端适配证据。
+[候选](#待关注候选区) · [完整表](#完整收录表) · [指标](#指标速览) · [模型详情](#参数与评测)
+
+模型名称 → 上游；详情 → 本页；AX 链接 → 适配依据。
 
 ### 已适配区
 
-[Lightweight Speech Denoising](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) 🟢 · [H-GTCRN](https://github.com/Max1Wz/H-GTCRN) 🟢 · [FastEnhancer](https://github.com/aask1357/fastenhancer) 🟢 · [GTCRN](https://github.com/Xiaobin-Rong/gtcrn) 🟢
+**🟢 4 · 🟡 1 · 🔵 0 · ⚪ 16** · 共 21 条。
 
-> 既有标记沿用上轮证据；本轮新增适配证据见完整表，第 4 轮复核全库。
+完整证据按状态列在[主表](#完整收录表)；🟡 只表示同系列，不能当作本版本已适配。
 
 ### 待关注候选区
+
+- [FastEnhancer Students](https://github.com/hernan-lc/fastenhancer-students) · [详情](#denoise-fast-students)：首选 Tiny/Base 复用原 AX 工程，对照 Tono9。
+- [Voice Isolator CPU](https://huggingface.co/Scicom-intl/voice-isolator-cpu) · [详情](#denoise-voice-isolator-cpu)：10M 背景人声抑制，先做中文联测。
+- [HarmoChrono v1.2](https://github.com/vovanphuc/HarmoChrono) · [详情](#denoise-harmochrono)：因果增强与说话人锁定；权重非商用。
+
+<details>
+<summary>其他候选与历史选型线索</summary>
 
 - **[Stream.FM](https://github.com/sp-uhh/streamfm)**：生成式流匹配流式恢复，含带宽扩展配置。
 - **[Real-time RE-USE](https://huggingface.co/nvidia/Real-time_RE-USE)**：8–48k输入多退化增强；研究权重非商用。
@@ -26,32 +34,35 @@
 - **[MP-SENet](https://github.com/yxlu-0102/MP-SENet)**：实时性待测。
 - **[DPDFNet](https://github.com/ceva-ip/DPDFNet)**：流式；ONNX/TFLite。
 
+</details>
+
 ### 完整收录表
 
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
-|---|---|---|---|---|---|---|---|---|
-| [Lightweight Speech Denoising](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera)<br>[详情](#denoise-03)<br><sub>轻量实时降噪，适合多芯片回归。 · 来源：AXERA-TECH/Lightweight-Speech-Denoising.axera</sub> | [2026-05-08](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera/commit/c9883a39ecdcc7910b5e9461a95d6af83779596f) · 工程提交 | [代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) | — | — | — | AX620Q、AX630C、AX650 已验证。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Lightweight-Speech-Denoising.axera) |
-| [H-GTCRN](https://github.com/Max1Wz/H-GTCRN)<br>[详情](#denoise-02)<br><sub>多通道增强；分开计 CPU 空间处理与 NPU 推理。 · 来源：Max1Wz/H-GTCRN</sub> | [2026-03-13](https://github.com/Max1Wz/H-GTCRN) · 代码及权重发布 | [代码](https://github.com/Max1Wz/H-GTCRN) | — | — | AX650 16 kHz 样例，24.2 MB；全链路 RTF 约 0.36，单计 NPU 为 0.0023。 | AX650；10 s 样例端到端约 3.6 s。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/H-GTCRN.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/H-GTCRN.AXERA) |
-| [FastEnhancer](https://github.com/aask1357/fastenhancer)<br>[详情](#denoise-07)<br><sub>流式降噪；分别核对采样率、模型加载和端到端耗时。 · 来源：aask1357/fastenhancer</sub> | [2025-09](https://arxiv.org/abs/2509.21867) · 论文公开 | [代码](https://github.com/aask1357/fastenhancer) | — | — | T / B 两款在 Xeon 的 RTF 0.012 / 0.022；原表 PESQ 2.99 / 3.13、STOI 0.940 / 0.945。 | AX650，16 / 48 kHz 的 Tiny 版 21,774 / 28,078 参数；C++ RTF 0.02 / 0.05，Python 0.21 / 0.34，剔除加载耗时。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/fastenhancer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
-| [GTCRN](https://github.com/Xiaobin-Rong/gtcrn)<br>[详情](#denoise-01)<br><sub>低复杂度因果时频增强。 · 来源：Xiaobin-Rong/gtcrn</sub> | [2024](https://github.com/Xiaobin-Rong/gtcrn) · ICASSP 论文 | [代码](https://github.com/Xiaobin-Rong/gtcrn) | — | — | 48.2K，33.0 MMAC/s；DNS3 blind 的 DNSMOS P.808 3.44、OVRL 2.70；i5-12400 流式 RTF 0.07。 | AX650N。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/gtcrn.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/gtcrn.axera) |
-| [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet)<br>[详情](#denoise-04)<br><sub>全带宽实时深度滤波；带流式客户端。 · 来源：Rikorose/DeepFilterNet</sub> | [2021-10](https://arxiv.org/abs/2110.05588) · 论文公开 | [代码](https://github.com/Rikorose/DeepFilterNet) | — | — | 第三方 DNS4 blind 复测，DeepFilterNet3 的 DNSMOS P.808 3.71、OVL 2.96 [实验表 3](https://arxiv.org/abs/2512.16420)。 | — | — | ⚪ 待核实 |
-| [FullSubNet](https://github.com/Audio-WestlakeU/FullSubNet)<br>[详情](#denoise-05)<br><sub>全频带/子频带融合；语音质量基线。 · 来源：Audio-WestlakeU/FullSubNet</sub> | [2020-10](https://arxiv.org/abs/2010.15508) · 论文公开 | [代码](https://github.com/Audio-WestlakeU/FullSubNet) | — | — | 第三方 DNS4 blind 复测，DNSMOS P.808 3.62、OVL 2.90 [实验表 3](https://arxiv.org/abs/2512.16420)。 | — | — | ⚪ 待核实 |
-| [DNS Challenge](https://github.com/microsoft/DNS-Challenge)<br>[详情](#denoise-06)<br><sub>数据、测试集及 DNSMOS 评测入口。 · 来源：microsoft/DNS-Challenge</sub> | [2020-01-14](https://github.com/microsoft/DNS-Challenge/commit/02f176a0d112ebe41257d3c9407ca7f324135705) · 工程提交 | [代码](https://github.com/microsoft/DNS-Challenge) | — | — | — | — | — | ⚪ 待核实 |
-| **[ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio)**<br><sub>FRCRN、MossFormer 等增强工具集 · 工具集；分别评估各权重<br>来源：modelscope/ClearerVoice-Studio</sub> | 2024-11 · 发布 | [代码](https://github.com/modelscope/ClearerVoice-Studio) | — | 随模型 | — | — | 语音 | ⚪ 待核实 |
-| **[SepFormer WHAM 16k](https://github.com/speechbrain/speechbrain)**<br><sub>基于分离架构的语音降噪 · 离线<br>来源：speechbrain/speechbrain / speechbrain/sepformer-wham16k-enhancement</sub> | 2022-06-30 · HF 建仓 | [代码](https://github.com/speechbrain/speechbrain) | [模型卡](https://huggingface.co/speechbrain/sepformer-wham16k-enhancement) | — | WHAM test SI-SNR 13.8；PESQ 2.20 | — | 英语评测 | ⚪ 待核实 |
-| **[SGMSE](https://github.com/sp-uhh/sgmse)**<br><sub>扩散式语音增强与去混响 · 迭代扩散；离线对照<br>来源：sp-uhh/sgmse / sp-uhh/speech-enhancement-sgmse</sub> | 2021 · 首篇研究 | [代码](https://github.com/sp-uhh/sgmse) | [模型卡](https://huggingface.co/sp-uhh/speech-enhancement-sgmse) | — | — | — | 英语评测 | ⚪ 待核实 |
-| **[MP-SENet](https://github.com/yxlu-0102/MP-SENet)**<br><sub>并行估计幅度和相位谱 · 实时性待测<br>来源：yxlu-0102/MP-SENet</sub> | 2023-05 · 论文 | [代码](https://github.com/yxlu-0102/MP-SENet) | — | — | — | — | 语音 | ⚪ 待核实 |
-| **[DPDFNet](https://github.com/ceva-ip/DPDFNet)**<br><sub>8/16/48k 有状态实时增强 · 流式；ONNX/TFLite<br>来源：ceva-ip/DPDFNet / Ceva-IP/DPDFNet</sub> | 2025-12-17 · HF 建仓 | [代码](https://github.com/ceva-ip/DPDFNet) | [模型卡](https://huggingface.co/Ceva-IP/DPDFNet) | 16k 2.31–3.54M（README） | — | 首块缓冲约20 ms、后续约10 ms（算法） | 语音 | ⚪ 待核实 |
-| **[Stream.FM](https://github.com/sp-uhh/streamfm)**<br><sub>生成式流匹配流式恢复，含带宽扩展配置<br>来源：sp-uhh/streamfm</sub> | 2025-12 · 预印本；2026期刊 | [代码](https://github.com/sp-uhh/streamfm) | — | — | — | — | 语音 | ⚪ 待核实 |
-| **[Real-time RE-USE](https://huggingface.co/nvidia/Real-time_RE-USE)**<br><sub>8–48k输入多退化增强；研究权重非商用<br>来源：altunenes/re-use-rs / nvidia/Real-time_RE-USE</sub> | 2026-04-14 · HF 建仓 | [代码](https://github.com/altunenes/re-use-rs) | [模型卡](https://huggingface.co/nvidia/Real-time_RE-USE) | HF张量13.48M | — | 社区Rust：Apple M3、16k，4–8层每20ms帧耗时8.4–14.7ms | 语言无关 | ⚪ 待核实 |
-| **[SE-AGCNet](https://github.com/Jinming00/SE-AGCNet)**<br><sub>会议联合降噪与自动增益控制<br>来源：Jinming00/SE-AGCNet</sub> | 2026-06 · 预印本 | [代码](https://github.com/Jinming00/SE-AGCNet) | — | — | — | — | 语音 | ⚪ 待核实 |
-| [DCCRN](https://github.com/huyanxin/DeepComplexCRN)<br>[详情](#denoise-classic-dccrn)<br><sub>复数时频增强；原作者样例与社区实现 · 来源：huyanxin/DeepComplexCRN</sub> | [2020-08](https://arxiv.org/abs/2008.00264) · 论文首发 | [代码](https://github.com/huyanxin/DeepComplexCRN) · [社区实现](https://github.com/wangtianrui/DCCRN) | — | — | 社区实现自报 synthetic test PESQ 均值 2.68（150 条） | — | 语音 | ⚪ 待核实 |
-| [Demucs / denoiser](https://github.com/facebookresearch/denoiser)<br>[详情](#denoise-classic-denoiser)<br><sub>时域实时降噪，支持真流式评估 · 来源：facebookresearch/denoiser</sub> | [2020](https://github.com/facebookresearch/denoiser) · README 标注 Interspeech 2020 | [代码](https://github.com/facebookresearch/denoiser) | — | — | — | README：每额外增加 1 帧 lookahead 增加 16 ms | 语音 | ⚪ 待核实 |
-| [MossFormer2_SE_48K](https://github.com/modelscope/ClearerVoice-Studio)<br>[详情](#denoise-classic-mossformer2)<br><sub>48 kHz 全带宽语音增强权重 · 来源：modelscope/ClearerVoice-Studio / alibabasglab/MossFormer2_SE_48K</sub> | [2024-12](https://github.com/modelscope/ClearerVoice-Studio) · README 记录预训练模型公开（系列口径） | [代码](https://github.com/modelscope/ClearerVoice-Studio) | [模型卡](https://huggingface.co/alibabasglab/MossFormer2_SE_48K) | — | — | — | 语音 | ⚪ 待核实 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Lightweight Speech Denoising](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera)<br>[详情](#denoise-03)<br><sub>轻量实时降噪，适合多芯片回归。</sub> | [2026-05-08](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera/commit/c9883a39ecdcc7910b5e9461a95d6af83779596f) · 工程提交 | [代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) | — | — | — | AX620Q、AX630C、AX650 已验证。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Lightweight-Speech-Denoising.axera) |
+| [H-GTCRN](https://github.com/Max1Wz/H-GTCRN)<br>[详情](#denoise-02)<br><sub>多通道增强；分开计 CPU 空间处理与 NPU 推理。</sub> | [2026-03-13](https://github.com/Max1Wz/H-GTCRN) · 代码及权重发布 | [代码](https://github.com/Max1Wz/H-GTCRN) | — | — | AX650 16 kHz 样例，24.2 MB；全链路 RTF 约 0.36，单计 NPU 为 0.0023。 | AX650；10 s 样例端到端约 3.6 s。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/H-GTCRN.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/H-GTCRN.AXERA) |
+| [FastEnhancer](https://github.com/aask1357/fastenhancer)<br>[详情](#denoise-07)<br><sub>流式降噪；分别核对采样率、模型加载和端到端耗时。</sub> | [2025-09](https://arxiv.org/abs/2509.21867) · 论文公开 | [代码](https://github.com/aask1357/fastenhancer) | — | — | T / B 两款在 Xeon 的 RTF 0.012 / 0.022；原表 PESQ 2.99 / 3.13、STOI 0.940 / 0.945。 | AX650，16 / 48 kHz 的 Tiny 版 21,774 / 28,078 参数；C++ RTF 0.02 / 0.05，Python 0.21 / 0.34，剔除加载耗时。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/fastenhancer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
+| [GTCRN](https://github.com/Xiaobin-Rong/gtcrn)<br>[详情](#denoise-01)<br><sub>低复杂度因果时频增强。</sub> | [2024](https://github.com/Xiaobin-Rong/gtcrn) · ICASSP 论文 | [代码](https://github.com/Xiaobin-Rong/gtcrn) | — | — | 48.2K，33.0 MMAC/s；DNS3 blind 的 DNSMOS P.808 3.44、OVRL 2.70；i5-12400 流式 RTF 0.07。 | AX650N。 | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/gtcrn.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/gtcrn.axera) |
+| [FastEnhancer Students](https://github.com/hernan-lc/fastenhancer-students)<br>[详情](#denoise-fast-students)<br><sub>48 kHz 因果流式；Voice Isolator 蒸馏</sub> | [2026-12-14](https://huggingface.co/melser/fastenhancer-students-onnx) · HF 建仓 | [代码](https://github.com/hernan-lc/fastenhancer-students) | [模型卡](https://huggingface.co/melser/fastenhancer-students-onnx) | 28K / 101K / 207K / 516K | p257 SI-SDR：Tiny 17.37、Base 17.71、Small 17.93、Tono9 18.32 dB | Xeon 21.5× / 14× / 10.2× / 2.5× 实时 | 语音，英文评测 | 🟡 同系列 [FastEnhancer AX 官方包](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
+| [HarmoChrono v1.2](https://github.com/vovanphuc/HarmoChrono)<br>[详情](#denoise-harmochrono)<br><sub>因果增强 / 音乐分离 / 目标说话人提取；研究权重</sub> | [2026-12-07](https://huggingface.co/VoVanPhuc/HarmoChrono) · HF 建仓 | [代码](https://github.com/vovanphuc/HarmoChrono) | [模型卡](https://huggingface.co/VoVanPhuc/HarmoChrono) | 11.5–25.8M（各 preset） | MUSDB18-HQ 50 首 sep_base/pro vocal median cSDR 7.30/7.41 dB；TSE multilingual SI-SDR 4.45 dB（keep） | 16/48 kHz；算法延迟 50–72.67 ms；base_16k 4 CPU threads RTF ~0.46 | 语音 EN/VI/多语；中文单测待补 | ⚪ 待核实 |
+| [Voice Isolator CPU](https://huggingface.co/Scicom-intl/voice-isolator-cpu)<br>[详情](#denoise-voice-isolator-cpu)<br><sub>实时目标人声隔离；10 ms 帧</sub> | [2026-10-25](https://huggingface.co/Scicom-intl/voice-isolator-cpu) · HF 建仓 | —（HF 内含运行代码） | [模型卡](https://huggingface.co/Scicom-intl/voice-isolator-cpu) | 10M / 22M | AliMeeting CER：原始 29.40% → 22M CPU live 15.82%（作者） | 16 kHz，10 ms 帧/算法延迟；单线程 ORT（非 AX 板测） | 语音；含中文 AliMeeting 评测 | ⚪ 待核实 |
+| [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet)<br>[详情](#denoise-04)<br><sub>全带宽实时深度滤波；带流式客户端。</sub> | [2021-10](https://arxiv.org/abs/2110.05588) · 论文公开 | [代码](https://github.com/Rikorose/DeepFilterNet) | — | — | 第三方 DNS4 blind 复测，DeepFilterNet3 的 DNSMOS P.808 3.71、OVL 2.96 [实验表 3](https://arxiv.org/abs/2512.16420)。 | — | — | ⚪ 待核实 |
+| [FullSubNet](https://github.com/Audio-WestlakeU/FullSubNet)<br>[详情](#denoise-05)<br><sub>全频带/子频带融合；语音质量基线。</sub> | [2020-10](https://arxiv.org/abs/2010.15508) · 论文公开 | [代码](https://github.com/Audio-WestlakeU/FullSubNet) | — | — | 第三方 DNS4 blind 复测，DNSMOS P.808 3.62、OVL 2.90 [实验表 3](https://arxiv.org/abs/2512.16420)。 | — | — | ⚪ 待核实 |
+| [DNS Challenge](https://github.com/microsoft/DNS-Challenge)<br>[详情](#denoise-06)<br><sub>数据、测试集及 DNSMOS 评测入口。</sub> | [2020-01-14](https://github.com/microsoft/DNS-Challenge/commit/02f176a0d112ebe41257d3c9407ca7f324135705) · 工程提交 | [代码](https://github.com/microsoft/DNS-Challenge) | — | — | — | — | — | ⚪ 待核实 |
+| **[ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio)**<br><sub>FRCRN、MossFormer 等增强工具集 · 工具集；分别评估各权重</sub> | 2024-11 · 发布 | [代码](https://github.com/modelscope/ClearerVoice-Studio) | — | 随模型 | — | — | 语音 | ⚪ 待核实 |
+| **[SepFormer WHAM 16k](https://github.com/speechbrain/speechbrain)**<br><sub>基于分离架构的语音降噪 · 离线</sub> | 2022-06-30 · HF 建仓 | [代码](https://github.com/speechbrain/speechbrain) | [模型卡](https://huggingface.co/speechbrain/sepformer-wham16k-enhancement) | — | WHAM test SI-SNR 13.8；PESQ 2.20 | — | 英语评测 | ⚪ 待核实 |
+| **[SGMSE](https://github.com/sp-uhh/sgmse)**<br><sub>扩散式语音增强与去混响 · 迭代扩散；离线对照</sub> | 2021 · 首篇研究 | [代码](https://github.com/sp-uhh/sgmse) | [模型卡](https://huggingface.co/sp-uhh/speech-enhancement-sgmse) | — | — | — | 英语评测 | ⚪ 待核实 |
+| **[MP-SENet](https://github.com/yxlu-0102/MP-SENet)**<br><sub>并行估计幅度和相位谱 · 实时性待测</sub> | 2023-05 · 论文 | [代码](https://github.com/yxlu-0102/MP-SENet) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **[DPDFNet](https://github.com/ceva-ip/DPDFNet)**<br><sub>8/16/48k 有状态实时增强 · 流式；ONNX/TFLite</sub> | 2025-12-17 · HF 建仓 | [代码](https://github.com/ceva-ip/DPDFNet) | [模型卡](https://huggingface.co/Ceva-IP/DPDFNet) | 16k 2.31–3.54M（README） | — | 首块缓冲约20 ms、后续约10 ms（算法） | 语音 | ⚪ 待核实 |
+| **[Stream.FM](https://github.com/sp-uhh/streamfm)**<br><sub>生成式流匹配流式恢复，含带宽扩展配置</sub> | 2025-12 · 预印本；2026期刊 | [代码](https://github.com/sp-uhh/streamfm) | — | — | — | — | 语音 | ⚪ 待核实 |
+| **[Real-time RE-USE](https://huggingface.co/nvidia/Real-time_RE-USE)**<br><sub>8–48k输入多退化增强；研究权重非商用</sub> | 2026-04-14 · HF 建仓 | [代码](https://github.com/altunenes/re-use-rs) | [模型卡](https://huggingface.co/nvidia/Real-time_RE-USE) | HF张量13.48M | — | 社区Rust：Apple M3、16k，4–8层每20ms帧耗时8.4–14.7ms | 语言无关 | ⚪ 待核实 |
+| **[SE-AGCNet](https://github.com/Jinming00/SE-AGCNet)**<br><sub>会议联合降噪与自动增益控制</sub> | 2026-06 · 预印本 | [代码](https://github.com/Jinming00/SE-AGCNet) | — | — | — | — | 语音 | ⚪ 待核实 |
+| [DCCRN](https://github.com/huyanxin/DeepComplexCRN)<br>[详情](#denoise-classic-dccrn)<br><sub>复数时频增强；原作者样例与社区实现</sub> | [2020-08](https://arxiv.org/abs/2008.00264) · 论文首发 | [代码](https://github.com/huyanxin/DeepComplexCRN) · [社区实现](https://github.com/wangtianrui/DCCRN) | — | — | 社区实现自报 synthetic test PESQ 均值 2.68（150 条） | — | 语音 | ⚪ 待核实 |
+| [Demucs / denoiser](https://github.com/facebookresearch/denoiser)<br>[详情](#denoise-classic-denoiser)<br><sub>时域实时降噪，支持真流式评估</sub> | [2020](https://github.com/facebookresearch/denoiser) · README 标注 Interspeech 2020 | [代码](https://github.com/facebookresearch/denoiser) | — | — | — | README：每额外增加 1 帧 lookahead 增加 16 ms | 语音 | ⚪ 待核实 |
+| [MossFormer2_SE_48K](https://github.com/modelscope/ClearerVoice-Studio)<br>[详情](#denoise-classic-mossformer2)<br><sub>48 kHz 全带宽语音增强权重</sub> | [2024-12](https://github.com/modelscope/ClearerVoice-Studio) · README 记录预训练模型公开（系列口径） | [代码](https://github.com/modelscope/ClearerVoice-Studio) | [模型卡](https://huggingface.co/alibabasglab/MossFormer2_SE_48K) | — | — | — | 语音 | ⚪ 待核实 |
 
-**状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
-
-> “—”表示来源未披露或尚未核实；历史数据沿用已有来源，不与本轮重新核验混同。指标列保留原始口径（可能包含多项数据）。
+🟢 官方 · 🟡 同系列 · 🔵 社区 · ⚪ 待核实 · — 未披露。不同数据集、硬件与精度不可直接排名。
 
 <details>
 <summary>选型建议</summary>
@@ -62,30 +73,22 @@
 
 </details>
 
-<details>
-<summary>补充说明与收录口径</summary>
-
-- 2019 年至今；工程与模型分别计数，同一模型不同部署实现明确标明。旧条目指标和锚点保留于下方历史资料，模型名称改为直达上游。
-- 第 2 轮每类新增 5 条。全部候选 GitHub README 已读取，HF 有可用对应卡则附；不以其他任务权重代替当前模型权重。
-- 数据不可横向直接比较，速度需记录芯片、精度、输入范围；具体见[维护协议](../CONTRIBUTING.md)及[本轮检索日志](../docs/search-log-round2.md)。
-- [待人工核实清单](../docs/manual-review-round2.md)
-
-</details>
-
 ### 历史版本、指标与参数评测
-
-[首页](../README.md)　/　降噪与增强　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
-
-[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　DNSMOS、PESQ、STOI 与算法延时。以相同噪声、输入 SNR 与采样率比较 DNSMOS、STOI、PESQ；另测帧长、lookahead、CPU 前后处理和完整链路 RTF。
 
 #### 版本索引
 
-7 个条目按可核实的时间倒序排列。点击日期查看出处，点击模型名称进入上游工程或模型卡；点击「详情」查看本站参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
+日期及依据同时列在主表；此处保留历史索引。
+
+<details>
+<summary>展开历史版本索引</summary>
 
 | 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
-|---|---|---|---|
+| --- | --- | --- | --- |
+| [FastEnhancer Students](https://github.com/hernan-lc/fastenhancer-students) · [详情](#denoise-fast-students) | [2026-12-14](https://huggingface.co/melser/fastenhancer-students-onnx) · HF 建仓 | [代码](https://github.com/hernan-lc/fastenhancer-students) · [模型卡](https://huggingface.co/melser/fastenhancer-students-onnx) | 🟡 同系列 [FastEnhancer AX 官方包](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
+| [Voice Isolator CPU](https://huggingface.co/Scicom-intl/voice-isolator-cpu) · [详情](#denoise-voice-isolator-cpu) | [2026-10-25](https://huggingface.co/Scicom-intl/voice-isolator-cpu) · HF 建仓 | [模型卡](https://huggingface.co/Scicom-intl/voice-isolator-cpu) | ⚪ 待核实 |
+| [HarmoChrono v1.2](https://github.com/vovanphuc/HarmoChrono) · [详情](#denoise-harmochrono) | [2026-12-07](https://huggingface.co/VoVanPhuc/HarmoChrono) · HF 建仓 | [代码](https://github.com/vovanphuc/HarmoChrono) · [模型卡](https://huggingface.co/VoVanPhuc/HarmoChrono) | ⚪ 待核实 |
 | [Lightweight Speech Denoising](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [详情](#denoise-03) | [2026-05-08](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera/commit/c9883a39ecdcc7910b5e9461a95d6af83779596f) · 工程提交 | [代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Lightweight-Speech-Denoising.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Lightweight-Speech-Denoising.axera) |
 | [H-GTCRN](https://github.com/Max1Wz/H-GTCRN) · [详情](#denoise-02) | [2026-03-13](https://github.com/Max1Wz/H-GTCRN) · 代码及权重发布 | [代码](https://github.com/Max1Wz/H-GTCRN) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/H-GTCRN.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/H-GTCRN.AXERA) |
 | [FastEnhancer](https://github.com/aask1357/fastenhancer) · [详情](#denoise-07) | [2025-09](https://arxiv.org/abs/2509.21867) · 论文公开 | [代码](https://github.com/aask1357/fastenhancer) | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/fastenhancer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/fastenhancer.axera) |
@@ -96,6 +99,8 @@
 | [DCCRN](https://github.com/huyanxin/DeepComplexCRN) · [详情](#denoise-classic-dccrn) | [2020-08](https://arxiv.org/abs/2008.00264) · 论文首发 | [代码](https://github.com/huyanxin/DeepComplexCRN) | ⚪ 待核实 |
 | [Demucs / denoiser](https://github.com/facebookresearch/denoiser) · [详情](#denoise-classic-denoiser) | [2020](https://github.com/facebookresearch/denoiser) · README 标注 Interspeech 2020 | [代码](https://github.com/facebookresearch/denoiser) | ⚪ 待核实 |
 | [MossFormer2_SE_48K](https://github.com/modelscope/ClearerVoice-Studio) · [详情](#denoise-classic-mossformer2) | [2024-12](https://github.com/modelscope/ClearerVoice-Studio) · README 记录预训练模型公开（系列口径） | [代码](https://github.com/modelscope/ClearerVoice-Studio) · [模型卡](https://huggingface.co/alibabasglab/MossFormer2_SE_48K) | ⚪ 待核实 |
+
+</details>
 
 #### 指标速览
 
@@ -109,6 +114,30 @@
 #### 参数与评测
 
 HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
+
+<a id="denoise-fast-students"></a>
+
+##### FastEnhancer Students
+
+- **四档模型：** Tiny 28,078（142 KB）；Base 101,078（430 KB）；Small 207,282（847 KB）；Tono9 516,147（约 2 MB）；48 kHz 因果流式、显式状态，最大算法延迟约 21 ms。
+- **依据：** [原始学生项目](https://github.com/hernan-lc/fastenhancer-students)、[v1.4.0 ONNX 镜像](https://huggingface.co/melser/fastenhancer-students-onnx)；镜像 2026-12-14 建仓，MIT；教师为 [Inworld Voice Isolator](https://github.com/inworld-ai/voice-isolator)。v1.5 duo/i10 为后续背景说话人隔离版本，先核精确权重。
+- **部署：** [原 FastEnhancer AX 工程](https://github.com/AXERA-TECH/fastenhancer.axera) 可参考，非这些学生模型的精确 AX 包。优先 Tiny/Base 测 PESQ、STOI、DNSMOS、去混响、状态一致性和 AX650N RTF，Tono9 作质量上限。
+
+<a id="denoise-voice-isolator-cpu"></a>
+
+##### Voice Isolator CPU
+
+- [模型卡、ONNX 及代码](https://huggingface.co/Scicom-intl/voice-isolator-cpu)；2026-12-16 更新，Apache-2.0；常规/agent 及 10M 版本，22M 蒸馏自 GPU 版。10M INT8 step 图约 12.2 MB，单独 enroll 图约 3.5 MB。
+- 16 kHz 语音隔离；保留呼叫者、抑制背景人声，10 ms 帧与延迟。需要测试冷启动、主说话人误锁与 AEC 场景。
+- [论文](https://arxiv.org/abs/2610.35272)；[LiveKit 运行接口](https://github.com/Scicom-AI-Enterprise-Organization/STT-API/tree/main/stt_api/livekit_plugin/voice_isolator)。先验证 10M ONNX、LSTM/state、中文远场 CER，再与 VAD/ASR 联测。
+
+<a id="denoise-harmochrono"></a>
+
+##### HarmoChrono v1.2
+
+- [v1.2 权重及指标](https://huggingface.co/VoVanPhuc/HarmoChrono)（2026-12-16 更新）；[代码](https://github.com/vovanphuc/HarmoChrono) Apache-2.0，预训练权重 CC BY-NC-SA 4.0，**不作为商用 demo**。
+- base_16k：11.5M、INT8 13.1MB、50ms；se_base_48k：12.5M、14.8MB、52.67ms；tse_16k：13.8M、14.3MB、50ms，CAM++ 7.2M 单计。
+- 降噪与音乐分离不是超分指标；以研究基线记录。优先测试 16k 说话人隔离、中文远场、ONNX state 和 STFT 前后处理。
 
 <a id="denoise-03"></a>
 
@@ -179,7 +208,6 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
 
-
 <a id="denoise-classic-dccrn"></a>
 
 ##### DCCRN
@@ -212,8 +240,6 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 - **上游入口**　[代码](https://github.com/modelscope/ClearerVoice-Studio) · [模型卡](https://huggingface.co/alibabasglab/MossFormer2_SE_48K)。
 - **参数与评测**　参数：—；质量：—；速度：—。
 - **AXERA 适配**　⚪ 待核实。
-
-
 
 ### 经典参考
 

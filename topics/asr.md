@@ -3,18 +3,26 @@
 
 > 中文 CER、稳定 partial 延迟、final 延迟与实时率。
 
-
 [首页](../README.md) · [适配队列](../BACKLOG.md) · [测试口径](../docs/maintenance.md) · [上一类：语音合成](tts.md) · [下一类：语音对话助手](assistant.md)
 
-模型名称链接直达上游 GitHub 工程或对应 Hugging Face 模型卡；「详情」为本站参数与评测，AXERA 链接为板端适配证据。
+[候选](#待关注候选区) · [完整表](#完整收录表) · [指标](#指标速览) · [模型详情](#参数与评测)
+
+模型名称 → 上游；详情 → 本页；AX 链接 → 适配依据。
 
 ### 已适配区
 
-[Paraformer-zh-streaming](https://github.com/modelscope/FunASR) 🟢 · [Paraformer-zh（非流式）](https://github.com/modelscope/FunASR) 🟢 · [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) 🟢 · [Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR) 🟢 · [Fun-ASR](https://github.com/QwenAudio/Fun-ASR) 🟢 · [FireRedASR AED-L](https://github.com/FireRedTeam/FireRedASR) 🟢 · [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice) 🟢 · [Zipformer / streaming transducer](https://github.com/k2-fsa/icefall) 🟢 · [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx) 🟢 · [Whisper](https://github.com/openai/whisper) 🟡
+**🟢 9 · 🟡 1 · 🔵 0 · ⚪ 21** · 共 31 条。
 
-> 既有标记沿用历史证据；2026-12-14 新证据见完整表和检索日志。
+完整证据按状态列在[主表](#完整收录表)；🟡 只表示同系列，不能当作本版本已适配。
 
 ### 待关注候选区
+
+- [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [详情](#asr-cohere-transcribe2-nano)：社区 ONNX 线索，比较 Paraformer 的中文 CER。
+- [Nemotron 3.5](https://github.com/NVIDIA/NeMo-Speech.cpp)：真流式缓存，核验稳定 partial 与内存。
+- [Pravega v1](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1) · [详情](#asr-pravega)：流式/离线双模式，中文 CER 暂不优先。
+
+<details>
+<summary>其他候选与历史选型线索</summary>
 
 - **[Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)**：450M 多语离线与时间戳候选；普通话精度需与 Paraformer 同集对比。
 - **[Nemotron 3.5 ASR Streaming 0.6B](https://github.com/NVIDIA/NeMo-Speech.cpp)**：缓存真流式与批量双模式。
@@ -31,59 +39,66 @@
 
 双模式在正文标注，主表只计一次。
 
+</details>
+
 ### 按推理模式选模型
+
+缓存式流式、滚动切块与离线分开；双模式只计一条。
+
+<details>
+<summary>展开流式、非流式与组件索引</summary>
 
 流式以话音结束前可获得中间文本为准。各条目注明增量推理、滚动窗口或部署包提供的能力。双模式在两处列出，总数按条目去重。
 
 **流式**
 
-[Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR) · [Moonshine Streaming Tiny](https://github.com/moonshine-ai/moonshine) · [Fun-ASR](https://github.com/QwenAudio/Fun-ASR) · [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice) · [Paraformer-streaming](https://github.com/modelscope/FunASR) · [Zipformer / streaming transducer](https://github.com/k2-fsa/icefall) · [Whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx) · [Conv-Emformer Transducer](https://github.com/k2-fsa/icefall) · [WeNet / U2](https://github.com/wenet-e2e/wenet)
+[Pravega v1](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1)（缓存流式） · [Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR) · [Moonshine Streaming Tiny](https://github.com/moonshine-ai/moonshine) · [Fun-ASR](https://github.com/QwenAudio/Fun-ASR) · [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice) · [Paraformer-streaming](https://github.com/modelscope/FunASR) · [Zipformer / streaming transducer](https://github.com/k2-fsa/icefall) · [Whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx) · [Conv-Emformer Transducer](https://github.com/k2-fsa/icefall) · [WeNet / U2](https://github.com/wenet-e2e/wenet)
 
 **非流式**
 
-[Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · [Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR) · [Paraformer-zh（非流式）](https://github.com/modelscope/FunASR) · [Fun-ASR](https://github.com/QwenAudio/Fun-ASR) · [FireRedASR AED-L](https://github.com/FireRedTeam/FireRedASR) · [Moonshine](https://github.com/moonshine-ai/moonshine) · [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice) · [Whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx) · [Whisper](https://github.com/openai/whisper) · [WeNet / U2](https://github.com/wenet-e2e/wenet)
-
+[Pravega v1](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1)（全上下文） · [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · [Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR) · [Paraformer-zh（非流式）](https://github.com/modelscope/FunASR) · [Fun-ASR](https://github.com/QwenAudio/Fun-ASR) · [FireRedASR AED-L](https://github.com/FireRedTeam/FireRedASR) · [Moonshine](https://github.com/moonshine-ai/moonshine) · [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice) · [Whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx) · [Whisper](https://github.com/openai/whisper) · [WeNet / U2](https://github.com/wenet-e2e/wenet)
 
 **经典补录：** SeamlessStreaming（流式）；wav2vec 2.0、HuBERT、MMS、Conformer-CTC Small（整段基线）；WavLM 为语音表征组件，非独立识别器。
+
+</details>
 
 ### 完整收录表
 
 | 模型/工程 | 发布时间 | GitHub | HuggingFace | 参数量 | 精度/指标 | 速度 | 语言 | AXERA 状态 |
-|---|---|---|---|---|---|---|---|---|
-| [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize)<br>[详情](#asr-10)<br><sub>约 0.9B；识别并做说话人归属。 · 来源：OpenMOSS/MOSS-Transcribe-Diarize</sub> | [2026-07-09](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · 版本发布 | [代码](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) | [模型卡](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | HF 张量统计 908.5M。 | 0.9B，单次录音最长 90 分钟，支持 50+ 语言。 | AX650，30 s 输入，encoder 588 ms、TTFT 1.93 s（476 token），W8A16 6.33 tok/s，CMM 3.3 GiB。；AX8860 58 s 音频总耗时 3.32 s、TTFT 1.04 s、158.3 tok/s（C++） | — | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/MOSS-Transcribe-Diarize-0.9B) · [AX8860 官方包](https://huggingface.co/AXERA-TECH/MOSS-Transcribe-Diarize-0.9B-AX8860-llama.cpp) |
-| [Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR)<br>[详情](#asr-07)<br><sub>支持流式推理的多语种 ASR，需独立验证板端增量接口。 · 来源：QwenLM/Qwen3-ASR</sub> | [2026-01-29](https://github.com/QwenLM/Qwen3-ASR) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3-ASR) | [模型卡](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | HF 张量统计 938.0M。 | 上游公共集：AISHELL-2 3.15%，WenetSpeech net / meeting 5.97% / 6.88%；LibriSpeech clean / other WER 2.11% / 4.55%。 | AX650；另有 AX8860。 | — | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-ASR-0.6B-AX650-C64-P448-CTX2047) |
-| [Fun-ASR](https://github.com/QwenAudio/Fun-ASR)<br>[详情](#asr-09)<br><sub>中文语音识别；按变体区分流式与整句。 · 来源：QwenAudio/Fun-ASR</sub> | [2025-12-15](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512) · HF 权重建仓 | [代码](https://github.com/QwenAudio/Fun-ASR) | [模型卡](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512) | — | Nano-2512 800M；AISHELL-1 / 2 错误率 1.80% / 2.75%。 | 见板端工程。 | 中文 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Fun-ASR.AXERA) |
-| [FireRedASR AED-L](https://github.com/FireRedTeam/FireRedASR)<br>[详情](#asr-06)<br><sub>中文离线精度基线；AED-L。 · 来源：FireRedTeam/FireRedASR</sub> | [2025-01-24](https://github.com/FireRedTeam/FireRedASR) · 版本发布 | [代码](https://github.com/FireRedTeam/FireRedASR) | [模型卡](https://huggingface.co/FireRedTeam/FireRedASR-AED-L) | — | 1.1B；AISHELL-1 / AISHELL-2 CER 0.55% / 2.52%；WenetSpeech net / meeting 4.88% / 4.76%；LibriSpeech clean / other WER 1.93% / 4.44%。 | AX650N；4 条音频 C++ RTF 0.225。 | 中文 | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/FireRedASR-AED) |
-| [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice)<br>[详情](#asr-05)<br><sub>中英文等；VAD 分段识别可作低延迟基线。 · 来源：QwenAudio/SenseVoice</sub> | [2024-07](https://arxiv.org/abs/2407.04051) · 技术报告 | [代码](https://github.com/QwenAudio/SenseVoice) | [模型卡](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) | — | — | AX650N Pulsar2 7.0：工程流式 RTF 0.11，非流式 0.014；另支持 AX630C/AX620Q。 | 中/英 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/ax_asr_api) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/SenseVoice) |
-| [Zipformer / streaming transducer](https://github.com/k2-fsa/icefall)<br>[详情](#asr-01)<br><sub>中文流式 transducer；维护 encoder cac · 来源：k2-fsa/icefall</sub> | [2023-06-15](https://huggingface.co/pkufool/icefall-asr-zipformer-streaming-wenetspeech-20230615) · HF 权重建仓 | [代码](https://github.com/k2-fsa/icefall) | [模型卡](https://huggingface.co/pkufool/icefall-asr-zipformer-streaming-wenetspeech-20230615) | — | — | AX650N C++ RTF 0.039，Python 0.173。 | 中文 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/zipformer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Zipformer.axera) |
-| [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx)<br>[详情](#asr-14)<br><sub>运行框架；包含 online/offline ASR，板端支 · 来源：k2-fsa/sherpa-onnx</sub> | [2023-02-16](https://github.com/k2-fsa/sherpa-onnx) · 中英流式模型版本 | [代码](https://github.com/k2-fsa/sherpa-onnx) | — | — | 中文流式 Zipformer 示例提供 14M 权重；框架本身无统一参数量。 | — | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Sherpa-onnx.axera) |
-| [Paraformer-streaming](https://github.com/modelscope/FunASR)<br>[详情](#asr-02)<br><sub>缓存增量识别 · 来源：funasr/paraformer-zh-streaming</sub> | [2024-02-01](https://huggingface.co/funasr/paraformer-zh-streaming) · HF 权重建仓 | [代码](https://github.com/modelscope/FunASR) | [模型卡](https://huggingface.co/funasr/paraformer-zh-streaming) | 220M（模型卡） | [同系列 online 基准](https://github.com/modelscope/FunASR/blob/main/benchmarks/benchmark_pipeline_cer.md) CER：AISHELL-1 test 3.34%；WenetSpeech meeting/net 10.64%/7.78%；AX test50 C++ CER 3.35% / 3.58% | AX650N / AX8860 C++ RTF 0.066 / 0.054；首字计算均 0.06 s（不含采音）；600 ms chunk | 中/英 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/paraformer-zh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/paraformer-zh.AXERA) |
-| [Paraformer-zh（非流式）](https://github.com/modelscope/FunASR)<br>[详情](#asr-paraformer-offline)<br><sub>非自回归并行整段识别 · 来源：funasr/paraformer-zh</sub> | [2024-02-01](https://huggingface.co/funasr/paraformer-zh) · HF 权重建仓；[2022 论文](https://arxiv.org/abs/2206.08317) | [代码](https://github.com/modelscope/FunASR) | [模型卡](https://huggingface.co/funasr/paraformer-zh) | 220M（模型卡） | [同系列 offline 基准](https://github.com/modelscope/FunASR/blob/main/benchmarks/benchmark_pipeline_cer.md) CER：AISHELL-1 test 1.94%；WenetSpeech meeting/net 7.01%/6.66%；AX test50 C++ CER 2.34% / 2.47% | AX650N / AX8860 C++ RTF 0.023 / 0.014；平均整段 90 / 54 ms；模型卡 GPU 120× 实时（设备/批量未披露） | 中/英 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/paraformer-zh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/paraformer-zh.AXERA) |
-| [Whisper](https://github.com/openai/whisper)<br>[详情](#asr-08)<br><sub>多语种；tiny 到 large 系列，固定窗口与重叠切块需 · 来源：openai/whisper</sub> | [2022-09-26](https://huggingface.co/openai/whisper-small) · HF 权重建仓 | [代码](https://github.com/openai/whisper) | [模型卡](https://huggingface.co/openai/whisper-small) | HF 张量统计 241.7M。 | 上游 multilingual tiny / base / small 为 39M / 74M / 244M；单窗口 30 s。 | 官方包变体见链接。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Whisper) |
-| [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)<br>[详情](#asr-cohere-transcribe2-nano)<br><sub>多语转写及时间戳、强制对齐 · 来源：CohereLabs/cohere-transcribe-2.0-nano</sub> | [2026-12-04](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · HF 权重建仓 | [推理工程](https://github.com/SoundsGoodAI/fast-gpu-asr) | [模型卡](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | 450M（作者口径） | FLEURS 14 语平均错误率 4.51%；普通话 CER 8.83%；英文 WER 3.95% | H100 vLLM 长音频并发 128：8120 RTFx（时间戳 6115 RTFx）；非单流延迟 | 14 语（含普通话） | ⚪ 待核实 |
-| [Moonshine Streaming Tiny](https://github.com/moonshine-ai/moonshine)<br>[详情](#asr-11)<br><sub>34M；原生流式，英文端侧基线。 · 来源：moonshine-ai/moonshine</sub> | [2026-01-06](https://huggingface.co/moonshine-ai/moonshine-streaming-tiny) · HF 权重建仓 | [代码](https://github.com/moonshine-ai/moonshine) | [模型卡](https://huggingface.co/moonshine-ai/moonshine-streaming-tiny) | HF 张量统计 44.1M。 | — | LibriSpeech clean/other WER 4.49%/12.09%。 | — | ⚪ 待核实 |
-| [Moonshine](https://github.com/moonshine-ai/moonshine)<br>[详情](#asr-04)<br><sub>短语音低延迟参照；按具体 checkpoint 核对语言。 · 来源：moonshine-ai/moonshine</sub> | [2024-10-21](https://petewarden.com/2024/10/21/introducing-moonshine-the-new-state-of-the-art-for-speech-to-text/) · 作者公告 | [代码](https://github.com/moonshine-ai/moonshine) | [模型卡](https://huggingface.co/moonshine-ai/moonshine-tiny) | HF 张量统计 27.1M。 | — | — | — | ⚪ 待核实 |
-| [Whisper.cpp](https://github.com/ggml-org/whisper.cpp)<br>[详情](#asr-12)<br><sub>C/C++ 量化推理后端；比较 CPU 回退与分窗策略。 · 来源：ggml-org/whisper.cpp</sub> | [2023-03-22](https://huggingface.co/ggerganov/whisper.cpp) · HF 权重建仓 | [代码](https://github.com/ggml-org/whisper.cpp) | [模型卡](https://huggingface.co/ggerganov/whisper.cpp) | — | 默认格式 tiny / base / small 的磁盘占用 75 / 142 / 466 MiB，运行内存约 273 / 388 / 852 MB。 | — | — | ⚪ 待核实 |
-| [Conv-Emformer Transducer](https://github.com/k2-fsa/icefall)<br>[详情](#asr-13)<br><sub>中文 WenetSpeech 小型流式候选，与 Zipfor · 来源：k2-fsa/icefall</sub> | [2022-12-08](https://huggingface.co/csukuangfj/icefall-asr-wenetspeech-conv-emformer-transducer-stateless-small-2022-12-08) · HF 权重建仓 | [代码](https://github.com/k2-fsa/icefall) | [模型卡](https://huggingface.co/csukuangfj/icefall-asr-wenetspeech-conv-emformer-transducer-stateless-small-2022-12-08) | — | — | — | 中文 | ⚪ 待核实 |
-| [WeNet / U2](https://github.com/wenet-e2e/wenet)<br>[详情](#asr-03)<br><sub>共享流式/离线编码器；中文训练和部署框架。 · 来源：wenet-e2e/wenet</sub> | [2021](https://github.com/wenet-e2e/wenet) · WeNet 论文 | [代码](https://github.com/wenet-e2e/wenet) | — | — | — | — | 中文 | ⚪ 待核实 |
-| **[faster-whisper / small](https://github.com/SYSTRAN/faster-whisper)**<br><sub>CTranslate2 加速 Whisper · 离线模型；切块工程流式<br>来源：SYSTRAN/faster-whisper / Systran/faster-whisper-small</sub> | 2023-11-23 · HF 建仓 | [代码](https://github.com/SYSTRAN/faster-whisper) | [模型卡](https://huggingface.co/Systran/faster-whisper-small) | — | — | — | 中/英等 | ⚪ 待核实 |
-| **[WhisperX](https://github.com/m-bain/whisperX)**<br><sub>批量转写、词级对齐与分说话人 · 非流式<br>来源：m-bain/whisperX</sub> | 2023 · 论文 | [代码](https://github.com/m-bain/whisperX) | — | — | — | — | 多语种（对齐依模型） | ⚪ 待核实 |
-| **[Vosk API](https://github.com/alphacep/vosk-api)**<br><sub>轻量离线端侧连续识别 · 流式<br>来源：alphacep/vosk-api</sub> | 2019-09-03 · 建仓 | [代码](https://github.com/alphacep/vosk-api) | — | — | — | — | 中/英等 20+ | ⚪ 待核实 |
-| **[Distil-Whisper large-v3](https://github.com/huggingface/distil-whisper)**<br><sub>蒸馏 Whisper 英文识别 · 离线；非中文<br>来源：huggingface/distil-whisper / distil-whisper/distil-large-v3</sub> | 2024-03-21 · HF 建仓 | [代码](https://github.com/huggingface/distil-whisper) | [模型卡](https://huggingface.co/distil-whisper/distil-large-v3) | 756M | 短段 WER 9.7%；长段 sequential 10.8% | 相对加速 6.3×（模型卡） | 英语 | ⚪ 待核实 |
-| **[Sherpa-NCNN / 双语小型 Zipformer](https://github.com/k2-fsa/sherpa-ncnn)**<br><sub>NCNN 端侧流式识别实现 · 流式；非独立新架构<br>来源：k2-fsa/sherpa-ncnn / csukuangfj/sherpa-ncnn-streaming-zipformer-small-bilingual-zh-en-2023-02-16</sub> | 2023-02-16 · HF 建仓 | [代码](https://github.com/k2-fsa/sherpa-ncnn) | [模型卡](https://huggingface.co/csukuangfj/sherpa-ncnn-streaming-zipformer-small-bilingual-zh-en-2023-02-16) | — | — | — | 中/英 | ⚪ 待核实 |
-| **[Nemotron 3.5 ASR Streaming 0.6B](https://github.com/NVIDIA/NeMo-Speech.cpp)**<br><sub>缓存真流式与批量双模式<br>来源：NVIDIA/NeMo-Speech.cpp / nvidia/nemotron-3.5-asr-streaming-0.6b</sub> | 2026-06-04 · 模型卡发布 | [代码](https://github.com/NVIDIA/NeMo-Speech.cpp) | [模型卡](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | 600M；HF 张量638M | — | 80/160/320/560/1120 ms 可配置块长（不等于实测延迟） | 普通话及多语 | ⚪ 待核实 |
-| **[FireRedASR2-AED](https://github.com/FireRedTeam/FireRedASR2S)**<br><sub>中文离线AED；社区CTC不是此检查点<br>来源：FireRedTeam/FireRedASR2S / FireRedTeam/FireRedASR2-AED</sub> | 2026-02-12 · 发布 | [代码](https://github.com/FireRedTeam/FireRedASR2S) | [模型卡](https://huggingface.co/FireRedTeam/FireRedASR2-AED) | — | 4普通话集平均CER 3.05%；19方言集11.67% | H20 TensorRT-LLM 相对 PyTorch 12.7×（AISHELL-1） | 中/英/方言 | ⚪ 待核实 |
-| **[Granite Speech 5.0 TurboCTC](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)**<br><sub>紧凑CTC；中文不支持，流式待核<br>来源：handy-computer/transcribe.cpp / ibm-granite/granite-speech-5.0-470m-turboctc</sub> | 2026-10-21 · 多语版本 | [代码](https://github.com/handy-computer/transcribe.cpp) | [模型卡](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) | 470M | 英文九集平均WER 5.51% | — | 英/法/德/西/葡/意/日 | ⚪ 待核实 |
-| [wav2vec 2.0 Base 960h](https://github.com/facebookresearch/fairseq)<br>[详情](#asr-classic-wav2vec2)<br><sub>预训练编码器＋CTC 英语识别 · 来源：facebookresearch/fairseq / facebook/wav2vec2-base-960h</sub> | [2020-06](https://arxiv.org/abs/2006.11477) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/wav2vec2-base-960h) | 94.4M（HF 张量） | — | — | 英语 | ⚪ 待核实 |
-| [HuBERT Large LS960 FT](https://github.com/facebookresearch/fairseq)<br>[详情](#asr-classic-hubert)<br><sub>自监督语音表征，微调后用于 ASR · 来源：facebookresearch/fairseq / facebook/hubert-large-ls960-ft</sub> | [2021-06](https://arxiv.org/abs/2106.07447) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/hubert-large-ls960-ft) | — | — | — | 英语 | ⚪ 待核实 |
-| [MMS-1B-All](https://github.com/facebookresearch/fairseq)<br>[详情](#asr-classic-mms)<br><sub>多语种 CTC；按语言加载 adapter · 来源：facebookresearch/fairseq / facebook/mms-1b-all</sub> | [2023-05-27](https://huggingface.co/facebook/mms-1b-all) · HF 建仓 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/mms-1b-all) | 约 1B（模型卡） | — | — | 1162 语，含中文 | ⚪ 待核实 |
-| [SeamlessStreaming](https://github.com/facebookresearch/seamless_communication)<br>[详情](#asr-classic-seamless)<br><sub>增量识别及翻译，多语流式对照 · 来源：facebookresearch/seamless_communication / facebook/seamless-streaming</sub> | [2023-11-29](https://huggingface.co/facebook/seamless-streaming) · HF 建仓 | [代码](https://github.com/facebookresearch/seamless_communication) | [模型卡](https://huggingface.co/facebook/seamless-streaming) | 2.5B（模型卡） | — | — | 多语，含中文 | ⚪ 待核实 |
-| [WavLM Large](https://github.com/microsoft/unilm)<br>[详情](#asr-classic-wavlm)<br><sub>预训练语音表征，需接 ASR 任务头 · 来源：microsoft/unilm / microsoft/wavlm-large</sub> | [2021-10](https://arxiv.org/abs/2110.13900) · 论文首发 | [代码](https://github.com/microsoft/unilm) | [模型卡](https://huggingface.co/microsoft/wavlm-large) | — | — | — | 英语预训练 | ⚪ 待核实 |
-| [NeMo Conformer-CTC Small (en-US)](https://github.com/NVIDIA-NeMo/Speech)<br>[详情](#asr-classic-conformer)<br><sub>小型非自回归 CTC 英语识别 · 来源：NVIDIA-NeMo/Speech / nvidia/stt_en_conformer_ctc_small</sub> | [2023-06-12](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) · HF 建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) | [模型卡](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) | 约 13M | v1.6.0 greedy：LibriSpeech clean/other WER 3.7%/8.1% | — | 英语 | ⚪ 待核实 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize)<br>[详情](#asr-10)<br><sub>约 0.9B；识别并做说话人归属。</sub> | [2026-07-09](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · 版本发布 | [代码](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) | [模型卡](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | HF 张量统计 908.5M。 | 0.9B，单次录音最长 90 分钟，支持 50+ 语言。 | AX650，30 s 输入，encoder 588 ms、TTFT 1.93 s（476 token），W8A16 6.33 tok/s，CMM 3.3 GiB。；AX8860 58 s 音频总耗时 3.32 s、TTFT 1.04 s、158.3 tok/s（C++） | — | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/MOSS-Transcribe-Diarize-0.9B) · [AX8860 官方包](https://huggingface.co/AXERA-TECH/MOSS-Transcribe-Diarize-0.9B-AX8860-llama.cpp) |
+| [Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR)<br>[详情](#asr-07)<br><sub>支持流式推理的多语种 ASR，需独立验证板端增量接口。</sub> | [2026-01-29](https://github.com/QwenLM/Qwen3-ASR) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3-ASR) | [模型卡](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | HF 张量统计 938.0M。 | 上游公共集：AISHELL-2 3.15%，WenetSpeech net / meeting 5.97% / 6.88%；LibriSpeech clean / other WER 2.11% / 4.55%。 | AX650；另有 AX8860。 | — | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-ASR-0.6B-AX650-C64-P448-CTX2047) |
+| [Fun-ASR](https://github.com/QwenAudio/Fun-ASR)<br>[详情](#asr-09)<br><sub>中文语音识别；按变体区分流式与整句。</sub> | [2025-12-15](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512) · HF 权重建仓 | [代码](https://github.com/QwenAudio/Fun-ASR) | [模型卡](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512) | — | Nano-2512 800M；AISHELL-1 / 2 错误率 1.80% / 2.75%。 | 见板端工程。 | 中文 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Fun-ASR.AXERA) |
+| [FireRedASR AED-L](https://github.com/FireRedTeam/FireRedASR)<br>[详情](#asr-06)<br><sub>中文离线精度基线；AED-L。</sub> | [2025-01-24](https://github.com/FireRedTeam/FireRedASR) · 版本发布 | [代码](https://github.com/FireRedTeam/FireRedASR) | [模型卡](https://huggingface.co/FireRedTeam/FireRedASR-AED-L) | — | 1.1B；AISHELL-1 / AISHELL-2 CER 0.55% / 2.52%；WenetSpeech net / meeting 4.88% / 4.76%；LibriSpeech clean / other WER 1.93% / 4.44%。 | AX650N；4 条音频 C++ RTF 0.225。 | 中文 | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/FireRedASR-AED) |
+| [SenseVoiceSmall](https://github.com/QwenAudio/SenseVoice)<br>[详情](#asr-05)<br><sub>中英文等；VAD 分段识别可作低延迟基线。</sub> | [2024-07](https://arxiv.org/abs/2407.04051) · 技术报告 | [代码](https://github.com/QwenAudio/SenseVoice) | [模型卡](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) | — | — | AX650N Pulsar2 7.0：工程流式 RTF 0.11，非流式 0.014；另支持 AX630C/AX620Q。 | 中/英 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/ax_asr_api) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/SenseVoice) |
+| [Zipformer / streaming transducer](https://github.com/k2-fsa/icefall)<br>[详情](#asr-01)<br><sub>中文流式 transducer；维护 encoder cac</sub> | [2023-06-15](https://huggingface.co/pkufool/icefall-asr-zipformer-streaming-wenetspeech-20230615) · HF 权重建仓 | [代码](https://github.com/k2-fsa/icefall) | [模型卡](https://huggingface.co/pkufool/icefall-asr-zipformer-streaming-wenetspeech-20230615) | — | — | AX650N C++ RTF 0.039，Python 0.173。 | 中文 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/zipformer.axera) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/Zipformer.axera) |
+| [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx)<br>[详情](#asr-14)<br><sub>运行框架；包含 online/offline ASR，板端支</sub> | [2023-02-16](https://github.com/k2-fsa/sherpa-onnx) · 中英流式模型版本 | [代码](https://github.com/k2-fsa/sherpa-onnx) | — | — | 中文流式 Zipformer 示例提供 14M 权重；框架本身无统一参数量。 | — | — | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/Sherpa-onnx.axera) |
+| [Paraformer-streaming](https://github.com/modelscope/FunASR)<br>[详情](#asr-02)<br><sub>缓存增量识别</sub> | [2024-02-01](https://huggingface.co/funasr/paraformer-zh-streaming) · HF 权重建仓 | [代码](https://github.com/modelscope/FunASR) | [模型卡](https://huggingface.co/funasr/paraformer-zh-streaming) | 220M（模型卡） | [同系列 online 基准](https://github.com/modelscope/FunASR/blob/main/benchmarks/benchmark_pipeline_cer.md) CER：AISHELL-1 test 3.34%；WenetSpeech meeting/net 10.64%/7.78%；AX test50 C++ CER 3.35% / 3.58% | AX650N / AX8860 C++ RTF 0.066 / 0.054；首字计算均 0.06 s（不含采音）；600 ms chunk | 中/英 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/paraformer-zh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/paraformer-zh.AXERA) |
+| [Paraformer-zh（非流式）](https://github.com/modelscope/FunASR)<br>[详情](#asr-paraformer-offline)<br><sub>非自回归并行整段识别</sub> | [2024-02-01](https://huggingface.co/funasr/paraformer-zh) · HF 权重建仓；[2022 论文](https://arxiv.org/abs/2206.08317) | [代码](https://github.com/modelscope/FunASR) | [模型卡](https://huggingface.co/funasr/paraformer-zh) | 220M（模型卡） | [同系列 offline 基准](https://github.com/modelscope/FunASR/blob/main/benchmarks/benchmark_pipeline_cer.md) CER：AISHELL-1 test 1.94%；WenetSpeech meeting/net 7.01%/6.66%；AX test50 C++ CER 2.34% / 2.47% | AX650N / AX8860 C++ RTF 0.023 / 0.014；平均整段 90 / 54 ms；模型卡 GPU 120× 实时（设备/批量未披露） | 中/英 | 🟢 官方工程/包 [AX 代码](https://github.com/AXERA-TECH/paraformer-zh.AXERA) · [AX 权重/说明](https://huggingface.co/AXERA-TECH/paraformer-zh.AXERA) |
+| [Whisper](https://github.com/openai/whisper)<br>[详情](#asr-08)<br><sub>多语种；tiny 到 large 系列，固定窗口与重叠切块需</sub> | [2022-09-26](https://huggingface.co/openai/whisper-small) · HF 权重建仓 | [代码](https://github.com/openai/whisper) | [模型卡](https://huggingface.co/openai/whisper-small) | HF 张量统计 241.7M。 | 上游 multilingual tiny / base / small 为 39M / 74M / 244M；单窗口 30 s。 | 官方包变体见链接。 | — | 🟡 系列已有 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Whisper) |
+| [Pravega Streaming ASR v1](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1)<br>[详情](#asr-pravega)<br><sub>Zipformer2 transducer；缓存流式＋离线</sub> | [2026-12-14](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1) · HF 建仓 | —（HF 内含运行代码） | [模型卡](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1) | 298M | AISHELL-1 CER 13.7% / 14.7%（离线/流式）；FLEURS 中文 27.5% / 29.8% | RTX 4090 单流 55 ms / 320 ms 块（作者） | 32 语，含中/英 | ⚪ 待核实 |
+| [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)<br>[详情](#asr-cohere-transcribe2-nano)<br><sub>多语转写及时间戳、强制对齐</sub> | [2026-12-04](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · HF 权重建仓 | [推理工程](https://github.com/SoundsGoodAI/fast-gpu-asr) | [模型卡](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | 450M（作者口径） | FLEURS 14 语平均错误率 4.51%；普通话 CER 8.83%；英文 WER 3.95% | H100 vLLM 长音频并发 128：8120 RTFx（时间戳 6115 RTFx）；非单流延迟 | 14 语（含普通话） | ⚪ 待核实 |
+| [Moonshine Streaming Tiny](https://github.com/moonshine-ai/moonshine)<br>[详情](#asr-11)<br><sub>34M；原生流式，英文端侧基线。</sub> | [2026-01-06](https://huggingface.co/moonshine-ai/moonshine-streaming-tiny) · HF 权重建仓 | [代码](https://github.com/moonshine-ai/moonshine) | [模型卡](https://huggingface.co/moonshine-ai/moonshine-streaming-tiny) | HF 张量统计 44.1M。 | — | LibriSpeech clean/other WER 4.49%/12.09%。 | — | ⚪ 待核实 |
+| [Moonshine](https://github.com/moonshine-ai/moonshine)<br>[详情](#asr-04)<br><sub>短语音低延迟参照；按具体 checkpoint 核对语言。</sub> | [2024-10-21](https://petewarden.com/2024/10/21/introducing-moonshine-the-new-state-of-the-art-for-speech-to-text/) · 作者公告 | [代码](https://github.com/moonshine-ai/moonshine) | [模型卡](https://huggingface.co/moonshine-ai/moonshine-tiny) | HF 张量统计 27.1M。 | — | — | — | ⚪ 待核实 |
+| [Whisper.cpp](https://github.com/ggml-org/whisper.cpp)<br>[详情](#asr-12)<br><sub>C/C++ 量化推理后端；比较 CPU 回退与分窗策略。</sub> | [2023-03-22](https://huggingface.co/ggerganov/whisper.cpp) · HF 权重建仓 | [代码](https://github.com/ggml-org/whisper.cpp) | [模型卡](https://huggingface.co/ggerganov/whisper.cpp) | — | 默认格式 tiny / base / small 的磁盘占用 75 / 142 / 466 MiB，运行内存约 273 / 388 / 852 MB。 | — | — | ⚪ 待核实 |
+| [Conv-Emformer Transducer](https://github.com/k2-fsa/icefall)<br>[详情](#asr-13)<br><sub>中文 WenetSpeech 小型流式候选，与 Zipfor</sub> | [2022-12-08](https://huggingface.co/csukuangfj/icefall-asr-wenetspeech-conv-emformer-transducer-stateless-small-2022-12-08) · HF 权重建仓 | [代码](https://github.com/k2-fsa/icefall) | [模型卡](https://huggingface.co/csukuangfj/icefall-asr-wenetspeech-conv-emformer-transducer-stateless-small-2022-12-08) | — | — | — | 中文 | ⚪ 待核实 |
+| [WeNet / U2](https://github.com/wenet-e2e/wenet)<br>[详情](#asr-03)<br><sub>共享流式/离线编码器；中文训练和部署框架。</sub> | [2021](https://github.com/wenet-e2e/wenet) · WeNet 论文 | [代码](https://github.com/wenet-e2e/wenet) | — | — | — | — | 中文 | ⚪ 待核实 |
+| **[faster-whisper / small](https://github.com/SYSTRAN/faster-whisper)**<br><sub>CTranslate2 加速 Whisper · 离线模型；切块工程流式</sub> | 2023-11-23 · HF 建仓 | [代码](https://github.com/SYSTRAN/faster-whisper) | [模型卡](https://huggingface.co/Systran/faster-whisper-small) | — | — | — | 中/英等 | ⚪ 待核实 |
+| **[WhisperX](https://github.com/m-bain/whisperX)**<br><sub>批量转写、词级对齐与分说话人 · 非流式</sub> | 2023 · 论文 | [代码](https://github.com/m-bain/whisperX) | — | — | — | — | 多语种（对齐依模型） | ⚪ 待核实 |
+| **[Vosk API](https://github.com/alphacep/vosk-api)**<br><sub>轻量离线端侧连续识别 · 流式</sub> | 2019-09-03 · 建仓 | [代码](https://github.com/alphacep/vosk-api) | — | — | — | — | 中/英等 20+ | ⚪ 待核实 |
+| **[Distil-Whisper large-v3](https://github.com/huggingface/distil-whisper)**<br><sub>蒸馏 Whisper 英文识别 · 离线；非中文</sub> | 2024-03-21 · HF 建仓 | [代码](https://github.com/huggingface/distil-whisper) | [模型卡](https://huggingface.co/distil-whisper/distil-large-v3) | 756M | 短段 WER 9.7%；长段 sequential 10.8% | 相对加速 6.3×（模型卡） | 英语 | ⚪ 待核实 |
+| **[Sherpa-NCNN / 双语小型 Zipformer](https://github.com/k2-fsa/sherpa-ncnn)**<br><sub>NCNN 端侧流式识别实现 · 流式；非独立新架构</sub> | 2023-02-16 · HF 建仓 | [代码](https://github.com/k2-fsa/sherpa-ncnn) | [模型卡](https://huggingface.co/csukuangfj/sherpa-ncnn-streaming-zipformer-small-bilingual-zh-en-2023-02-16) | — | — | — | 中/英 | ⚪ 待核实 |
+| **[Nemotron 3.5 ASR Streaming 0.6B](https://github.com/NVIDIA/NeMo-Speech.cpp)**<br><sub>缓存真流式与批量双模式</sub> | 2026-06-04 · 模型卡发布 | [代码](https://github.com/NVIDIA/NeMo-Speech.cpp) | [模型卡](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | 600M；HF 张量638M | — | 80/160/320/560/1120 ms 可配置块长（不等于实测延迟） | 普通话及多语 | ⚪ 待核实 |
+| **[FireRedASR2-AED](https://github.com/FireRedTeam/FireRedASR2S)**<br><sub>中文离线AED；社区CTC不是此检查点</sub> | 2026-02-12 · 发布 | [代码](https://github.com/FireRedTeam/FireRedASR2S) | [模型卡](https://huggingface.co/FireRedTeam/FireRedASR2-AED) | — | 4普通话集平均CER 3.05%；19方言集11.67% | H20 TensorRT-LLM 相对 PyTorch 12.7×（AISHELL-1） | 中/英/方言 | ⚪ 待核实 |
+| **[Granite Speech 5.0 TurboCTC](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)**<br><sub>紧凑CTC；中文不支持，流式待核</sub> | 2026-10-21 · 多语版本 | [代码](https://github.com/handy-computer/transcribe.cpp) | [模型卡](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) | 470M | 英文九集平均WER 5.51% | — | 英/法/德/西/葡/意/日 | ⚪ 待核实 |
+| [wav2vec 2.0 Base 960h](https://github.com/facebookresearch/fairseq)<br>[详情](#asr-classic-wav2vec2)<br><sub>预训练编码器＋CTC 英语识别</sub> | [2020-06](https://arxiv.org/abs/2006.11477) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/wav2vec2-base-960h) | 94.4M（HF 张量） | — | — | 英语 | ⚪ 待核实 |
+| [HuBERT Large LS960 FT](https://github.com/facebookresearch/fairseq)<br>[详情](#asr-classic-hubert)<br><sub>自监督语音表征，微调后用于 ASR</sub> | [2021-06](https://arxiv.org/abs/2106.07447) · 论文首发 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/hubert-large-ls960-ft) | — | — | — | 英语 | ⚪ 待核实 |
+| [MMS-1B-All](https://github.com/facebookresearch/fairseq)<br>[详情](#asr-classic-mms)<br><sub>多语种 CTC；按语言加载 adapter</sub> | [2023-05-27](https://huggingface.co/facebook/mms-1b-all) · HF 建仓 | [代码](https://github.com/facebookresearch/fairseq) | [模型卡](https://huggingface.co/facebook/mms-1b-all) | 约 1B（模型卡） | — | — | 1162 语，含中文 | ⚪ 待核实 |
+| [SeamlessStreaming](https://github.com/facebookresearch/seamless_communication)<br>[详情](#asr-classic-seamless)<br><sub>增量识别及翻译，多语流式对照</sub> | [2023-11-29](https://huggingface.co/facebook/seamless-streaming) · HF 建仓 | [代码](https://github.com/facebookresearch/seamless_communication) | [模型卡](https://huggingface.co/facebook/seamless-streaming) | 2.5B（模型卡） | — | — | 多语，含中文 | ⚪ 待核实 |
+| [WavLM Large](https://github.com/microsoft/unilm)<br>[详情](#asr-classic-wavlm)<br><sub>预训练语音表征，需接 ASR 任务头</sub> | [2021-10](https://arxiv.org/abs/2110.13900) · 论文首发 | [代码](https://github.com/microsoft/unilm) | [模型卡](https://huggingface.co/microsoft/wavlm-large) | — | — | — | 英语预训练 | ⚪ 待核实 |
+| [NeMo Conformer-CTC Small (en-US)](https://github.com/NVIDIA-NeMo/Speech)<br>[详情](#asr-classic-conformer)<br><sub>小型非自回归 CTC 英语识别</sub> | [2023-06-12](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) · HF 建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) | [模型卡](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) | 约 13M | v1.6.0 greedy：LibriSpeech clean/other WER 3.7%/8.1% | — | 英语 | ⚪ 待核实 |
 
-**状态图例：** 🟢 ![官方工程](https://img.shields.io/badge/AXERA-官方-brightgreen) · 🟡 ![同系列](https://img.shields.io/badge/AXERA-同系列-yellow) · 🔵 ![社区](https://img.shields.io/badge/AXERA-社区-blue) · ⚪ ![待核实](https://img.shields.io/badge/AXERA-待核实-lightgrey)
-
-> “—”表示来源未披露或尚未核实；历史数据沿用已有来源，不与本轮重新核验混同。指标列保留原始口径（可能包含多项数据）。
+🟢 官方 · 🟡 同系列 · 🔵 社区 · ⚪ 待核实 · — 未披露。不同数据集、硬件与精度不可直接排名。
 
 <details>
 <summary>选型建议</summary>
@@ -94,30 +109,22 @@
 
 </details>
 
-<details>
-<summary>补充说明与收录口径</summary>
-
-- 2019 年至今；工程与模型分别计数，同一模型不同部署实现明确标明。旧条目指标和锚点保留于下方历史资料，模型名称改为直达上游。
-- 第 2 轮每类新增 5 条。全部候选 GitHub README 已读取，HF 有可用对应卡则附；不以其他任务权重代替当前模型权重。
-- 数据不可横向直接比较，速度需记录芯片、精度、输入范围；具体见[维护协议](../CONTRIBUTING.md)及[本轮检索日志](../docs/search-log-round2.md)。
-- [待人工核实清单](../docs/manual-review-round2.md)
-
-</details>
-
 ### 历史版本、指标与参数评测
-
-[首页](../README.md)　/　语音识别　·　[适配队列](../BACKLOG.md)　·　[测试口径](../docs/benchmarking.md)
-
-[版本索引](#版本索引) · [指标速览](#指标速览) · [参数与评测](#参数与评测)
 
 > **本栏关注**　中文错字率、首个稳定文本、右视野与尾延迟。记录 chunk、右视野、历史缓存及尾静音，分别报首个 partial、稳定文本延迟、final 延迟。普通话报 CER、英语报 WER；保留数据集、标点/数字归一化规则。
 
 #### 版本索引
 
+日期及依据同时列在主表；此处保留历史索引。
+
+<details>
+<summary>展开历史版本索引</summary>
+
 历史版本索引（含 Paraformer 与 Cohere 补录）。点击日期查看出处，点击模型名称进入上游工程或模型卡；点击「详情」查看本站参数、质量和速度。权重建仓日期仅表示该仓的创建时间。
 
 | 模型 / 工程 | 时间及依据 | 上游入口 | AXERA 适配 |
-|---|---|---|---|
+| --- | --- | --- | --- |
+| [Pravega Streaming ASR v1](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1) · [详情](#asr-pravega) | [2026-12-14](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1) · HF 建仓 | [模型卡](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1) | ⚪ 待核实 |
 | [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [详情](#asr-cohere-transcribe2-nano) | [2026-12-04](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · HF 权重建仓 | [推理工程](https://github.com/SoundsGoodAI/fast-gpu-asr) · [模型卡](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | ⚪ 待核实 |
 | [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · [详情](#asr-10) | [2026-07-09](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · 版本发布 | [代码](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · [模型卡](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/MOSS-Transcribe-Diarize-0.9B) · [AX8860 官方包](https://huggingface.co/AXERA-TECH/MOSS-Transcribe-Diarize-0.9B-AX8860-llama.cpp) |
 | [Qwen3-ASR-0.6B](https://github.com/QwenLM/Qwen3-ASR) · [详情](#asr-07) | [2026-01-29](https://github.com/QwenLM/Qwen3-ASR) · 版本发布 | [代码](https://github.com/QwenLM/Qwen3-ASR) · [模型卡](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | 🟢 官方工程/包 [AX 权重/说明](https://huggingface.co/AXERA-TECH/Qwen3-ASR-0.6B-AX650-C64-P448-CTX2047) |
@@ -141,6 +148,8 @@
 | [WavLM Large](https://github.com/microsoft/unilm) · [详情](#asr-classic-wavlm) | [2021-10](https://arxiv.org/abs/2110.13900) · 论文首发 | [代码](https://github.com/microsoft/unilm) · [模型卡](https://huggingface.co/microsoft/wavlm-large) | ⚪ 待核实 |
 | [NeMo Conformer-CTC Small (en-US)](https://github.com/NVIDIA-NeMo/Speech) · [详情](#asr-classic-conformer) | [2023-06-12](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) · HF 建仓 | [代码](https://github.com/NVIDIA-NeMo/Speech) · [模型卡](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) | ⚪ 待核实 |
 
+</details>
+
 #### 指标速览
 
 ##### AX650N / AX8860 识别速度
@@ -159,6 +168,14 @@ RTF 衡量处理一秒输入所需的时间。首个稳定文本何时出现，�
 
 HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本变化；板端延迟受芯片、核数、缓存与输入长度影响。
 
+<a id="asr-pravega"></a>
+
+##### Pravega Streaming ASR v1
+
+- **模式：** 16 kHz，320 ms chunk、1.28 s 左上下文；同一检查点流式及全上下文。需要预先指定语言。
+- **质量：** AISHELL-1 CER 13.7% / 14.7%（离线 / 流式）；中文弱于其印度语言优势，暂不替代 Paraformer。
+- **工程：** [模型卡、PyTorch 推理包和权重](https://huggingface.co/dheeyantra/pravega-streaming-asr-v1)；CC BY 4.0，Zipformer encoder + stateless decoder + joiner。RTX 4090 单流约 55 ms/320 ms（非板测）；与既有 Zipformer 适配对照。
+
 <a id="asr-cohere-transcribe2-nano"></a>
 
 ##### Cohere Transcribe 2 Nano
@@ -169,6 +186,8 @@ HF 张量统计可能只覆盖一个组件。质量指标随数据集和版本�
 - **公开指标**　FLEURS 14 语平均错误率 4.51%；普通话 CER 8.83%；英文 WER 3.95%。
 - **速度 / 适配**　H100 vLLM 长音频并发 128：8120 RTFx（时间戳 6115 RTFx）；非单流延迟。Apache-2.0 权重；作者模型卡推荐上述 GPU 批推理工程。优先验证中文 CER、动态长度、强制对齐与峰值内存。
 - **来源**　[推理工程](https://github.com/SoundsGoodAI/fast-gpu-asr) · [模型卡](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · ⚪ 待核实
+
+- **2026-12-16 社区导出：** [4-bit ONNX 镜像](https://huggingface.co/jparedesDS/cohere-transcribe-2-nano-onnx) 来自 [rjwittams 原导出](https://huggingface.co/rjwittams/cohere-transcribe-2-nano-onnx-q4)；编码器 ONNX 及外部权重、WebGPU decoder.bin（非完整 ORT 解码器），原工程 [Earshot](https://github.com/rjwittams/earshot)。用于量化预研，不当作原生流式或 AXERA 已适配。
 
 <a id="asr-10"></a>
 
@@ -354,7 +373,6 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 
 [↑ 返回版本索引](#版本索引)　·　[全部专栏](../README.md)
 
-
 <a id="asr-classic-wav2vec2"></a>
 
 ##### wav2vec 2.0 Base 960h
@@ -420,5 +438,3 @@ C/C++ 量化推理后端；比较 CPU 回退与分窗策略。
 - **上游入口**　[代码](https://github.com/NVIDIA-NeMo/Speech) · [模型卡](https://huggingface.co/nvidia/stt_en_conformer_ctc_small)。
 - **参数与评测**　参数：约 13M；质量：v1.6.0 greedy：LibriSpeech clean/other WER 3.7%/8.1%；速度：—。
 - **AXERA 适配**　⚪ 待核实。
-
-
